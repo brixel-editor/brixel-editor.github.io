@@ -1,10 +1,10 @@
 {
-  "version": "3.6.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-10-14 재생성(웹 에디터 1.3): 등록 블록 592종 기준 — categories = AI 가 쓸 수 있는 블록(487)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
-  "generated_at": "2026-10-14",
+  "version": "3.7.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-11-25 재생성(웹 에디터 1.3): 등록 블록 595종 기준 — categories = AI 가 쓸 수 있는 블록(490)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "generated_at": "2026-11-25",
   "editor_version": "1.3",
-  "totalBlocks": 592,
-  "totalUsableBlocks": 487,
+  "totalBlocks": 595,
+  "totalUsableBlocks": 490,
   "totalDeprecatedBlocks": 70,
   "totalCategories": 26,
   "nav_structure": [
@@ -7168,6 +7168,79 @@
           "codePattern": "// 정보 제공용 블록이므로 생성되는 코드는 없습니다.\r\n  return '';",
           "description_en": "Right-click this block and select 'Help' for usage guide.",
           "xmlExample": "<block type=\"sensor01_flag\"></block>"
+        },
+        {
+          "id": "esp32cam_receiver_auto",
+          "label_ko": "📡 PC 자동 찾기 PC 코드 %1",
+          "label_en": "📡 Find PC automatically PC code %1",
+          "description": "PC IP 를 몰라도 영상을 보냅니다. 카메라 에이전트 창의 「PC 코드」(예: B2TZ)를 넣으세요. 교실·집 공유기에서 PC 주소가 바뀌어도 그 PC 를 다시 찾아갑니다. 「수신자 설정」 블록 대신 씁니다. (카메라 에이전트 1.2 이상)",
+          "description_en": "Sends video without knowing the PC IP. Enter the \"PC code\" shown in the Camera Agent window (e.g. B2TZ). Even if the PC address changes on a classroom or home router, the camera finds that PC again. Use this instead of the \"Receiver settings\" block. (Camera Agent 1.2 or later)",
+          "inputs": [
+            {
+              "name": "CODE",
+              "type": "input_value",
+              "check": "String"
+            }
+          ],
+          "codePattern": "var code = generator.valueToCode(block, 'CODE', Arduino.ORDER_ATOMIC) || '\"B2TZ\"';\r\n\r\n  generator.definitions_['esp32cam_receiver'] = `\r\n// 수신자(PC) 자동 찾기 — 카메라 에이전트 창의 PC 코드\r\n#define BRIXEL_CAM_AUTO 1...",
+          "xmlExample": "<block type=\"esp32cam_receiver_auto\"><value name=\"CODE\"><shadow type=\"text\"><field name=\"TEXT\">B2TZ</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "esp32cam_setup",
+            "setup_description": "WiFi에 연결하고 카메라를 초기화합니다."
+          }
+        },
+        {
+          "id": "uwsonar_setup",
+          "label_ko": "🌊 Underwater Ultrasonic Sensor Setup: RX pin %1 TX pin %2 Baud rate %3",
+          "description": "Sets up the waterproof (IP68) UART ultrasonic sensor (DFRobot SEN0598). Connect the sensor's white wire (TX) to the RX pin and the yellow wire (RX) to the TX pin; red = 5V, black = GND. Baud rate is 115200. It only measures when the sensor is in water.",
+          "inputs": [
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "BAUD",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const rx = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '4';\r\n  const tx = generator.valueToCode(block, 'TX_PIN', Arduino.ORDER_ATOMIC) || '3';\r\n  const baud = generator.valueToCode...",
+          "xmlExample": "<block type=\"uwsonar_setup\"><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"BAUD\"><shadow type=\"math_number\"><field name=\"NUM\">115200</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "uwsonar_distance"
+            ]
+          }
+        },
+        {
+          "id": "uwsonar_distance",
+          "label_ko": "🌊 Underwater ultrasonic distance unit %1",
+          "description": "Measures the distance to an object in the water (2-300 cm). Returns -1 if the sensor does not answer. In air the sensor reports 0.",
+          "inputs": [
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "CM",
+                "MM"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "_uwsonarEnsure(generator, '4', '3', '115200', false);\r\n  generator.definitions_['uwsonar_func'] = `float _uwSonarRead(bool cm) {\r\n  static bool started = false;\r\n  if (!started) { _UWSONAR_BEGIN(); st...",
+          "xmlExample": "<block type=\"uwsonar_distance\"></block>",
+          "dependency": {
+            "requires_setup": "uwsonar_setup",
+            "setup_description": "Sets up the waterproof (IP68) UART ultrasonic sensor (DFRobot SEN059…"
+          }
         }
       ]
     },
@@ -12991,7 +13064,14 @@
               "check": "Number"
             }
           ],
-          "xmlExample": "<block type=\"esp32cam_setup\"><value name=\"JPEG_QUALITY\"><shadow type=\"math_number\"><field name=\"NUM\">18</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">-1</field></shadow></value><value name=\"CONTRAST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SATURATION\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+          "xmlExample": "<block type=\"esp32cam_setup\"><value name=\"JPEG_QUALITY\"><shadow type=\"math_number\"><field name=\"NUM\">18</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">-1</field></shadow></value><value name=\"CONTRAST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SATURATION\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "esp32cam_receiver_auto"
+            ]
+          }
         },
         {
           "id": "esp32cam_flip",
@@ -13020,7 +13100,7 @@
         {
           "id": "esp32cam_loop",
           "description": "카메라로부터 프레임을 캡처하고 UDP로 전송합니다.",
-          "codePattern": "// 표준 모자를 쓰면 카메라 모자가 없으므로 loop 도 자기 선언을 직접 보장한다(같은 키라 중복 없음)\r\n  Arduino._esp32camDeclare(generator);\r\n\r\n  var code = `\r\n  // 카메라 프레임 획득\r\n  camera_fb_t * fb = esp_camera_fb_get();\r\n  if (!fb) {\r\n    Se...",
+          "codePattern": "// 표준 모자를 쓰면 카메라 모자가 없으므로 loop 도 자기 선언을 직접 보장한다(같은 키라 중복 없음)\r\n  Arduino._esp32camDeclare(generator);\r\n  Arduino._esp32camNetDeclare(generator);\r\n\r\n  var code = `\r\n  // 출발 포트를 udp_port 로 고정(2026-10-16 ...",
           "label_ko": "📡 UDP로 영상 전송",
           "label_en": "📡 Transmit Image via UDP",
           "description_en": "Captures a frame from camera and sends it via UDP.",

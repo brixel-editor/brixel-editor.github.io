@@ -1724,6 +1724,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "카메라로부터 프레임을 캡처하고 UDP로 전송합니다.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 수신자 설정 IP %1 포트 %2 청크크기 %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "UDP 수신자의 IP, 포트, 청크 크기를 설정합니다.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 PC 자동 찾기 PC 코드 %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "PC IP 를 몰라도 영상을 보냅니다. 카메라 에이전트 창의 「PC 코드」(예: B2TZ)를 넣으세요. 교실·집 공유기에서 PC 주소가 바뀌어도 그 PC 를 다시 찾아갑니다. 「수신자 설정」 블록 대신 씁니다. (카메라 에이전트 1.2 이상)",
   "BKY_ESP32CAM_SETUP": "📷 카메라 초기화 프레임크기 %1 JPEG품질 %2 밝기 %3 대비 %4 채도 %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "WiFi에 연결하고 카메라를 초기화합니다. JPEG 품질은 10~63 (낮을수록 고품질).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi 설정 SSID %1 비밀번호 %2",
@@ -2157,5 +2159,10 @@
   "BKY_IR_SEND_RAW": "📱 IR 리모컨 원본 코드 %1 보내기",
   "BKY_IR_SEND_SETUP_TIP": "적외선 송신기를 설정합니다. 우노·나노는 3번 핀, 메가는 9번 핀으로 고정이고(타이머 때문), ESP32·피코에서만 핀 번호가 쓰입니다.",
   "BKY_IR_SEND_BUTTON_TIP": "IR 리모컨 버튼 신호를 보냅니다. 받는 보드의 IR 수신기에서는 리모컨의 그 버튼을 누른 것과 똑같이 읽힙니다.",
-  "BKY_IR_SEND_RAW_TIP": "IR 원본 코드를 보냅니다(고급 사용자용). 우노·나노·메가는 32비트 NEC 코드, ESP32·피코는 8비트 명령입니다. 리모컨에 없는 번호는 리모컨 버튼과 섞이지 않으며, 받는 쪽은 「원본 코드 값」 블록으로 읽습니다."
+  "BKY_IR_SEND_RAW_TIP": "IR 원본 코드를 보냅니다(고급 사용자용). 우노·나노·메가는 32비트 NEC 코드, ESP32·피코는 8비트 명령입니다. 리모컨에 없는 번호는 리모컨 버튼과 섞이지 않으며, 받는 쪽은 「원본 코드 값」 블록으로 읽습니다.",
+  "BKY_BH1750_READ": "☀️ BH1750 조도 센서 %1 (주소 %2)",
+  "BKY_BH1750_LUX": "밝기 (lux)",
+  "BKY_BH1750_RAW": "원시값",
+  "BKY_BH1750_READ_TIP": "BH1750 조도 센서의 밝기를 lux(럭스)로, 또는 센서가 준 원시값(0~65535)으로 읽습니다. 설정 블록 없이 바로 씁니다(처음 읽을 때만 약 0.2초 준비). 연결되지 않으면 -1. 주소: ADDR 핀을 GND에 꽂거나 비워 두면 0x23, VCC에 꽂으면 0x5C.",
+  "BKY_SENSOR_LABEL_BH1750": "☀️ 조도 센서 (BH1750)"
 }

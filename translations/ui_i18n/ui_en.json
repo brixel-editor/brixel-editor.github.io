@@ -1699,6 +1699,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Captures a frame from camera and sends it via UDP.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Receiver Setup IP %1 Port %2 Chunk Size %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "Sets UDP receiver IP, port, and chunk size.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Find PC automatically PC code %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Sends video without knowing the PC IP. Enter the \"PC code\" shown in the Camera Agent window (e.g. B2TZ). Even if the PC address changes on a classroom or home router, the camera finds that PC again. Use this instead of the \"Receiver settings\" block. (Camera Agent 1.2 or later)",
   "BKY_ESP32CAM_SETUP": "📷 Camera Init Framesize %1 JPEG Quality %2 Brightness %3 Contrast %4 Saturation %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "Connects to WiFi and initializes camera. JPEG Quality: 10-63 (lower is better).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi Setup SSID %1 Password %2",
@@ -2132,5 +2134,10 @@
   "BKY_IR_SEND_RAW": "📱 IR Remote Send Raw Code %1",
   "BKY_IR_SEND_SETUP_TIP": "Sets up the infrared transmitter. Uno/Nano always transmit on pin 3 and Mega on pin 9 (fixed by the timer); the pin number only matters on ESP32/Pico.",
   "BKY_IR_SEND_BUTTON_TIP": "Sends an IR remote button. A Brixel IR receiver reads it exactly like that button on the remote.",
-  "BKY_IR_SEND_RAW_TIP": "Sends a raw IR code (advanced). Uno/Nano/Mega send a 32-bit NEC code; ESP32/Pico send an 8-bit command. A code that is not on the remote does not mix with remote buttons; read it with the Raw Code Value block."
+  "BKY_IR_SEND_RAW_TIP": "Sends a raw IR code (advanced). Uno/Nano/Mega send a 32-bit NEC code; ESP32/Pico send an 8-bit command. A code that is not on the remote does not mix with remote buttons; read it with the Raw Code Value block.",
+  "BKY_BH1750_READ": "☀️ BH1750 light sensor %1 (address %2)",
+  "BKY_BH1750_LUX": "Light (lux)",
+  "BKY_BH1750_RAW": "Raw value",
+  "BKY_BH1750_READ_TIP": "Reads light from the BH1750 in lux, or the sensor's raw value (0-65535). No setup block needed (only the first read takes about 0.2 s). Returns -1 if not connected. Address: ADDR pin to GND or unconnected = 0x23, to VCC = 0x5C.",
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Light sensor (BH1750)"
 }
