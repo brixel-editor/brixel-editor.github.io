@@ -13977,112 +13977,16 @@
         },
         {
           "id": "mbit_show_leds",
-          "label_ko": "🟦 show LEDs %1 %2 %3 %4 %5 %6 %7 %8 %9 %10 %11 %12 %13 %14 %15 %16 %17 %18 %19 %20 %21 %22 %23 %24 %25",
-          "description": "Click the squares to choose which LEDs light up. The picture stays until something else is shown.",
+          "label_ko": "🟦 show LEDs %1",
+          "description": "Click the small picture, then click the squares to choose which LEDs light up. The picture stays until something else is shown.",
           "inputs": [
             {
-              "name": "L00",
-              "type": "field_input"
-            },
-            {
-              "name": "L01",
-              "type": "field_input"
-            },
-            {
-              "name": "L02",
-              "type": "field_input"
-            },
-            {
-              "name": "L03",
-              "type": "field_input"
-            },
-            {
-              "name": "L04",
-              "type": "field_input"
-            },
-            {
-              "name": "L10",
-              "type": "field_input"
-            },
-            {
-              "name": "L11",
-              "type": "field_input"
-            },
-            {
-              "name": "L12",
-              "type": "field_input"
-            },
-            {
-              "name": "L13",
-              "type": "field_input"
-            },
-            {
-              "name": "L14",
-              "type": "field_input"
-            },
-            {
-              "name": "L20",
-              "type": "field_input"
-            },
-            {
-              "name": "L21",
-              "type": "field_input"
-            },
-            {
-              "name": "L22",
-              "type": "field_input"
-            },
-            {
-              "name": "L23",
-              "type": "field_input"
-            },
-            {
-              "name": "L24",
-              "type": "field_input"
-            },
-            {
-              "name": "L30",
-              "type": "field_input"
-            },
-            {
-              "name": "L31",
-              "type": "field_input"
-            },
-            {
-              "name": "L32",
-              "type": "field_input"
-            },
-            {
-              "name": "L33",
-              "type": "field_input"
-            },
-            {
-              "name": "L34",
-              "type": "field_input"
-            },
-            {
-              "name": "L40",
-              "type": "field_input"
-            },
-            {
-              "name": "L41",
-              "type": "field_input"
-            },
-            {
-              "name": "L42",
-              "type": "field_input"
-            },
-            {
-              "name": "L43",
-              "type": "field_input"
-            },
-            {
-              "name": "L44",
+              "name": "LEDS",
               "type": "field_input"
             }
           ],
-          "codePattern": "Arduino._mbitInclude(generator);\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      var on = block.getFieldValue('L' + y + x) === 'TRUE';\n ...",
-          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"L00\"></field><field name=\"L01\"></field><field name=\"L02\"></field><field name=\"L03\"></field><field name=\"L04\"></field><field name=\"L10\"></field><field name=\"L11\"></field><field name=\"L12\"></field><field name=\"L13\"></field><field name=\"L14\"></field><field name=\"L20\"></field><field name=\"L21\"></field><field name=\"L22\"></field><field name=\"L23\"></field><field name=\"L24\"></field><field name=\"L30\"></field><field name=\"L31\"></field><field name=\"L32\"></field><field name=\"L33\"></field><field name=\"L34\"></field><field name=\"L40\"></field><field name=\"L41\"></field><field name=\"L42\"></field><field name=\"L43\"></field><field name=\"L44\"></field></block>"
+          "codePattern": "Arduino._mbitInclude(generator);\n  var s = String(block.getFieldValue('LEDS') || '');\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      va...",
+          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"LEDS\"></field></block>"
         }
       ]
     }
