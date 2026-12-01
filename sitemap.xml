@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 사이트맵 — GitHub Pages 주소(brixel-editor.github.io)와 같은 호스트만 적는다(2026-10-10: 옛 gorillacell.kr/webide 주소 교체).
-     첫 <lastmod> 는 `node 09_tools/bump-web-version.js` 가 버전을 올릴 때 자동 갱신한다. -->
+     첫 <lastmod> 는 `node 09_tools/build/bump-web-version.js` 가 버전을 올릴 때 자동 갱신한다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <!-- 메인 페이지 — 브릭셀 에디터 -->
   <url>
     <loc>https://brixel-editor.github.io/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://brixel-editor.github.io/"/>
