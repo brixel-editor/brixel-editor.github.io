@@ -365,13 +365,17 @@ export class BrixelWasmCompiler {
       if (hs >= 0 && he > hs) hex = m.slice(hs + 'HEX_START'.length, he).replace(/\r/g, '').trim();
       // ESP32·피코(기록 재현 판): 파일은 «FILE_START <이름> <바이트 수>» base64 줄들 «FILE_END» (2026-12-02)
       const files = [];
-      const fre = /FILE_START (\S+) (\d+)\r*\n([\s\S]*?)FILE_END/g;
+      //   2026-12-03: 셋째 칸 = 굽는 주소(ESP32 «0x1000» 등 · 피코는 «-»)
+      //   넷째 칸 «gz» = gzip 으로 줄여 보낸 것(2026-12-03 — 터미널로 넘기는 시간이 길었다) → 브라우저 기본 DecompressionStream 으로 푼다
+      const fre = /FILE_START (\S+) (\d+)(?: (\S+))?(?: (gz))?\r*\n([\s\S]*?)FILE_END/g;
       let fm;
       while ((fm = fre.exec(m))) {
-        const bin = atob(fm[3].replace(/[^A-Za-z0-9+/=]/g, ''));
-        const data = new Uint8Array(bin.length);
+        const bin = atob(fm[5].replace(/[^A-Za-z0-9+/=]/g, ''));
+        let data = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
-        if (data.length === +fm[2]) files.push({ name: fm[1], data });
+        if (fm[4] === 'gz') data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+        const address = fm[3] && fm[3] !== '-' ? parseInt(fm[3], 16) : null;
+        if (data.length === +fm[2]) files.push({ name: fm[1], data, address });
       }
       const fb = m.match(/FLASH_BYTES=(\d+)/);
       const pct = m.match(/FLASH_PCT=(\d+)/);
