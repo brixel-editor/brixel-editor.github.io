@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Kameradan bir kare yakalar ve UDP üzerinden gönderir.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Alıcı kurulumu IP %1 Port %2 Parça boyutu %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "UDP alıcısının IP, port ve parça boyutunu ayarlar.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Bilgisayarı otomatik bul bilgisayar kodu %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Bilgisayarın IP adresini bilmeden görüntü gönderir. Kamera ajanı penceresinde görünen “bilgisayar kodunu” girin (ör. B2TZ). Sınıftaki veya evdeki yönlendiricide bilgisayarın adresi değişse bile kamera o bilgisayarı yeniden bulur. “Alıcı ayarı” bloğu yerine kullanın. (Kamera ajanı 1.2 veya üstü)",
   "BKY_ESP32CAM_SETUP": "📷 Kamera başlatma Boyut %1 JPEG kalitesi %2 Parlaklık %3 Kontrast %4 Doygunluk %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "WiFi'ye bağlanır ve kamerayı başlatır. JPEG kalitesi: 10-63 (düşük daha iyidir).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi kurulumu SSID %1 Şifre %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UV İndeksi",
   "BKY_UV_RAW": "Ham Değer",
   "BKY_UV_READ": "😎UV Sensörü Değerini Oku: %1",
-  "BKY_UV_READ_TOOLTIP": "UV sensöründen UV indeksi, voltaj veya ham değeri okur.",
-  "BKY_UV_SETUP": "😎UV Sensörü Kurulumu Analog Pin %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Ses Sensörü (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Ses sensörü (MAX4466) pin %1 %2",
+
+  "BKY_MAX4466_DB": "ses şiddeti (dB)",
+
+  "BKY_MAX4466_LEVEL": "seviye (0-100)",
+
+  "BKY_MAX4466_P2P": "genlik (ham değer)",
+
+  "BKY_MAX4466_OFFSET": "dB kalibrasyon değeri",
+
+  "BKY_MAX4466_READ_TIP": "0,05 sn dinler ve sesin ne kadar yüksek olduğunu söyler. dB bir tahmindir (yaklaşık 40-95 dB); telefondaki desibel ölçer uygulamasının yanında kalibrasyon bloğuyla bir kez kalibre et. Seviye (0-100) ve genlik kalibrasyon gerektirmez. Modülün arkasındaki küçük trimpot kazancı ayarlar — çevirirsen yeniden kalibre et.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Ses sensörü pin %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "şu anki sesi bu dB olarak ayarla:",
+
+  "BKY_MAX4466_CAL_SET": "dB kalibrasyon değerini ayarla:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Sensörü telefondaki desibel ölçer uygulamasının yanına koy, sabit bir ses çal ve uygulamanın dB değerini 'şu anki sesi bu dB olarak ayarla' bloğuna yaz. 'dB kalibrasyon değeri'ni yazdır, bir yere not et ve bir dahaki sefere başta bu sayıyı 'dB kalibrasyon değerini ayarla' bloğuna koy.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Sualtı Ultrasonik Sensörü (UART)",
   "BKY_UWSONAR_SETUP": "🌊 Sualtı ultrasonik sensörünü ayarla: RX pini %1 TX pini %2 iletişim hızı %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "Su geçirmez (IP68) UART ultrasonik sensörü (DFRobot SEN0598) ayarlar. Sensörün beyaz kablosunu (TX) RX pinine, sarı kablosunu (RX) TX pinine bağlayın; kırmızı kabloyu 5V'a, siyah kabloyu GND'ye bağlayın. İletişim hızı: 115200. Sensör yalnızca suyun içindeyken ölçüm yapar.",
   "BKY_UWSONAR_DISTANCE": "🌊 Sualtı ultrasonik mesafe birimi %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Sudaki bir nesneye olan mesafeyi ölçer (2-300 cm). Sensör yanıt vermezse -1, sensör suda değilse 0 döndürür.",
+  "BKY_UV_READ_TOOLTIP": "UV sensöründen UV indeksi, voltaj veya ham değeri okur.",
+  "BKY_UV_SETUP": "😎UV Sensörü Kurulumu Analog Pin %1",
   "BKY_UV_SETUP_TOOLTIP": "UV sensörünü başlatır ve ölçüm değişkenlerini ayarlar.",
   "BKY_UV_VOLTAGE": "Voltaj(V)",
   "BKY_UV_VOLTAGE_MV": "Voltaj(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Kızılötesi vericiyi kurar. Uno/Nano her zaman 3. pinden, Mega 9. pinden gönderir (zamanlayıcı yüzünden sabit); pin numarası yalnızca ESP32/Pico'da önemlidir.",
   "BKY_IR_SEND_BUTTON_TIP": "Kızılötesi kumandanın bir düğmesini gönderir. Brixel IR alıcısı bunu kumandadaki o düğmeye basılmış gibi okur.",
   "BKY_IR_SEND_RAW_TIP": "Ham bir kızılötesi kod gönderir (ileri düzey). Uno/Nano/Mega 32 bit NEC kodu, ESP32/Pico 8 bit komut gönderir. Kumandada olmayan bir kod kumanda düğmeleriyle karışmaz; Ham Kod Değeri bloğuyla okuyun.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Bilgisayarı otomatik bul bilgisayar kodu %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Bilgisayarın IP adresini bilmeden görüntü gönderir. Kamera ajanı penceresinde görünen “bilgisayar kodunu” girin (ör. B2TZ). Sınıftaki veya evdeki yönlendiricide bilgisayarın adresi değişse bile kamera o bilgisayarı yeniden bulur. “Alıcı ayarı” bloğu yerine kullanın. (Kamera ajanı 1.2 veya üstü)",
   "BKY_BH1750_READ": "☀️ BH1750 ışık sensörü %1 (adres %2)",
   "BKY_BH1750_LUX": "Işık (lux)",
   "BKY_BH1750_RAW": "Ham değer",

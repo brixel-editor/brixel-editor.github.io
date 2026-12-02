@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Erfasst ein Bild von der Kamera und sendet es über UDP.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Empfänger-Einrichtung IP %1 Port %2 Chunk-Größe %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "Legt IP, Port und Chunk-Größe des UDP-Empfängers fest.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 PC automatisch finden PC-Code %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Sendet Video, ohne die IP des PCs zu kennen. Gib den „PC-Code“ aus dem Fenster des Kamera-Agenten ein (z. B. B2TZ). Auch wenn sich die PC-Adresse am Schul- oder Heimrouter ändert, findet die Kamera diesen PC wieder. Statt des Blocks „Empfänger einstellen“ verwenden. (Kamera-Agent 1.2 oder neuer)",
   "BKY_ESP32CAM_SETUP": "📷 Kamera initialisieren Bildgröße %1 JPEG-Qualität %2 Helligkeit %3 Kontrast %4 Sättigung %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "Verbindet mit WiFi und initialisiert die Kamera. JPEG-Qualität: 10-63 (niedriger ist besser).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi-Einrichtung SSID %1 Passwort %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UV-Index",
   "BKY_UV_RAW": "Rohwert",
   "BKY_UV_READ": "😎UV-Sensor Wert lesen: %1",
-  "BKY_UV_READ_TOOLTIP": "Liest UV-Index-, Spannungs- oder Rohwert vom UV-Sensor.",
-  "BKY_UV_SETUP": "😎UV-Sensor Setup Analog Pin %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Geräuschsensor (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Geräuschsensor (MAX4466) Pin %1 %2",
+
+  "BKY_MAX4466_DB": "Lautstärke (dB)",
+
+  "BKY_MAX4466_LEVEL": "Pegel (0-100)",
+
+  "BKY_MAX4466_P2P": "Amplitude (Rohwert)",
+
+  "BKY_MAX4466_OFFSET": "dB-Kalibrierwert",
+
+  "BKY_MAX4466_READ_TIP": "Hört 0,05 s lang zu und sagt, wie laut es ist. dB ist eine Schätzung (etwa 40-95 dB); kalibriere sie einmal mit dem Kalibrierblock neben einer Schallpegel-App auf dem Handy. Pegel (0-100) und Amplitude brauchen keine Kalibrierung. Das kleine Trimmpoti auf der Rückseite des Moduls stellt die Verstärkung ein — kalibriere neu, wenn du daran drehst.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Geräuschsensor Pin %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "Aktuellen Ton auf diesen dB-Wert einstellen:",
+
+  "BKY_MAX4466_CAL_SET": "dB-Kalibrierwert festlegen:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Lege den Sensor neben eine Schallpegel-App auf dem Handy, spiele einen gleichmäßigen Ton ab und trage den dB-Wert der App in 'Aktuellen Ton auf diesen dB-Wert einstellen' ein. Gib den 'dB-Kalibrierwert' aus, schreibe ihn auf und trage diese Zahl beim nächsten Mal am Anfang in 'dB-Kalibrierwert festlegen' ein.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Unterwasser-Ultraschallsensor (UART)",
   "BKY_UWSONAR_SETUP": "🌊 Unterwasser-Ultraschall-Sensor einrichten: RX Pin %1 TX Pin %2 Kommunikationsgeschwindigkeit %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "Richtet den wasserdichten (IP68) UART-Ultraschall-Sensor (DFRobot SEN0598) ein. Verbinden Sie das weiße Kabel des Sensors (TX) mit dem RX Pin und das gelbe Kabel des Sensors (RX) mit dem TX Pin; rot = 5V, schwarz = GND. Die Kommunikationsgeschwindigkeit beträgt 115200. Der Sensor misst nur, wenn er sich im Wasser befindet.",
   "BKY_UWSONAR_DISTANCE": "🌊 Unterwasser-Ultraschall-Entfernung Einheit %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Misst die Entfernung zu einem Objekt im Wasser (2-300 cm). Gibt -1 zurück, wenn der Sensor nicht antwortet, und 0, wenn der Sensor nicht im Wasser ist.",
+  "BKY_UV_READ_TOOLTIP": "Liest UV-Index-, Spannungs- oder Rohwert vom UV-Sensor.",
+  "BKY_UV_SETUP": "😎UV-Sensor Setup Analog Pin %1",
   "BKY_UV_SETUP_TOOLTIP": "Initialisiert UV-Sensor und setzt Messvariablen.",
   "BKY_UV_VOLTAGE": "Spannung(V)",
   "BKY_UV_VOLTAGE_MV": "Spannung(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Richtet den Infrarot-Sender ein. Uno/Nano senden immer an Pin 3, Mega an Pin 9 (durch den Timer festgelegt); die Pin-Nummer zählt nur bei ESP32/Pico.",
   "BKY_IR_SEND_BUTTON_TIP": "Sendet eine IR-Fernbedienungstaste. Ein Brixel-IR-Empfänger liest sie genau wie diese Taste der Fernbedienung.",
   "BKY_IR_SEND_RAW_TIP": "Sendet einen rohen IR-Code (fortgeschritten). Uno/Nano/Mega senden einen 32-Bit-NEC-Code, ESP32/Pico einen 8-Bit-Befehl. Ein Code, der nicht auf der Fernbedienung ist, vermischt sich nicht mit deren Tasten; lies ihn mit dem Block „roher Code-Wert“.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 PC automatisch finden PC-Code %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Sendet Video, ohne die IP des PCs zu kennen. Gib den „PC-Code“ aus dem Fenster des Kamera-Agenten ein (z. B. B2TZ). Auch wenn sich die PC-Adresse am Schul- oder Heimrouter ändert, findet die Kamera diesen PC wieder. Statt des Blocks „Empfänger einstellen“ verwenden. (Kamera-Agent 1.2 oder neuer)",
   "BKY_BH1750_READ": "☀️ BH1750-Lichtsensor %1 (Adresse %2)",
   "BKY_BH1750_LUX": "Helligkeit (lux)",
   "BKY_BH1750_RAW": "Rohwert",

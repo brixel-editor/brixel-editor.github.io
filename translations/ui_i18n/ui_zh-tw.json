@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "從攝影機擷取畫面並透過UDP傳送。",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 接收器設定 IP %1 連接埠 %2 區塊大小 %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "設定UDP接收器的IP、連接埠和區塊大小。",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 自動尋找電腦 電腦代碼 %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "不需要知道電腦IP就能傳送影像。請輸入攝影機代理程式視窗中的「電腦代碼」(例如 B2TZ)。即使教室或家裡的路由器上電腦位址改變，攝影機也會重新找到那台電腦。用它代替「接收者設定」積木。(攝影機代理程式 1.2 以上)",
   "BKY_ESP32CAM_SETUP": "📷 攝影機初始化 畫面大小 %1 JPEG品質 %2 亮度 %3 對比度 %4 飽和度 %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "連接WiFi並初始化攝影機。JPEG品質為10-63（數值越低品質越高）。",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi設定 SSID %1 密碼 %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UV 指數",
   "BKY_UV_RAW": "原始值",
   "BKY_UV_READ": "😎UV 感測器讀取值: %1",
-  "BKY_UV_READ_TOOLTIP": "從 UV 感測器讀取 UV 指數、電壓或原始值。",
-  "BKY_UV_SETUP": "😎UV 感測器設定 類比腳位 %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 聲音感測器 (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 聲音感測器 (MAX4466) 腳位 %1 %2",
+
+  "BKY_MAX4466_DB": "聲音大小 (dB)",
+
+  "BKY_MAX4466_LEVEL": "等級 (0-100)",
+
+  "BKY_MAX4466_P2P": "振幅 (原始值)",
+
+  "BKY_MAX4466_OFFSET": "dB 校準值",
+
+  "BKY_MAX4466_READ_TIP": "聽 0.05 秒，告訴你聲音有多大。dB 是估計值（大約 40-95 dB）；請在手機分貝儀 App 旁邊，用校準積木校準一次。等級（0-100）和振幅不需要校準。模組背面的小微調電位器用來調整增益——如果你轉動了它，請重新校準。",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 聲音感測器 腳位 %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "把目前聲音設為這個 dB:",
+
+  "BKY_MAX4466_CAL_SET": "設定 dB 校準值:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "把感測器放在手機分貝儀 App 旁邊，播放一個穩定的聲音，把 App 顯示的 dB 填入「把目前聲音設為這個 dB」。顯示「dB 校準值」並記下來，下次在程式開頭把這個數字填入「設定 dB 校準值」。",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 水下超音波感測器 (UART)",
   "BKY_UWSONAR_SETUP": "🌊 設定水下超音波感測器: RX 腳位 %1 TX 腳位 %2 通訊速度 %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "設定防水(IP68)UART 超音波感測器(DFRobot SEN0598)。請將感測器的白線(TX)連接到 RX 腳位，黃線(RX)連接到 TX 腳位，紅線連接 5V，黑線連接 GND。通訊速度為 115200。感測器必須放入水中才能測量。",
   "BKY_UWSONAR_DISTANCE": "🌊 水下超音波距離 單位 %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "測量到水中物體的距離(2-300 cm)。如果感測器沒有回應，會回傳 -1；如果感測器不在水中，會回傳 0。",
+  "BKY_UV_READ_TOOLTIP": "從 UV 感測器讀取 UV 指數、電壓或原始值。",
+  "BKY_UV_SETUP": "😎UV 感測器設定 類比腳位 %1",
   "BKY_UV_SETUP_TOOLTIP": "初始化 UV 感測器並設定測量變數。",
   "BKY_UV_VOLTAGE": "電壓(V)",
   "BKY_UV_VOLTAGE_MV": "電壓(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "設定紅外線發射器。Uno/Nano 固定由 3 號腳位發射，Mega 固定由 9 號腳位（受計時器限制）；腳位編號只在 ESP32/Pico 上有作用。",
   "BKY_IR_SEND_BUTTON_TIP": "發送紅外線遙控器的按鈕。接收端的 Brixel 紅外線接收器會把它當成按下遙控器上的那個按鈕。",
   "BKY_IR_SEND_RAW_TIP": "發送紅外線原始碼（進階）。Uno/Nano/Mega 發送 32 位元 NEC 碼，ESP32/Pico 發送 8 位元指令。遙控器上沒有的編號不會和遙控器按鈕混在一起，接收端用「原始碼值」積木讀取。",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 自動尋找電腦 電腦代碼 %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "不需要知道電腦IP就能傳送影像。請輸入攝影機代理程式視窗中的「電腦代碼」(例如 B2TZ)。即使教室或家裡的路由器上電腦位址改變，攝影機也會重新找到那台電腦。用它代替「接收者設定」積木。(攝影機代理程式 1.2 以上)",
   "BKY_BH1750_READ": "☀️ BH1750 光照感測器 %1 (位址 %2)",
   "BKY_BH1750_LUX": "亮度 (lux)",
   "BKY_BH1750_RAW": "原始值",

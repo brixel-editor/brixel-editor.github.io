@@ -513,6 +513,12 @@ var DOCS_DATA = {
         ]
       },
       {
+        label: 'Light Sensor (BH1750)',
+        blocks: [
+          { id: 'bh1750_read', name: 'BH1750 light sensor [Light (lux)/Raw value] (address [0x23/0x5C])', params: null, output: 'Number', description: 'Reads light in lux, or the raw value (0-65535). No setup block needed (only the first read takes about 0.2 s). Returns -1 if not connected.' },
+        ]
+      },
+      {
         label: 'Rotary Encoder',
         blocks: [
           { id: 'rotary_setup', name: 'Rotary Init', params: ['DT_PIN', 'CLK_PIN'], output: null, description: 'Setup rotary encoder pins' },
@@ -593,6 +599,13 @@ var DOCS_DATA = {
           { id: 'uv_sensor_setup', name: 'UV Init', params: ['PIN'], output: null, description: 'Setup UV sensor analog pin' },
           { id: 'uv_sensor_calibrate', name: 'UV Calibrate', params: null, output: null, description: 'Calibrate UV sensor' },
           { id: 'uv_sensor_read_value', name: 'Read UV', params: null, output: 'Number', description: 'Return UV index/voltage' }
+        ]
+      },
+      {
+        label: 'Sound Sensor (MAX4466)',
+        blocks: [
+          { id: 'max4466_read', name: 'Sound sensor (MAX4466) pin [ ] [loudness (dB)/level (0-100)/amplitude (raw)/dB calibration value]', params: ['PIN', 'WHAT'], output: 'Number', description: 'Listens for 0.05 s and tells how loud the sound is. dB is an RMS-based estimate (about 40-95 dB) — calibrate once with the calibration block. Level (0-100) and amplitude need no calibration.' },
+          { id: 'max4466_calibrate', name: 'Sound sensor pin [ ] [set current sound to this dB/set dB calibration value] [ ]', params: ['PIN', 'MODE', 'VALUE'], output: null, description: 'Next to a phone sound-meter app, play a steady sound and set it to the app\'s dB. Write down the "dB calibration value" and next time set it at the start.' }
         ]
       },
       {

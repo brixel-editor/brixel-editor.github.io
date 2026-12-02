@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "カメラからフレームをキャプチャしてUDPで送信します。",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 受信者設定 IP %1 ポート %2 チャンクサイズ %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "UDP受信者のIP、ポート、チャンクサイズを設定します。",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 PCを自動で探す PCコード %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "PCのIPを知らなくても映像を送ります。カメラエージェント画面の「PCコード」(例: B2TZ)を入れてください。教室や家のルーターでPCのアドレスが変わっても、そのPCを探し直します。「受信者設定」ブロックの代わりに使います。(カメラエージェント1.2以上)",
   "BKY_ESP32CAM_SETUP": "📷 カメラ初期化 フレームサイズ %1 JPEG品質 %2 明るさ %3 コントラスト %4 彩度 %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "WiFiに接続してカメラを初期化します。JPEG品質は10-63 (低いほど高品質)。",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi設定 SSID %1 パスワード %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UVインデックス",
   "BKY_UV_RAW": "生の値",
   "BKY_UV_READ": "😎UVセンサー 値を読み取る: %1",
-  "BKY_UV_READ_TOOLTIP": "UVセンサーからUVインデックス、電圧、または生の値を読み取ります。",
-  "BKY_UV_SETUP": "😎UVセンサー セットアップ アナログピン %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 サウンドセンサー (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 サウンドセンサー (MAX4466) ピン %1 %2",
+
+  "BKY_MAX4466_DB": "音の大きさ (dB)",
+
+  "BKY_MAX4466_LEVEL": "レベル (0-100)",
+
+  "BKY_MAX4466_P2P": "振幅 (生の値)",
+
+  "BKY_MAX4466_OFFSET": "dB校正値",
+
+  "BKY_MAX4466_READ_TIP": "0.05秒間音を聞いて、音の大きさを知らせます。dBは推定値です（約40-95 dB）。スマホの騒音計アプリのそばで、校正ブロックを使って一度校正してください。レベル（0-100）と振幅は校正がいりません。モジュールの裏の小さなトリマーでゲインを決めます。回したらもう一度校正してください。",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 サウンドセンサー ピン %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "今の音をこのdBに合わせる:",
+
+  "BKY_MAX4466_CAL_SET": "dB校正値を設定:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "センサーをスマホの騒音計アプリのそばに置き、一定の音を鳴らして、アプリのdBを「今の音をこのdBに合わせる」に入れます。「dB校正値」を表示してメモし、次回は最初に、その数字を「dB校正値を設定」に入れます。",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 水中超音波センサー (UART)",
   "BKY_UWSONAR_SETUP": "🌊 水中超音波センサーのセットアップ RXピン %1 TXピン %2 通信速度 %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "防水(IP68)のUART超音波センサー(DFRobot SEN0598)をセットアップします。センサーの白い線(TX)はRXピンに、黄色い線(RX)はTXピンにつなぎ、赤い線は5V、黒い線はGNDにつないでください。通信速度は115200です。センサーを水に入れないと距離を測定できません。",
   "BKY_UWSONAR_DISTANCE": "🌊 水中超音波距離 単位 %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "水中にある物体までの距離を測定します(2-300 cm)。センサーが応答しない場合は-1を返し、センサーが水に入っていない場合は0になります。",
+  "BKY_UV_READ_TOOLTIP": "UVセンサーからUVインデックス、電圧、または生の値を読み取ります。",
+  "BKY_UV_SETUP": "😎UVセンサー セットアップ アナログピン %1",
   "BKY_UV_SETUP_TOOLTIP": "UVセンサーを初期化し、測定変数を設定します。",
   "BKY_UV_VOLTAGE": "電圧(V)",
   "BKY_UV_VOLTAGE_MV": "電圧(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "赤外線送信機を設定します。Uno/Nanoは常に3番ピン、Megaは9番ピンで送信します（タイマーで固定）。ピン番号が効くのはESP32/Picoだけです。",
   "BKY_IR_SEND_BUTTON_TIP": "IRリモコンのボタンを送信します。受信側のBrixelのIR受信機は、リモコンのそのボタンを押したときとまったく同じに読み取ります。",
   "BKY_IR_SEND_RAW_TIP": "IR生コードを送信します（上級者向け）。Uno/Nano/Megは32ビットNECコード、ESP32/Picoは8ビットコマンドです。リモコンにない番号はリモコンのボタンと混ざりません。受信側は「生コード値」ブロックで読みます。",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 PCを自動で探す PCコード %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "PCのIPを知らなくても映像を送ります。カメラエージェント画面の「PCコード」(例: B2TZ)を入れてください。教室や家のルーターでPCのアドレスが変わっても、そのPCを探し直します。「受信者設定」ブロックの代わりに使います。(カメラエージェント1.2以上)",
   "BKY_BH1750_READ": "☀️ BH1750 照度センサー %1 (アドレス %2)",
   "BKY_BH1750_LUX": "明るさ (lux)",
   "BKY_BH1750_RAW": "生の値",

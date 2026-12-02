@@ -23,6 +23,16 @@ const XTERM_URL    = 'https://unpkg.com/xterm@5.3.0/lib/xterm.js';
 const XTERMPTY_URL = 'https://unpkg.com/xterm-pty/index.js';
 
 export class BrixelWasmCompiler {
+  /** 컴파일러 파일을 서버에서 못 받았을 때 사용자에게 보일 문구(원인 코드는 괄호 안) */
+  static serverMissingMsg(why, url) {
+    const name = String(url || '').split('/').pop();
+    const ko = '브라우저 컴파일러 파일(' + name + ')을 서버에서 받지 못했어요 [' + why + ']. ' +
+      '잠시 뒤 다시 해 보거나, PC 에이전트를 설치해 컴파일하세요.';
+    const lang = (typeof window !== 'undefined' && window.IDEI18n && window.IDEI18n.currentLanguage) || 'ko';
+    return lang === 'ko' ? ko : 'Could not download the browser compiler file (' + name + ') from the server [' + why + ']. ' +
+      'Try again later, or install the PC agent to compile.';
+  }
+
   /**
    * @param {object} opts
    * @param {string} opts.assetBase  WASM 자산(load.js/out.js/qemu*.{wasm,data}/dist/vendor) 의 기준 URL (끝에 / 포함)
@@ -71,40 +81,99 @@ export class BrixelWasmCompiler {
    * @param {string} url
    * @param {(pct:number,recv:number,total:number)=>void} [onProg]
    */
+  // ── 내려받은 컴파일러 파일 보관(2026-12-02) ──
+  //   예전엔 Cache API 에 넣었는데 400MB 넘는 .data 는 «Unexpected internal error» 로 저장이 안 돼 새로고침마다 다시 받았다.
+  //   → OPFS(브라우저 전용 파일 저장소 — 큰 파일용)에 저장 + 서버 파일 정보(ETag·수정 시각·크기)를 같이 적어 두고,
+  //     다음에 쓸 때 HEAD 로 서버 정보가 같은지만 확인(서버 판이 바뀌면 다시 받는다 · 오프라인이면 저장본 사용).
+  static _opfsName(url) { return url.replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9._-]/g, '_').slice(-200); }
+  static async _opfsDir() {
+    if (!(navigator.storage && navigator.storage.getDirectory)) return null;
+    const root = await navigator.storage.getDirectory();
+    return root.getDirectoryHandle('brixel-wasm', { create: true });
+  }
+  static _sig(h) { return [h.get('etag') || '', h.get('last-modified') || '', h.get('content-length') || ''].join('|'); }
+  /** 이 주소의 파일이 이미 저장돼 있나(서버와 같은 판인지는 안 본다 — 미리 부팅할지 정할 때) */
+  static async isStored(url) {
+    try {
+      const dir = await BrixelWasmCompiler._opfsDir(); if (!dir) return false;
+      await dir.getFileHandle(BrixelWasmCompiler._opfsName(url) + '.meta');
+      return true;
+    } catch (e) { return false; }
+  }
+
   async _fetchCached(url, onProg) {
-    const CACHE = 'brixel-wasm-v1';
-    let cache = null;
-    try { cache = await caches.open(CACHE); } catch (e) { /* private mode 등 */ }
-    if (cache) {
+    const name = BrixelWasmCompiler._opfsName(url);
+    // 개발 폴더(localhost 의 wasm-<종류>-dev/)는 저장하지 않는다 — 다시 만들면 바로 새 판을 쓰게(2026-12-02)
+    const isDev = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/wasm-[a-z0-9]+-dev\//.test(url);
+    let dir = null;
+    if (!isDev) { try { dir = await BrixelWasmCompiler._opfsDir(); } catch (e) { /* 비공개 창 등 */ } }
+    try { caches.delete('brixel-wasm-v1'); } catch (e) {}   // 옛 Cache API 저장본(안 쓰는 것) 정리
+    if (dir) {
       try {
-        const hit = await cache.match(url);
-        if (hit) { this.onLog('💾 캐시 사용 (다운로드 생략): ' + url.split('/').pop()); return await hit.arrayBuffer(); }
-      } catch (e) {}
+        const meta = JSON.parse(await (await (await dir.getFileHandle(name + '.meta')).getFile()).text());
+        let same = true;
+        try {
+          const h = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+          if (h.ok) same = BrixelWasmCompiler._sig(h.headers) === meta.sig;
+        } catch (e) { /* 오프라인 — 저장본 사용 */ }
+        if (same) {
+          const f = await (await dir.getFileHandle(name)).getFile();
+          if (f.size === meta.size) {
+            this.onLog('💾 저장된 컴파일러 사용 (다운로드 생략): ' + url.split('/').pop());
+            if (onProg) onProg(100, f.size, f.size);
+            return await f.arrayBuffer();
+          }
+        } else {
+          this.onLog('🔄 서버의 컴파일러가 새 판이에요 — 다시 받습니다: ' + url.split('/').pop());
+        }
+      } catch (e) { /* 저장본 없음 */ }
     }
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error('fetch 실패 ' + resp.status + ': ' + url);
+    const resp = await fetch(url, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(BrixelWasmCompiler.serverMissingMsg(resp.status, url));
+    // 웹페이지(HTML)가 대신 오면 = 서버에 파일이 없거나 오류(예전 서비스워커가 index.html 을 대신 주기도 했다)
+    if (/text\/html/i.test(resp.headers.get('content-type') || '')) throw new Error(BrixelWasmCompiler.serverMissingMsg('HTML', url));
     const total = +resp.headers.get('content-length') || 0;
     let buf;
     if (resp.body && total && onProg) {
-      const u8 = new Uint8Array(total);
+      // content-length 는 압축 전송(gzip)이면 «압축된 크기»라 실제 내용보다 작을 수 있다 → 넘치면 버퍼를 키운다
+      //   (예전엔 고정 크기 버퍼에 넣다가 「offset is out of bounds」 로 죽었다 — 2026-12-02)
+      let u8 = new Uint8Array(total);
       const reader = resp.body.getReader();
       let recv = 0, last = -1;
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
+        if (recv + value.length > u8.length) {
+          const bigger = new Uint8Array(Math.max(u8.length * 2, recv + value.length));
+          bigger.set(u8.subarray(0, recv));
+          u8 = bigger;
+        }
         u8.set(value, recv);
         recv += value.length;
-        const pct = Math.round((recv / total) * 100);
+        const pct = Math.min(100, Math.round((recv / total) * 100));
         if (pct !== last) { last = pct; onProg(pct, recv, total); }
       }
-      buf = u8.buffer;
+      buf = recv === u8.length ? u8.buffer : u8.slice(0, recv).buffer;
     } else {
       buf = await resp.arrayBuffer();
     }
-    if (cache) {
+    // .wasm 은 첫 4바이트가 「\0asm」 이어야 한다 — 아니면 엉뚱한 파일(캐시에 넣지 않는다)
+    if (/\.wasm(\?|$)/.test(url)) {
+      const m = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+      if (!(m[0] === 0 && m[1] === 0x61 && m[2] === 0x73 && m[3] === 0x6d)) throw new Error(BrixelWasmCompiler.serverMissingMsg('not wasm', url));
+    }
+    if (dir) {
       try {
-        await cache.put(url, new Response(buf, { headers: { 'Content-Type': resp.headers.get('content-type') || 'application/octet-stream' } }));
-      } catch (e) { this.onLog('⚠️ 캐시 저장 실패(무시): ' + e.message); }
+        try { if (navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+        const fh = await dir.getFileHandle(name, { create: true });
+        const w = await fh.createWritable();
+        await w.write(buf); await w.close();
+        const mh = await dir.getFileHandle(name + '.meta', { create: true });
+        const mw = await mh.createWritable();
+        await mw.write(JSON.stringify({ sig: BrixelWasmCompiler._sig(resp.headers), size: buf.byteLength, url, at: Date.now() }));
+        await mw.close();
+        this.onLog('💾 컴파일러를 이 브라우저에 저장했어요(다음부터 다운로드 생략): ' + url.split('/').pop());
+      } catch (e) { this.onLog('⚠️ 컴파일러 저장 실패(다음에 다시 받아요): ' + e.message); }
     }
     return buf;
   }
@@ -163,8 +232,11 @@ export class BrixelWasmCompiler {
       //  emscripten pthread 워커는 same-origin 또는 blob 스크립트만 허용 → cross-origin(gorillacell)
       //  URL 을 mainScriptUrlOrBlob 에 그대로 쓰면 new Worker() 가 SecurityError 로 막힌다.
       //  blob URL 은 same-origin 으로 취급되어 워커 생성이 가능하다.
-      const outResp = await fetch(base + 'out.js');
-      if (!outResp.ok) throw new Error('out.js fetch 실패: ' + outResp.status);
+      let outResp;
+      try { outResp = await fetch(base + 'out.js'); } catch (e) { throw new Error(BrixelWasmCompiler.serverMissingMsg(e.message, base + 'out.js')); }
+      if (!outResp.ok || /text\/html/i.test(outResp.headers.get('content-type') || '')) {
+        throw new Error(BrixelWasmCompiler.serverMissingMsg(outResp.ok ? 'HTML' : outResp.status, base + 'out.js'));
+      }
       const outBlobUrl = URL.createObjectURL(new Blob([await outResp.text()], { type: 'text/javascript' }));
       Module.mainScriptUrlOrBlob = outBlobUrl;   // 워커가 이 blob URL 로 생성됨 (same-origin)
       Module.preRun = Module.preRun || [];
@@ -258,11 +330,28 @@ export class BrixelWasmCompiler {
     try {
       this._captureBuf = '';
       const b64 = btoa(unescape(encodeURIComponent(code)));
-      let input = 'BRIXEL_BOARD ' + board + '\n';
-      for (let i = 0; i < b64.length; i += 200) input += b64.slice(i, i + 200) + '\n';
-      input += 'BRIXEL_GO\n';
+      const lines = [];
+      for (let i = 0; i < b64.length; i += 200) lines.push(b64.slice(i, i + 200));
+      lines.push('BRIXEL_GO');
       const t0 = performance.now();
-      this._xterm.paste(input);
+      // 2026-12-02: 한꺼번에 붙여 넣으면 VM 의 터미널 입력 버퍼(약 4KB)가 넘쳐 글자가 사라졌다
+      //   (두 번째 컴파일이 «BRIXEL_GO» 를 잃고 끝없이 기다림 — 실측). → 조금씩 보낸다.
+      //   새 VM 은 줄 묶음마다 «BRIXEL_ACK n» 으로 받았다고 알린다. 옛 VM(ACK 없음)은 시간 간격을 두고 보낸다.
+      this._xterm.paste('BRIXEL_BOARD ' + board + '\n');
+      let ackMode = false;
+      try { await this._waitFor(/BRIXEL_ACK 0\r*\n/, 3000); ackMode = true; } catch (e) { /* 옛 VM */ }
+      const STEP = 8;   // 8줄 ≈ 1.6KB — 버퍼의 절반 아래
+      for (let i = 0; i < lines.length; i += STEP) {
+        this._xterm.paste(lines.slice(i, i + STEP).join('\n') + '\n');
+        const sent = Math.min(i + STEP, lines.length);
+        if (sent >= lines.length) break;
+        if (ackMode) {
+          try { await this._waitFor(new RegExp('BRIXEL_ACK ' + sent + '\\r*\\n'), 20000); }
+          catch (e) { ackMode = false; await new Promise((r) => setTimeout(r, 300)); }
+        } else {
+          await new Promise((r) => setTimeout(r, 300));
+        }
+      }
       const rcM = await this._waitFor(/BRIXEL_DONE (\d+)/, 180000);
       const wallMs = Math.round(performance.now() - t0);
       const m = this._captureBuf;
@@ -271,12 +360,22 @@ export class BrixelWasmCompiler {
       const he = m.indexOf('HEX_END');
       let hex = null;
       if (hs >= 0 && he > hs) hex = m.slice(hs + 'HEX_START'.length, he).replace(/\r/g, '').trim();
+      // ESP32·피코(기록 재현 판): 파일은 «FILE_START <이름> <바이트 수>» base64 줄들 «FILE_END» (2026-12-02)
+      const files = [];
+      const fre = /FILE_START (\S+) (\d+)\r*\n([\s\S]*?)FILE_END/g;
+      let fm;
+      while ((fm = fre.exec(m))) {
+        const bin = atob(fm[3].replace(/[^A-Za-z0-9+/=]/g, ''));
+        const data = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
+        if (data.length === +fm[2]) files.push({ name: fm[1], data });
+      }
       const fb = m.match(/FLASH_BYTES=(\d+)/);
       const pct = m.match(/FLASH_PCT=(\d+)/);
       const cms = m.match(/COMPILE_MS=(\d+)/);
       return {
-        ok: rc === 0 && !!hex,
-        rc, hex,
+        ok: rc === 0 && (!!hex || files.length > 0),
+        rc, hex, files,
         flashBytes: fb ? +fb[1] : null,
         flashPct: pct ? +pct[1] : null,
         compileMs: cms ? +cms[1] : null,

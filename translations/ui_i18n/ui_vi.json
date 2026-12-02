@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Chụp khung hình từ camera và gửi qua UDP.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Cấu hình bộ nhận IP %1 Cổng %2 Kích thước khối %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "Đặt IP, cổng và kích thước khối của bộ nhận UDP.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Tự tìm máy tính mã máy tính %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Gửi video mà không cần biết IP của máy tính. Nhập “mã máy tính” hiện trong cửa sổ Camera Agent (vd: B2TZ). Dù địa chỉ máy tính thay đổi trên bộ phát Wi-Fi ở lớp hay ở nhà, camera vẫn tìm lại máy tính đó. Dùng thay cho khối “Cấu hình bộ nhận”. (Camera Agent 1.2 trở lên)",
   "BKY_ESP32CAM_SETUP": "📷 Khởi tạo camera Kích thước %1 Chất lượng JPEG %2 Độ sáng %3 Độ tương phản %4 Độ bão hòa %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "Kết nối WiFi và khởi tạo camera. Chất lượng JPEG: 10-63 (thấp hơn là tốt hơn).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 Cấu hình WiFi SSID %1 Mật khẩu %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "Chỉ số UV",
   "BKY_UV_RAW": "Giá trị thô",
   "BKY_UV_READ": "😎Cảm biến UV đọc giá trị: %1",
-  "BKY_UV_READ_TOOLTIP": "Đọc chỉ số UV, điện áp hoặc giá trị thô từ cảm biến UV.",
-  "BKY_UV_SETUP": "😎Thiết lập cảm biến UV chân tương tự %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Cảm biến âm thanh (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Cảm biến âm thanh (MAX4466) chân %1 %2",
+
+  "BKY_MAX4466_DB": "độ to của âm thanh (dB)",
+
+  "BKY_MAX4466_LEVEL": "mức (0-100)",
+
+  "BKY_MAX4466_P2P": "biên độ (giá trị thô)",
+
+  "BKY_MAX4466_OFFSET": "giá trị hiệu chỉnh dB",
+
+  "BKY_MAX4466_READ_TIP": "Lắng nghe trong 0,05 giây và cho biết âm thanh to cỡ nào. dB là giá trị ước tính (khoảng 40-95 dB); hãy hiệu chỉnh một lần bằng khối hiệu chỉnh bên cạnh ứng dụng đo âm thanh trên điện thoại. Mức (0-100) và biên độ không cần hiệu chỉnh. Biến trở nhỏ ở mặt sau mô-đun chỉnh độ khuếch đại — hãy hiệu chỉnh lại nếu bạn vặn nó.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Cảm biến âm thanh chân %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "đặt âm thanh hiện tại bằng dB này:",
+
+  "BKY_MAX4466_CAL_SET": "đặt giá trị hiệu chỉnh dB:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Đặt cảm biến cạnh ứng dụng đo âm thanh trên điện thoại, phát một âm thanh đều và nhập số dB của ứng dụng vào 'đặt âm thanh hiện tại bằng dB này'. In ra 'giá trị hiệu chỉnh dB', ghi lại, và lần sau hãy nhập con số đó vào 'đặt giá trị hiệu chỉnh dB' ở đầu chương trình.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Cảm Biến Siêu Âm Dưới Nước (UART)",
   "BKY_UWSONAR_SETUP": "🌊 Thiết lập cảm biến siêu âm dưới nước: chân RX %1 chân TX %2 tốc độ truyền thông %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "Thiết lập cảm biến siêu âm UART (DFRobot SEN0598) chống nước (IP68). Nối dây trắng (TX) của cảm biến với chân RX, dây vàng (RX) với chân TX; nối dây đỏ với 5V, dây đen với GND. Tốc độ truyền thông là 115200. Cảm biến chỉ đo được khi nằm trong nước.",
   "BKY_UWSONAR_DISTANCE": "🌊 Khoảng cách siêu âm dưới nước đơn vị %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Đo khoảng cách đến vật thể trong nước (2-300 cm). Trả về -1 nếu cảm biến không phản hồi, và trả về 0 nếu cảm biến không ở trong nước.",
+  "BKY_UV_READ_TOOLTIP": "Đọc chỉ số UV, điện áp hoặc giá trị thô từ cảm biến UV.",
+  "BKY_UV_SETUP": "😎Thiết lập cảm biến UV chân tương tự %1",
   "BKY_UV_SETUP_TOOLTIP": "Khởi tạo cảm biến UV và đặt biến đo.",
   "BKY_UV_VOLTAGE": "Điện áp(V)",
   "BKY_UV_VOLTAGE_MV": "Điện áp(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Thiết lập bộ phát hồng ngoại. Uno/Nano luôn phát ở chân 3 và Mega ở chân 9 (cố định do bộ định thời); số chân chỉ có tác dụng trên ESP32/Pico.",
   "BKY_IR_SEND_BUTTON_TIP": "Gửi một nút của điều khiển từ xa IR. Bộ thu IR của Brixel đọc nó y hệt như nhấn nút đó trên điều khiển.",
   "BKY_IR_SEND_RAW_TIP": "Gửi mã IR thô (nâng cao). Uno/Nano/Mega gửi mã NEC 32 bit; ESP32/Pico gửi lệnh 8 bit. Mã không có trên điều khiển sẽ không lẫn với các nút của nó; hãy đọc bằng khối Giá trị mã thô.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Tự tìm máy tính mã máy tính %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Gửi video mà không cần biết IP của máy tính. Nhập “mã máy tính” hiện trong cửa sổ Camera Agent (vd: B2TZ). Dù địa chỉ máy tính thay đổi trên bộ phát Wi-Fi ở lớp hay ở nhà, camera vẫn tìm lại máy tính đó. Dùng thay cho khối “Cấu hình bộ nhận”. (Camera Agent 1.2 trở lên)",
   "BKY_BH1750_READ": "☀️ Cảm biến ánh sáng BH1750 %1 (địa chỉ %2)",
   "BKY_BH1750_LUX": "Độ sáng (lux)",
   "BKY_BH1750_RAW": "Giá trị thô",

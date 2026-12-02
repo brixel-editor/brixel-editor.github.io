@@ -8,7 +8,7 @@
  *  (coi-serviceworker 와 scope `/` 충돌을 피하려고 COI 로직을 여기로 병합)
  */
 
-const CACHE_VERSION = 'brixel-v10';
+const CACHE_VERSION = 'brixel-v11';   // 2026-12-02 v11: 옛 동적 캐시(컴파일러 대용량 파일이 들어갔던 것) 비우기
 const CACHE_STATIC  = `${CACHE_VERSION}-static`;
 const CACHE_DYNAMIC = `${CACHE_VERSION}-dynamic`;
 
@@ -85,15 +85,20 @@ self.addEventListener('fetch', (event) => {
         fetch(req)
             .then((response) => {
                 // 같은 출처 정상 응답은 캐시(원본 저장) 후 COI 헤더 입혀 반환
-                if (response.status === 200 && response.type === 'basic') {
+                // (2026-12-02) 브라우저 컴파일러 파일(수백 MB~1GB)은 서비스워커 캐시에 넣지 않는다 — brixel-wasm.js 가 OPFS 에 따로 보관
+                const isCompilerAsset = /qemu-system-x86_64\.(data|wasm)(\?|$)|\/wasm-[a-z0-9]+-dev\//.test(request.url);
+                if (response.status === 200 && response.type === 'basic' && !isCompilerAsset) {
                     const copy = response.clone();
                     caches.open(CACHE_DYNAMIC).then((cache) => cache.put(request, copy));
                 }
                 return withCoiHeaders(response);
             })
+            // (2026-12-02) index.html 대체는 «페이지 이동»에만. 예전엔 모든 요청에 index.html 을 돌려줘서,
+            //   브라우저 컴파일러 파일(교차 출처 · 서버 500 → CORS 실패)을 받을 때 웹페이지가 대신 들어가
+            //   「offset is out of bounds」 같은 엉뚱한 오류가 났다. 다른 요청은 캐시에 없으면 실패를 그대로 알린다.
             .catch(() =>
                 caches.match(request)
-                    .then((cached) => cached || caches.match('index.html'))
+                    .then((cached) => cached || (request.mode === 'navigate' ? caches.match('index.html') : null))
                     .then((cached) => cached ? withCoiHeaders(cached) : Response.error())
             )
     );

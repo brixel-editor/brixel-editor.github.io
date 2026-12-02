@@ -512,6 +512,12 @@ var DOCS_DATA = {
         ]
       },
       {
+        label: '조도 센서 (BH1750)',
+        blocks: [
+          { id: 'bh1750_read', name: 'BH1750 조도 센서 [밝기 (lux)/원시값] (주소 [0x23/0x5C])', params: null, output: 'Number', description: '밝기를 lux로, 또는 원시값(0~65535)으로 읽습니다. 설정 블록 없이 바로 씁니다(처음 읽을 때만 약 0.2초). 연결되지 않으면 -1' },
+        ]
+      },
+      {
         label: '로터리 엔코더',
         blocks: [
           { id: 'rotary_setup', name: '로터리 초기화', params: ['DT_PIN', 'CLK_PIN'], output: null, description: '로터리 엔코더 핀 설정' },
@@ -592,6 +598,13 @@ var DOCS_DATA = {
           { id: 'uv_sensor_setup', name: 'UV 초기화', params: ['PIN'], output: null, description: 'UV 센서 아날로그 핀 설정' },
           { id: 'uv_sensor_calibrate', name: 'UV 교정', params: null, output: null, description: 'UV 센서 교정' },
           { id: 'uv_sensor_read_value', name: 'UV 값 읽기', params: null, output: 'Number', description: 'UV 지수/전압 반환' }
+        ]
+      },
+      {
+        label: '소리 센서 (MAX4466)',
+        blocks: [
+          { id: 'max4466_read', name: '소리 센서(MAX4466) 핀 [ ] 의 [소리 세기 (dB)/소리 크기 (0~100)/진폭 (원시값)/dB 보정값]', params: ['PIN', 'WHAT'], output: 'Number', description: '0.05초 동안 소리를 듣고 크기를 알려 줍니다. dB는 RMS(실효값)로 계산한 추정값(약 40~95 dB) — 보정 블록으로 한 번 맞추면 정확해집니다. 크기(0~100)·진폭은 보정 없이 씁니다' },
+          { id: 'max4466_calibrate', name: '소리 센서 핀 [ ] [지금 소리를 이 dB로 맞추기/dB 보정값 정하기] [ ]', params: ['PIN', 'MODE', 'VALUE'], output: null, description: '휴대폰 소음계 앱 옆에서 일정한 소리를 틀고 앱의 dB로 맞춥니다. 그때의 「dB 보정값」을 적어 두었다가 다음엔 시작할 때 「dB 보정값 정하기」로 넣습니다' }
         ]
       },
       {

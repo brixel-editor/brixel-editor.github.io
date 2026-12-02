@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Menangkap frame dari kamera dan mengirim melalui UDP.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Pengaturan penerima IP %1 Port %2 Ukuran potongan %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "Mengatur IP, port, dan ukuran potongan penerima UDP.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Cari PC otomatis kode PC %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Mengirim video tanpa perlu tahu IP PC. Masukkan “kode PC” yang tampil di jendela Camera Agent (mis. B2TZ). Meskipun alamat PC berubah di router kelas atau rumah, kamera akan menemukan PC itu lagi. Gunakan sebagai pengganti blok “Pengaturan penerima”. (Camera Agent 1.2 atau lebih baru)",
   "BKY_ESP32CAM_SETUP": "📷 Inisialisasi kamera Ukuran %1 Kualitas JPEG %2 Kecerahan %3 Kontras %4 Saturasi %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "Terhubung ke WiFi dan menginisialisasi kamera. Kualitas JPEG: 10-63 (lebih rendah lebih baik).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 Pengaturan WiFi SSID %1 Kata Sandi %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "Indeks UV",
   "BKY_UV_RAW": "Nilai Mentah",
   "BKY_UV_READ": "😎Baca Nilai Sensor UV: %1",
-  "BKY_UV_READ_TOOLTIP": "Membaca indeks UV, tegangan atau nilai mentah dari sensor UV.",
-  "BKY_UV_SETUP": "😎Setup Sensor UV Pin Analog %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Sensor Suara (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Sensor suara (MAX4466) pin %1 %2",
+
+  "BKY_MAX4466_DB": "kerasnya suara (dB)",
+
+  "BKY_MAX4466_LEVEL": "tingkat (0-100)",
+
+  "BKY_MAX4466_P2P": "amplitudo (nilai mentah)",
+
+  "BKY_MAX4466_OFFSET": "nilai kalibrasi dB",
+
+  "BKY_MAX4466_READ_TIP": "Mendengarkan selama 0,05 detik dan memberi tahu seberapa keras suaranya. dB adalah perkiraan (sekitar 40-95 dB); kalibrasi sekali dengan blok kalibrasi di samping aplikasi pengukur suara di ponsel. Tingkat (0-100) dan amplitudo tidak perlu kalibrasi. Trimmer kecil di belakang modul mengatur penguatan — kalibrasi lagi jika kamu memutarnya.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Sensor suara pin %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "atur suara saat ini ke dB ini:",
+
+  "BKY_MAX4466_CAL_SET": "tetapkan nilai kalibrasi dB:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Taruh sensor di samping aplikasi pengukur suara di ponsel, putar suara yang stabil, lalu masukkan dB dari aplikasi ke 'atur suara saat ini ke dB ini'. Cetak 'nilai kalibrasi dB', catat, dan lain kali masukkan angka itu ke 'tetapkan nilai kalibrasi dB' di awal.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Sensor Ultrasonik Bawah Air (UART)",
   "BKY_UWSONAR_SETUP": "🌊 Siapkan sensor ultrasonik bawah air: pin RX %1 pin TX %2 kecepatan komunikasi %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "Menyiapkan sensor ultrasonik UART tahan air (IP68) (DFRobot SEN0598). Hubungkan kabel putih sensor (TX) ke pin RX dan kabel kuning (RX) ke pin TX; kabel merah = 5V, kabel hitam = GND. Kecepatan komunikasi adalah 115200. Sensor hanya mengukur saat berada di dalam air.",
   "BKY_UWSONAR_DISTANCE": "🌊 Satuan jarak ultrasonik bawah air %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Mengukur jarak ke benda di dalam air (2-300 cm). Mengembalikan -1 jika sensor tidak merespons, dan 0 jika sensor tidak berada di dalam air.",
+  "BKY_UV_READ_TOOLTIP": "Membaca indeks UV, tegangan atau nilai mentah dari sensor UV.",
+  "BKY_UV_SETUP": "😎Setup Sensor UV Pin Analog %1",
   "BKY_UV_SETUP_TOOLTIP": "Menginisialisasi sensor UV dan mengatur variabel pengukuran.",
   "BKY_UV_VOLTAGE": "Tegangan(V)",
   "BKY_UV_VOLTAGE_MV": "Tegangan(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Mengatur pemancar inframerah. Uno/Nano selalu memancar di pin 3 dan Mega di pin 9 (tetap karena timer); nomor pin hanya berpengaruh di ESP32/Pico.",
   "BKY_IR_SEND_BUTTON_TIP": "Mengirim tombol remote IR. Penerima IR Brixel membacanya persis seperti menekan tombol itu di remote.",
   "BKY_IR_SEND_RAW_TIP": "Mengirim kode IR mentah (lanjutan). Uno/Nano/Mega mengirim kode NEC 32-bit; ESP32/Pico mengirim perintah 8-bit. Kode yang tidak ada di remote tidak tercampur dengan tombol remote; bacalah dengan blok Nilai Kode Mentah.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Cari PC otomatis kode PC %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Mengirim video tanpa perlu tahu IP PC. Masukkan “kode PC” yang tampil di jendela Camera Agent (mis. B2TZ). Meskipun alamat PC berubah di router kelas atau rumah, kamera akan menemukan PC itu lagi. Gunakan sebagai pengganti blok “Pengaturan penerima”. (Camera Agent 1.2 atau lebih baru)",
   "BKY_BH1750_READ": "☀️ Sensor cahaya BH1750 %1 (alamat %2)",
   "BKY_BH1750_LUX": "Cahaya (lux)",
   "BKY_BH1750_RAW": "Nilai mentah",

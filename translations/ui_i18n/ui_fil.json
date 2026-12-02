@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Kumukuha ng frame mula sa camera at ipinapadala via UDP.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Setup ng receiver IP %1 Port %2 Laki ng chunk %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "Itinatakda ang IP, port, at laki ng chunk ng UDP receiver.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Awtomatikong hanapin ang PC code ng PC %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Nagpapadala ng video kahit hindi alam ang IP ng PC. Ilagay ang “code ng PC” na makikita sa window ng Camera Agent (hal. B2TZ). Kahit magbago ang address ng PC sa router sa silid-aralan o sa bahay, mahahanap muli ng camera ang PC na iyon. Gamitin ito kapalit ng block na “Setting ng tatanggap”. (Camera Agent 1.2 pataas)",
   "BKY_ESP32CAM_SETUP": "📷 I-initialize ang camera Laki %1 Kalidad ng JPEG %2 Brightness %3 Contrast %4 Saturation %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "Kumukonekta sa WiFi at ini-initialize ang camera. Kalidad ng JPEG: 10-63 (mas mababa ay mas mabuti).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 Setup ng WiFi SSID %1 Password %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UV Index",
   "BKY_UV_RAW": "Raw na Halaga",
   "BKY_UV_READ": "😎Basahin ang Halaga ng UV Sensor: %1",
-  "BKY_UV_READ_TOOLTIP": "Binabasa ang UV index, boltahe o raw na halaga mula sa UV sensor.",
-  "BKY_UV_SETUP": "😎UV Sensor Setup: Analog Pin %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Sound Sensor (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Sound sensor (MAX4466) pin %1 %2",
+
+  "BKY_MAX4466_DB": "lakas ng tunog (dB)",
+
+  "BKY_MAX4466_LEVEL": "antas (0-100)",
+
+  "BKY_MAX4466_P2P": "amplitude (raw na halaga)",
+
+  "BKY_MAX4466_OFFSET": "halaga ng dB calibration",
+
+  "BKY_MAX4466_READ_TIP": "Nakikinig ng 0.05 s at sinasabi kung gaano kalakas ang tunog. Ang dB ay tantiya lang (mga 40-95 dB); i-calibrate ito nang isang beses gamit ang calibration block sa tabi ng sound-meter app ng telepono. Ang antas (0-100) at amplitude ay hindi kailangan ng calibration. Ang maliit na trimmer sa likod ng module ang nagtatakda ng gain — mag-calibrate ulit kung iikutin mo ito.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Sound sensor pin %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "itakda ang kasalukuyang tunog sa dB na ito:",
+
+  "BKY_MAX4466_CAL_SET": "itakda ang halaga ng dB calibration:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Ilagay ang sensor sa tabi ng sound-meter app ng telepono, magpatugtog ng tuloy-tuloy na tunog at ilagay ang dB ng app sa 'itakda ang kasalukuyang tunog sa dB na ito'. I-print ang 'halaga ng dB calibration', isulat ito, at sa susunod ilagay ang numerong iyon sa 'itakda ang halaga ng dB calibration' sa simula.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Ultrasonic Sensor sa Ilalim ng Tubig (UART)",
   "BKY_UWSONAR_SETUP": "🌊 I-setup ang ultrasonic sensor sa ilalim ng tubig: RX pin %1 TX pin %2 bilis ng komunikasyon %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "I-setup ang waterproof (IP68) na UART ultrasonic sensor (DFRobot SEN0598). Ikonekta ang puting wire ng sensor (TX) sa RX pin at ang dilaw na wire (RX) sa TX pin; pulang wire = 5V, itim na wire = GND. Ang bilis ng komunikasyon ay 115200. Sumusukat lang ang sensor kapag nasa tubig ito.",
   "BKY_UWSONAR_DISTANCE": "🌊 Distansya ng ultrasonic sa ilalim ng tubig unit %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Sinusukat ang distansya hanggang sa bagay na nasa tubig (2-300 cm). Ibinabalik ang -1 kung hindi tumutugon ang sensor, at 0 kung wala sa tubig ang sensor.",
+  "BKY_UV_READ_TOOLTIP": "Binabasa ang UV index, boltahe o raw na halaga mula sa UV sensor.",
+  "BKY_UV_SETUP": "😎UV Sensor Setup: Analog Pin %1",
   "BKY_UV_SETUP_TOOLTIP": "Inisyalisa ang UV sensor at itinatakda ang mga variable ng pagsukat.",
   "BKY_UV_VOLTAGE": "Boltahe(V)",
   "BKY_UV_VOLTAGE_MV": "Boltahe(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Sine-setup ang infrared transmitter. Laging sa pin 3 nagpapadala ang Uno/Nano at sa pin 9 ang Mega (nakapirmi dahil sa timer); mahalaga lang ang numero ng pin sa ESP32/Pico.",
   "BKY_IR_SEND_BUTTON_TIP": "Nagpapadala ng pindutan ng IR remote. Binabasa ito ng Brixel IR receiver na parang pinindot ang pindutang iyon sa remote.",
   "BKY_IR_SEND_RAW_TIP": "Nagpapadala ng raw na IR code (advanced). Ang Uno/Nano/Mega ay 32-bit na NEC code; ang ESP32/Pico ay 8-bit na command. Ang code na wala sa remote ay hindi sasama sa mga pindutan ng remote; basahin ito gamit ang block na Raw na Halaga ng Code.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Awtomatikong hanapin ang PC code ng PC %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Nagpapadala ng video kahit hindi alam ang IP ng PC. Ilagay ang “code ng PC” na makikita sa window ng Camera Agent (hal. B2TZ). Kahit magbago ang address ng PC sa router sa silid-aralan o sa bahay, mahahanap muli ng camera ang PC na iyon. Gamitin ito kapalit ng block na “Setting ng tatanggap”. (Camera Agent 1.2 pataas)",
   "BKY_BH1750_READ": "☀️ BH1750 light sensor %1 (address %2)",
   "BKY_BH1750_LUX": "Liwanag (lux)",
   "BKY_BH1750_RAW": "Raw na value",

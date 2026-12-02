@@ -384,6 +384,8 @@
   "BKY_ESP32CAM_LOOP_TOOLTIP": "Kameradan kadr oladi va UDP orqali yuboradi.",
   "BKY_ESP32CAM_RECEIVER_CONFIG": "📡 Qabul qiluvchi sozlamalari IP %1 Port %2 Bo'lak o'lchami %3",
   "BKY_ESP32CAM_RECEIVER_CONFIG_TOOLTIP": "UDP qabul qiluvchisining IP, port va bo'lak o'lchamini o'rnatadi.",
+  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Kompyuterni avtomatik topish kompyuter kodi %1",
+  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Kompyuter IP manzilini bilmasdan video yuboradi. Kamera agenti oynasida ko‘rsatilgan «kompyuter kodi»ni kiriting (masalan, B2TZ). Sinf yoki uydagi routerda kompyuter manzili o‘zgarsa ham, kamera o‘sha kompyuterni yana topadi. «Qabul qiluvchi sozlamasi» bloki o‘rniga ishlating. (Kamera agenti 1.2 yoki yangisi)",
   "BKY_ESP32CAM_SETUP": "📷 Kamera ishga tushirish O'lchami %1 JPEG sifati %2 Yorug'lik %3 Kontrast %4 To'yinganlik %5",
   "BKY_ESP32CAM_SETUP_TOOLTIP": "WiFi ga ulanadi va kamerani ishga tushiradi. JPEG sifati: 10-63 (past yaxshi).",
   "BKY_ESP32CAM_WIFI_CONFIG": "📡 WiFi sozlamalari SSID %1 Parol %2",
@@ -1442,13 +1444,35 @@
   "BKY_UV_INDEX": "UV Indeksi",
   "BKY_UV_RAW": "Xom Qiymat",
   "BKY_UV_READ": "😎UV Sensori Qiymatini O'qish: %1",
-  "BKY_UV_READ_TOOLTIP": "UV sensoridan UV indeksi, kuchlanish yoki xom qiymatni o'qiydi.",
-  "BKY_UV_SETUP": "😎UV Sensori Sozlamasi Analog Pin %1",
+
+  "BKY_SENSOR_LABEL_MAX4466": "🎤 Tovush sensori (MAX4466)",
+
+  "BKY_MAX4466_READ": "🎤 Tovush sensori (MAX4466) pin %1 %2",
+
+  "BKY_MAX4466_DB": "tovush balandligi (dB)",
+
+  "BKY_MAX4466_LEVEL": "daraja (0-100)",
+
+  "BKY_MAX4466_P2P": "amplituda (xom qiymat)",
+
+  "BKY_MAX4466_OFFSET": "dB kalibrlash qiymati",
+
+  "BKY_MAX4466_READ_TIP": "0,05 soniya tinglaydi va tovush qanchalik baland ekanini aytadi. dB taxminiy qiymat (taxminan 40-95 dB); telefondagi tovush o'lchagich ilovasi yonida kalibrlash bloki bilan bir marta kalibrlang. Daraja (0-100) va amplitudani kalibrlash shart emas. Modul orqasidagi kichik trimmer kuchaytirishni belgilaydi — burasangiz, qayta kalibrlang.",
+
+  "BKY_MAX4466_CALIBRATE": "🎤 Tovush sensori pin %1 %2 %3",
+
+  "BKY_MAX4466_CAL_NOW": "hozirgi tovushni shu dB ga sozla:",
+
+  "BKY_MAX4466_CAL_SET": "dB kalibrlash qiymatini belgila:",
+
+  "BKY_MAX4466_CALIBRATE_TIP": "Sensorni telefondagi tovush o'lchagich ilovasi yoniga qo'ying, bir tekis tovush chaling va ilovadagi dB ni 'hozirgi tovushni shu dB ga sozla' ga kiriting. 'dB kalibrlash qiymati' ni chiqaring, yozib oling va keyingi safar boshida shu raqamni 'dB kalibrlash qiymatini belgila' ga kiriting.",
   "BKY_SENSOR_LABEL_UWSONAR": "🌊 Suv osti ultrasonik sensori (UART)",
   "BKY_UWSONAR_SETUP": "🌊 Suv osti ultrasonik sensorini sozlash: RX pin %1 TX pin %2 aloqa tezligi %3",
   "BKY_UWSONAR_SETUP_TOOLTIP": "Suv o'tkazmaydigan (IP68) UART ultrasonik sensorni (DFRobot SEN0598) sozlaydi. Sensorning oq simini (TX) RX pinga, sariq simini (RX) TX pinga ulang; qizil simni 5V ga, qora simni GND ga ulang. Aloqa tezligi: 115200. Sensor faqat suv ichida o'lchaydi.",
   "BKY_UWSONAR_DISTANCE": "🌊 Suv osti ultrasonik masofa birligi %1",
   "BKY_UWSONAR_DISTANCE_TOOLTIP": "Suvdagi jismgacha bo'lgan masofani o'lchaydi (2-300 cm). Sensor javob bermasa -1, sensor suvda bo'lmasa 0 qaytaradi.",
+  "BKY_UV_READ_TOOLTIP": "UV sensoridan UV indeksi, kuchlanish yoki xom qiymatni o'qiydi.",
+  "BKY_UV_SETUP": "😎UV Sensori Sozlamasi Analog Pin %1",
   "BKY_UV_SETUP_TOOLTIP": "UV sensorini ishga tushiradi va o'lchash o'zgaruvchilarini o'rnatadi.",
   "BKY_UV_VOLTAGE": "Kuchlanish(V)",
   "BKY_UV_VOLTAGE_MV": "Kuchlanish(mV)",
@@ -2059,8 +2083,6 @@
   "BKY_IR_SEND_SETUP_TIP": "Infraqizil uzatuvchini sozlaydi. Uno/Nano doim 3-pindan, Mega 9-pindan yuboradi (taymer sabab qat'iy); pin raqami faqat ESP32/Pico da ahamiyatli.",
   "BKY_IR_SEND_BUTTON_TIP": "IR pultining tugmasini yuboradi. Brixel IR qabul qiluvchisi uni pultdagi o'sha tugma bosilgandek o'qiydi.",
   "BKY_IR_SEND_RAW_TIP": "Xom IR kodini yuboradi (ilg'or). Uno/Nano/Mega 32 bitli NEC kodini, ESP32/Pico 8 bitli buyruqni yuboradi. Pultda yo'q kod pult tugmalari bilan aralashmaydi; uni «Xom Kod Qiymati» bloki bilan o'qing.",
-  "BKY_ESP32CAM_RECEIVER_AUTO": "📡 Kompyuterni avtomatik topish kompyuter kodi %1",
-  "BKY_ESP32CAM_RECEIVER_AUTO_TOOLTIP": "Kompyuter IP manzilini bilmasdan video yuboradi. Kamera agenti oynasida ko‘rsatilgan «kompyuter kodi»ni kiriting (masalan, B2TZ). Sinf yoki uydagi routerda kompyuter manzili o‘zgarsa ham, kamera o‘sha kompyuterni yana topadi. «Qabul qiluvchi sozlamasi» bloki o‘rniga ishlating. (Kamera agenti 1.2 yoki yangisi)",
   "BKY_BH1750_READ": "☀️ BH1750 yorug'lik sensori %1 (manzil %2)",
   "BKY_BH1750_LUX": "Yorug'lik (lux)",
   "BKY_BH1750_RAW": "Xom qiymat",

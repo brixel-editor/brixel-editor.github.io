@@ -1,10 +1,10 @@
 {
-  "version": "3.7.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-02 재생성(웹 에디터 1.4): 등록 블록 625종 기준 — categories = AI 가 쓸 수 있는 블록(520)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.10.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-02 재생성(웹 에디터 1.4): 등록 블록 628종 기준 — categories = AI 가 쓸 수 있는 블록(523)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-02",
   "editor_version": "1.4",
-  "totalBlocks": 625,
-  "totalUsableBlocks": 520,
+  "totalBlocks": 628,
+  "totalUsableBlocks": 523,
   "totalDeprecatedBlocks": 70,
   "totalCategories": 27,
   "nav_structure": [
@@ -3274,7 +3274,7 @@
               "type": "input_value"
             }
           ],
-          "codePattern": "const position = block.getFieldValue('POSITION') || '0';\r\n  const digit = generator.valueToCode(block, 'DIGIT', Arduino.ORDER_ATOMIC) || '0';\r\n\r\n  let code = '';\r\n  code += `uint8_t segmentData = disp...",
+          "codePattern": "const position = block.getFieldValue('POSITION') || '0';\r\n  const digit = generator.valueToCode(block, 'DIGIT', Arduino.ORDER_ATOMIC) || '0';\r\n\r\n  let code = '{\\n';   // 같은 블록을 두 번 쓰면 segmentData 를 다시...",
           "xmlExample": "<block type=\"tm1637_display_digit\"><field name=\"POSITION\">0</field><value name=\"DIGIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
         },
         {
@@ -5986,7 +5986,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "let times = generator.valueToCode(block, 'TIMES', Arduino.ORDER_ATOMIC) || '10';\r\n\r\n  let code = `hx711Scale.tare(${times});\\\\n`;\r\n  return code;",
+          "codePattern": "let times = generator.valueToCode(block, 'TIMES', Arduino.ORDER_ATOMIC) || '10';\r\n\r\n  let code = `hx711Scale.tare(${times});\\n`;\r\n  return code;",
           "xmlExample": "<block type=\"hx711_tare\"><value name=\"TIMES\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "hx711_setup",
@@ -6006,7 +6006,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "let scale = generator.valueToCode(block, 'SCALE', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  let code = `hx711Scale.set_scale(${scale});\\\\n`;\r\n  return code;",
+          "codePattern": "let scale = generator.valueToCode(block, 'SCALE', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  let code = `hx711Scale.set_scale(${scale});\\n`;\r\n  return code;",
           "xmlExample": "<block type=\"hx711_set_scale\"><value name=\"SCALE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description_en": "Sets scale value for weight calculation."
         },
@@ -6039,7 +6039,7 @@
               ]
             }
           ],
-          "codePattern": "let power = block.getFieldValue('POWER');\r\n\r\n  let code;\r\n  if (power === 'UP') {\r\n    code = `hx711Scale.power_up();\\\\n`;\r\n  } else {\r\n    code = `hx711Scale.power_down();\\\\n`;\r\n  }\r\n  return code;",
+          "codePattern": "let power = block.getFieldValue('POWER');\r\n\r\n  let code;\r\n  if (power === 'UP') {\r\n    code = `hx711Scale.power_up();\\n`;\r\n  } else {\r\n    code = `hx711Scale.power_down();\\n`;\r\n  }\r\n  return code;",
           "xmlExample": "<block type=\"hx711_power_control\"><field name=\"POWER\">UP</field></block>",
           "description_en": "Controls sensor power."
         },
@@ -6253,7 +6253,7 @@
           "label_ko": "🔄 로터리 엔코더 카운터 초기화",
           "label_en": "🔄 Rotary Encoder Counter Reset",
           "description": "Reset rotary encoder counter.",
-          "codePattern": "let code = `rotaryCounter = 0;\\\\n`;\r\n  return code;",
+          "codePattern": "let code = `rotaryCounter = 0;\\n`;\r\n  return code;",
           "dependency": {
             "requires_setup": "rotary_setup",
             "setup_description": "로터리 엔코더 초기화"
@@ -6511,7 +6511,7 @@
           "label_ko": "💨 PMS 미세먼지 센서 수동 읽기 요청",
           "label_en": "💨 PMS Fine Dust Sensor Manual Read Request",
           "description": "Request data reading from PMS.",
-          "codePattern": "let code = `pmsSensor.requestRead();\\\\n`;\r\n  return code;",
+          "codePattern": "let code = `pmsSensor.requestRead();\\n`;\r\n  return code;",
           "dependency": {
             "requires_setup": "pms_setup",
             "setup_description": "PMS 미세먼지 센서 초기화"
@@ -7052,7 +7052,7 @@
           "label_ko": "💧탁도 센서 영점 조절 (맑은 물)",
           "label_en": "💧Turbidity Sensor Zero Point Adjustment (Clear Water)",
           "description": "Calibrate turbidity sensor.",
-          "codePattern": "return `// 탁도센서 0점 조정 - 맑은 물에서 실행하세요\r\nfloat calibSum = 0;\r\nfor(int i = 0; i < 50; i++) {\r\n  calibSum += analogRead(TURBIDITY_PIN);\r\n  delay(20);\r\n}\r\nturbidity_cal_voltage = (calibSum / 50.0) * 5.0 / 1...",
+          "codePattern": "return `{ // 탁도센서 0점 조정 - 맑은 물에서 실행하세요 (같은 블록을 두 번 써도 변수가 겹치지 않게 { })\r\nfloat calibSum = 0;\r\nfor(int i = 0; i < 50; i++) {\r\n  calibSum += analogRead(TURBIDITY_PIN);\r\n  delay(20);\r\n}\r\nturbidity_cal_volt...",
           "dependency": {
             "requires_setup": "turbidity_setup",
             "setup_description": "탁도 센서 초기화"
@@ -7134,7 +7134,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const calType = block.getFieldValue('CAL_TYPE');\r\n  const voltage = generator.valueToCode(block, 'VOLTAGE', Arduino.ORDER_ATOMIC) || '990';\r\n\r\n  switch (calType) {\r\n    case 'INDOOR':\r\n      return `/...",
+          "codePattern": "const calType = block.getFieldValue('CAL_TYPE');\r\n  const voltage = generator.valueToCode(block, 'VOLTAGE', Arduino.ORDER_ATOMIC) || '990';\r\n\r\n  switch (calType) {\r\n    case 'INDOOR':\r\n      return `{...",
           "xmlExample": "<block type=\"uv_sensor_calibrate\"><field name=\"CAL_TYPE\">INDOOR</field><value name=\"VOLTAGE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description_en": "Calibrates UV sensor with indoor/outdoor reference."
         },
@@ -7171,8 +7171,10 @@
         },
         {
           "id": "uwsonar_setup",
-          "label_ko": "🌊 Underwater Ultrasonic Sensor Setup: RX pin %1 TX pin %2 Baud rate %3",
-          "description": "Sets up the waterproof (IP68) UART ultrasonic sensor (DFRobot SEN0598). Connect the sensor's white wire (TX) to the RX pin and the yellow wire (RX) to the TX pin; red = 5V, black = GND. Baud rate is 115200. It only measures when the sensor is in water.",
+          "label_ko": "🌊 수중 초음파 센서 설정: RX핀 %1 TX핀 %2 통신 속도 %3",
+          "label_en": "🌊 Underwater Ultrasonic Sensor Setup: RX pin %1 TX pin %2 Baud rate %3",
+          "description": "방수(IP68) UART 초음파 센서(DFRobot SEN0598)를 설정합니다. 센서의 하양선(TX)은 RX핀에, 노랑선(RX)은 TX핀에 연결하고 빨강선은 5V, 검정선은 GND에 연결하세요. 통신 속도는 115200입니다. 센서를 물에 넣어야 거리가 측정됩니다.",
+          "description_en": "Sets up the waterproof (IP68) UART ultrasonic sensor (DFRobot SEN0598). Connect the sensor's white wire (TX) to the RX pin and the yellow wire (RX) to the TX pin; red = 5V, black = GND. The baud rate is 115200. The sensor only measures when it is in water.",
           "inputs": [
             {
               "name": "RX_PIN",
@@ -7190,7 +7192,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const rx = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '4';\r\n  const tx = generator.valueToCode(block, 'TX_PIN', Arduino.ORDER_ATOMIC) || '3';\r\n  const baud = generator.valueToCode...",
+          "codePattern": "const d = Arduino.uwsonarDefaultPins(Arduino.selectedBoard);\r\n  const rx = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || String(d.rx);\r\n  const tx = generator.valueToCode(block, 'TX_...",
           "xmlExample": "<block type=\"uwsonar_setup\"><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"BAUD\"><shadow type=\"math_number\"><field name=\"NUM\">115200</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
@@ -7202,8 +7204,10 @@
         },
         {
           "id": "uwsonar_distance",
-          "label_ko": "🌊 Underwater ultrasonic distance unit %1",
-          "description": "Measures the distance to an object in the water (2-300 cm). Returns -1 if the sensor does not answer. In air the sensor reports 0.",
+          "label_ko": "🌊 수중 초음파 거리 측정 단위 %1",
+          "label_en": "🌊 Underwater ultrasonic distance unit %1",
+          "description": "물속에 있는 물체까지의 거리를 측정합니다(2~300cm). 센서가 응답하지 않으면 -1을 돌려주고, 센서를 물에 넣지 않으면 0이 나옵니다.",
+          "description_en": "Measures the distance to an object in the water (2-300 cm). Returns -1 if the sensor does not answer, and 0 if the sensor is not in water.",
           "inputs": [
             {
               "name": "UNIT",
@@ -7215,12 +7219,68 @@
             }
           ],
           "output": "Number",
-          "codePattern": "_uwsonarEnsure(generator, '4', '3', '115200', false);\r\n  generator.definitions_['uwsonar_func'] = `float _uwSonarRead(bool cm) {\r\n  static bool started = false;\r\n  if (!started) { _UWSONAR_BEGIN(); st...",
+          "codePattern": "const d = Arduino.uwsonarDefaultPins(Arduino.selectedBoard);\r\n  _uwsonarEnsure(generator, String(d.rx), String(d.tx), '115200', false);\r\n  generator.definitions_['uwsonar_func'] = `float _uwSonarRead(...",
           "xmlExample": "<block type=\"uwsonar_distance\"></block>",
           "dependency": {
             "requires_setup": "uwsonar_setup",
-            "setup_description": "Sets up the waterproof (IP68) UART ultrasonic sensor (DFRobot SEN059…"
+            "setup_description": "방수(IP68) UART 초음파 센서(DFRobot SEN0598)를 설정합니다."
           }
+        },
+        {
+          "id": "max4466_read",
+          "label_ko": "🎤 소리 센서(MAX4466) 핀 %1 의 %2",
+          "label_en": "🎤 Sound sensor (MAX4466) pin %1 %2",
+          "description": "0.05초 동안 소리를 듣고 크기를 알려 줍니다. dB는 추정값(약 40~95 dB)이라 보정 블록으로 한 번 맞추면 정확해집니다(휴대폰 소음계 앱 옆에서). 소리 크기(0~100)와 진폭은 보정 없이 씁니다. 모듈 뒤의 작은 가변저항이 증폭률입니다 — 돌렸으면 다시 보정하세요.",
+          "description_en": "Listens for 0.05 s and tells how loud the sound is. dB is an estimate (about 40-95 dB); calibrate it once with the calibration block next to a phone sound-meter app. Level (0-100) and amplitude need no calibration. The small trimmer on the back of the module sets the gain — calibrate again if you turn it.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "DB",
+                "LEVEL",
+                "P2P",
+                "OFFSET"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "Arduino._max4466Defs(generator);\r\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  switch (block.getFieldValue('WHAT')) {\r\n    case 'LEVEL':  return ['brxMicLevel(' ...",
+          "xmlExample": "<block type=\"max4466_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "max4466_calibrate",
+          "label_ko": "🎤 소리 센서 핀 %1 %2 %3",
+          "label_en": "🎤 Sound sensor pin %1 %2 %3",
+          "description": "휴대폰 소음계 앱 옆에 센서를 두고 일정한 소리를 튼 뒤 「지금 소리를 이 dB로 맞추기」에 앱의 dB를 넣으세요. 그때의 「dB 보정값」을 출력해 적어 두었다가, 다음부터는 시작할 때 「dB 보정값 정하기」에 그 숫자를 넣으면 됩니다.",
+          "description_en": "Put the sensor next to a phone sound-meter app, play a steady sound and put the app's dB into 'set current sound to this dB'. Print the 'dB calibration value', write it down, and next time put that number into 'set dB calibration value' at the start.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "MODE",
+              "type": "field_dropdown",
+              "options": [
+                "NOW",
+                "SET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._max4466Defs(generator);\r\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_ATOMIC) || '70';...",
+          "xmlExample": "<block type=\"max4466_calibrate\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">70</field></shadow></value></block>"
         }
       ]
     },
@@ -7286,7 +7346,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const year = generator.valueToCode(block, 'YEAR', Arduino.ORDER_ATOMIC) || '20264';\r\n  const month = generator.valueToC...",
+          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const year = generator.valueToCode(block, 'YEAR', Arduino.ORDER_ATOMIC) || '2026';\r\n  const month = generator.valueToCo...",
           "xmlExample": "<block type=\"ds1307_set_time\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"YEAR\"><shadow type=\"math_number\"><field name=\"NUM\">2024</field></shadow></value><value name=\"MONTH\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"DATE\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"HOUR\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"..."
         },
         {
@@ -7697,7 +7757,7 @@
           "label_en": "🌿 SGP30 Save Baseline (EEPROM Fixed Address)",
           "description": "eCO2→0번 주소, TVOC→2번 주소에 저장합니다.",
           "description_en": "Saves eCO2→address0, TVOC→address2.",
-          "codePattern": "let code = 'uint16_t __eco2=0, __tvoc=0;\\n';\r\n  code += 'sgp.getIAQBaseline(&__eco2, &__tvoc);\\n';\r\n  code += 'EEPROM.put(0, __eco2);\\n';\r\n  code += 'EEPROM.put(2, __tvoc);\\n';\r\n  return code;",
+          "codePattern": "return Arduino._sgpEepromSave(generator, '16', '18');",
           "inputs": [
             {
               "name": "ADDR_E",
@@ -7723,7 +7783,7 @@
           "label_en": "🌿 SGP30 Load Baseline (EEPROM Fixed Address)",
           "description": "0/2번 주소에서 읽어와 setIAQBaseline을 적용합니다.",
           "description_en": "Reads from address 0/2 and applies setIAQBaseline",
-          "codePattern": "let code = 'uint16_t __eco2=0, __tvoc=0;\\n';\r\n  code += 'EEPROM.get(0, __eco2);\\n';\r\n  code += 'EEPROM.get(2, __tvoc);\\n';\r\n  code += 'if (__eco2>0 || __tvoc>0) { sgp.setIAQBaseline(__eco2, __tvoc); }...",
+          "codePattern": "return Arduino._sgpEepromLoad(generator, '16', '18');",
           "dependency": {
             "requires_setup": "sgp30_setup",
             "setup_description": "SGP30 공기질 센서 초기화"
@@ -7749,7 +7809,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const aE = generator.valueToCode(block, 'ADDR_E', Arduino.ORDER_ATOMIC) || '0';\r\n  const aT = generator.valueToCode(block, 'ADDR_T', Arduino.ORDER_ATOMIC) || '2';\r\n  let code = 'uint16_t __eco2=0, __t...",
+          "codePattern": "const aE = generator.valueToCode(block, 'ADDR_E', Arduino.ORDER_ATOMIC) || '16';\r\n  const aT = generator.valueToCode(block, 'ADDR_T', Arduino.ORDER_ATOMIC) || '18';\r\n  return Arduino._sgpEepromSave(ge...",
           "xmlExample": "<block type=\"sgp30_eeprom_save_baseline\"><value name=\"ADDR_E\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ADDR_T\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "deprecated": "2026-10-10 메뉴 블록 `sgp30_baseline_addr` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `sgp30_baseline_addr` 의 드롭다운으로 같은 기능을 쓴다."
         },
@@ -7771,7 +7831,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const aE = generator.valueToCode(block, 'ADDR_E', Arduino.ORDER_ATOMIC) || '0';\r\n  const aT = generator.valueToCode(block, 'ADDR_T', Arduino.ORDER_ATOMIC) || '2';\r\n  let code = 'uint16_t __eco2=0, __t...",
+          "codePattern": "const aE = generator.valueToCode(block, 'ADDR_E', Arduino.ORDER_ATOMIC) || '16';\r\n  const aT = generator.valueToCode(block, 'ADDR_T', Arduino.ORDER_ATOMIC) || '18';\r\n  return Arduino._sgpEepromLoad(ge...",
           "xmlExample": "<block type=\"sgp30_eeprom_load_baseline\"><value name=\"ADDR_E\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ADDR_T\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "deprecated": "2026-10-10 메뉴 블록 `sgp30_baseline_addr` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `sgp30_baseline_addr` 의 드롭다운으로 같은 기능을 쓴다."
         },
@@ -8755,6 +8815,34 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"i2c_weight_value\" gap=\"10\"></block>"
+        },
+        {
+          "id": "bh1750_read",
+          "label_ko": "☀️ BH1750 조도 센서 %1 (주소 %2)",
+          "label_en": "☀️ BH1750 light sensor %1 (address %2)",
+          "description": "BH1750 조도 센서의 밝기를 lux(럭스)로, 또는 센서가 준 원시값(0~65535)으로 읽습니다. 설정 블록 없이 바로 씁니다(처음 읽을 때만 약 0.2초 준비). 연결되지 않으면 -1. 주소: ADDR 핀을 GND에 꽂거나 비워 두면 0x23, VCC에 꽂으면 0x5C.",
+          "description_en": "Reads light from the BH1750 in lux, or the sensor's raw value (0-65535). No setup block needed (only the first read takes about 0.2 s). Returns -1 if not connected. Address: ADDR pin to GND or unconnected = 0x23, to VCC = 0x5C.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "LUX",
+                "RAW"
+              ]
+            },
+            {
+              "name": "ADDR",
+              "type": "field_dropdown",
+              "options": [
+                "0x23",
+                "0x5C"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "Arduino._bh1750Declare(generator);\r\n  const address = block.getFieldValue('ADDR') === '0x5C' ? '0x5C' : '0x23';\r\n  const fn = block.getFieldValue('WHAT') === 'RAW' ? 'bh1750ReadRaw' : 'bh1750ReadLux';...",
+          "xmlExample": "<block type=\"bh1750_read\" gap=\"10\"></block>"
         }
       ]
     },
@@ -10916,7 +11004,7 @@
             }
           ],
           "output": "Boolean",
-          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const filename = generator.valueToCode(block, 'FILENAME', Arduino.ORDER_ATOMIC) || '\"data.txt\"';\r\n\r\n  const code = `SD....",
+          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const filename = generator.valueToCode(block, 'FILENAME', Arduino.ORDER_ATOMIC) || '\"data.txt\"';\r\n\r\n  Arduino._sdDefs(g...",
           "xmlExample": "<block type=\"sd_file_exists\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"FILENAME\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
         },
         {
@@ -10970,7 +11058,7 @@
               "type": "input_value"
             }
           ],
-          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const filename = generator.valueToCode(block, 'FILENAME', Arduino.ORDER_ATOMIC) || '\"data.txt\"';\r\n\r\n  return `SD.remove...",
+          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const filename = generator.valueToCode(block, 'FILENAME', Arduino.ORDER_ATOMIC) || '\"data.txt\"';\r\n\r\n  Arduino._sdDefs(g...",
           "xmlExample": "<block type=\"sd_remove_file\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"FILENAME\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
         },
         {
@@ -10990,7 +11078,7 @@
               "type": "input_value"
             }
           ],
-          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const path = generator.valueToCode(block, 'PATH', Arduino.ORDER_ATOMIC) || '\"mydir\"';\r\n\r\n  return `SD.mkdir(${path});\\n...",
+          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const path = generator.valueToCode(block, 'PATH', Arduino.ORDER_ATOMIC) || '\"mydir\"';\r\n\r\n  Arduino._sdDefs(generator);\r...",
           "xmlExample": "<block type=\"sd_make_directory\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"PATH\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
         },
         {
@@ -11251,7 +11339,7 @@
           "label_en": "📡 RF433MHz Radio Communication Transmit/Receive",
           "description": "RF433MHz 무선 통신 라이브러리를 초기화합니다.",
           "description_en": "Initializes RF433MHz wireless communication library",
-          "codePattern": "generator.definitions_['include_rf433'] = '#if defined(ESP32) || defined(ARDUINO_ARCH_RP2040)\\n' +\n    '  #include <RH_ASK.h>\\n' +\n    '  RH_ASK rf433_driver;\\n' +\n    '#else\\n' +\n    '  #include \"Vir...",
+          "codePattern": "_rf433Defs(block, generator);\n  return '// RF433MHz 무선통신 준비\\n';",
           "inputs": [
             {
               "name": "TX_PIN",
@@ -11284,7 +11372,7 @@
               "check": "String"
             }
           ],
-          "codePattern": "const txPin = generator.valueToCode(block, 'TX_PIN', Arduino.ORDER_ATOMIC) || '12';\n  const message = generator.valueToCode(block, 'MESSAGE', Arduino.ORDER_ATOMIC) || '\"Hello\"';\n  let code = '';\n  cod...",
+          "codePattern": "_rf433Defs(block, generator);\n  const txPin = generator.valueToCode(block, 'TX_PIN', Arduino.ORDER_ATOMIC) || '12';\n  const message = generator.valueToCode(block, 'MESSAGE', Arduino.ORDER_ATOMIC) || '...",
           "xmlExample": "<block type=\"rf433_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MESSAGE\"><shadow type=\"text\"><field name=\"TEXT\"></field></shadow></value></block>"
         },
         {
@@ -11305,7 +11393,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const rxPin = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '11';\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '2000';\n  let code = '';\n  code += '#...",
+          "codePattern": "_rf433Defs(block, generator);\n  const rxPin = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '11';\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '2000...",
           "xmlExample": "<block type=\"rf433_rx_setup\"><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">2000</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
@@ -11322,7 +11410,7 @@
           "label_en": "📡 RF433MHz 1.Prepare to Store Received Data in Buffer",
           "description": "RF433MHz 수신기를 시작하여 데이터 수신을 준비합니다.",
           "description_en": "Starts RF433MHz receiver to prepare receiving data",
-          "codePattern": "let code = '';\n  code += '#if !defined(ESP32) && !defined(ARDUINO_ARCH_RP2040)\\n';\n  code += '  vw_rx_start();\\n';\n  code += '#endif\\n';\n  return code;",
+          "codePattern": "_rf433Defs(block, generator);\n  let code = '';\n  code += '#if !defined(ESP32) && !defined(ARDUINO_ARCH_RP2040)\\n';\n  code += '  vw_rx_start();\\n';\n  code += '#endif\\n';\n  return code;",
           "dependency": {
             "requires_setup": "rf433_rx_setup",
             "setup_description": "RF433MHz 수신기 초기화"
@@ -11336,7 +11424,7 @@
           "description": "수신된 메시지가 있는지 확인합니다.",
           "description_en": "Checks if received message is available",
           "output": "Boolean",
-          "codePattern": "const code = '(defined(ESP32) || defined(ARDUINO_ARCH_RP2040) ? rf433_driver.available() : vw_have_message())';\n  return [code, Arduino.ORDER_ATOMIC];",
+          "codePattern": "_rf433Defs(block, generator);\n  return ['RF433_HAVE()', Arduino.ORDER_ATOMIC];",
           "xmlExample": "<block type=\"rf433_have_message\"></block>"
         },
         {
@@ -11345,7 +11433,7 @@
           "label_en": "📡 RF433MHz 3.Store Received Data in Buffer",
           "description": "수신된 메시지를 버퍼에 저장합니다.",
           "description_en": "Stores received message in buffer",
-          "codePattern": "let code = '';\n  code += '#if defined(ESP32) || defined(ARDUINO_ARCH_RP2040)\\n';\n  code += '  uint8_t rf433_buf[RH_ASK_MAX_MESSAGE_LEN];\\n';\n  code += '  uint8_t rf433_buflen = sizeof(rf433_buf);\\n';\n...",
+          "codePattern": "_rf433Defs(block, generator);\n  let code = '';\n  code += '#if defined(ESP32) || defined(ARDUINO_ARCH_RP2040)\\n';\n  code += '  rf433_buflen = RH_ASK_MAX_MESSAGE_LEN;\\n';\n  code += '  if (!rf433_driver....",
           "dependency": {
             "requires_setup": "rf433_rx_setup",
             "setup_description": "RF433MHz 수신기 초기화"
@@ -11359,7 +11447,7 @@
           "description": "버퍼에 저장된 수신 데이터를 읽습니다.",
           "description_en": "Reads received data stored in buffer",
           "output": "String",
-          "codePattern": "generator.definitions_['var_rf433_result'] = 'String rf433_result = \"\";';\n  const code = '(rf433_result = String((char*)rf433_buf).substring(0, rf433_buflen), rf433_result)';\n  return [code, Arduino.O...",
+          "codePattern": "_rf433Defs(block, generator);\n  return ['String((char *)rf433_buf)', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"rf433_read_data\"></block>"
         },
         {
@@ -11976,7 +12064,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const rx = generator.valueToCode(block, 'RX', Arduino.ORDER_ATOMIC) || '10';\r\n  const tx = generator.valueToCode(block, 'TX', Arduino.ORDER_ATOMIC) || '11';\r\n\r\n  generator.definitions_['include_softse...",
+          "codePattern": "const rx = generator.valueToCode(block, 'RX', Arduino.ORDER_ATOMIC) || '10';\r\n  const tx = generator.valueToCode(block, 'TX', Arduino.ORDER_ATOMIC) || '11';\r\n\r\n  // 보드별 시리얼(2026-12-01): ESP32 에는 Softw...",
           "xmlExample": "<block type=\"huskylens_setup_serial\"><value name=\"RX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"TX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
@@ -13107,8 +13195,10 @@
         },
         {
           "id": "esp32cam_receiver_auto",
-          "label_ko": "PC 자동 찾기 PC 코드 %1",
+          "label_ko": "📡 PC 자동 찾기 PC 코드 %1",
+          "label_en": "📡 Find PC automatically PC code %1",
           "description": "PC IP 를 몰라도 영상을 보냅니다. 카메라 에이전트 창의 「PC 코드」(예: B2TZ)를 넣으세요. 교실·집 공유기에서 PC 주소가 바뀌어도 그 PC 를 다시 찾아갑니다. 「수신자 설정」 블록 대신 씁니다. (카메라 에이전트 1.2 이상)",
+          "description_en": "Sends video without knowing the PC IP. Enter the \"PC code\" shown in the Camera Agent window (e.g. B2TZ). Even if the PC address changes on a classroom or home router, the camera finds that PC again. Use this instead of the \"Receiver settings\" block. (Camera Agent 1.2 or later)",
           "inputs": [
             {
               "name": "CODE",
@@ -13117,7 +13207,7 @@
             }
           ],
           "codePattern": "var code = generator.valueToCode(block, 'CODE', Arduino.ORDER_ATOMIC) || '\"B2TZ\"';\r\n\r\n  generator.definitions_['esp32cam_receiver'] = `\r\n// 수신자(PC) 자동 찾기 — 카메라 에이전트 창의 PC 코드\r\n#define BRIXEL_CAM_AUTO 1...",
-          "xmlExample": "<block type=\"esp32cam_receiver_auto\"><value name=\"CODE\"><shadow type=\"text\"><field name=\"TEXT\"></field></shadow></value></block>",
+          "xmlExample": "<block type=\"esp32cam_receiver_auto\"><value name=\"CODE\"><shadow type=\"text\"><field name=\"TEXT\">B2TZ</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "esp32cam_setup",
             "setup_description": "WiFi에 연결하고 카메라를 초기화합니다."
@@ -13468,8 +13558,10 @@
       "blocks": [
         {
           "id": "mbit_button_pressed",
-          "label_ko": "🔘 button %1 pressed?",
-          "description": "True while the micro:bit button is held down. A+B = both at the same time.",
+          "label_ko": "🔘 %1 버튼 눌림?",
+          "label_en": "🔘 button %1 pressed?",
+          "description": "마이크로비트 버튼을 누르고 있는 동안 참이에요. A+B 는 두 버튼을 함께 누를 때예요.",
+          "description_en": "True while the micro:bit button is held down. A+B = both at the same time.",
           "inputs": [
             {
               "name": "BTN",
@@ -13487,8 +13579,10 @@
         },
         {
           "id": "mbit_when_button",
-          "label_ko": "🔘 when button %1 is pressed",
-          "description": "Put this inside the forever loop. Runs the blocks inside once each time the button is pressed.",
+          "label_ko": "🔘 %1 버튼을 누를 때",
+          "label_en": "🔘 when button %1 is pressed",
+          "description": "반복(loop) 안에 두세요. 버튼을 누를 때마다 안쪽 블록을 한 번 실행해요.",
+          "description_en": "Put this inside the forever loop. Runs the blocks inside once each time the button is pressed.",
           "inputs": [
             {
               "name": "BTN",
@@ -13509,16 +13603,20 @@
         },
         {
           "id": "mbit_logo_touched",
-          "label_ko": "👆 logo touched?",
-          "description": "True while you are touching the gold logo on the front of the micro:bit V2 (touch sensor).",
+          "label_ko": "👆 로고 만짐?",
+          "label_en": "👆 logo touched?",
+          "description": "마이크로비트 V2 앞면의 금색 로고(터치 센서)를 만지고 있는 동안 참이에요.",
+          "description_en": "True while you are touching the gold logo on the front of the micro:bit V2 (touch sensor).",
           "output": "Boolean",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::logoTouched()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_logo_touched\"></block>"
         },
         {
           "id": "mbit_when_logo",
-          "label_ko": "👆 when logo is %1",
-          "description": "Put this inside the forever loop. Runs the blocks inside once when the logo is touched (or released).",
+          "label_ko": "👆 로고를 %1 때",
+          "label_en": "👆 when logo is %1",
+          "description": "반복 안에 두세요. 로고를 만지는(떼는) 순간 안쪽 블록을 한 번 실행해요.",
+          "description_en": "Put this inside the forever loop. Runs the blocks inside once when the logo is touched (or released).",
           "inputs": [
             {
               "name": "EVT",
@@ -13538,8 +13636,10 @@
         },
         {
           "id": "mbit_pin_touched",
-          "label_ko": "✋ pin %1 touched?",
-          "description": "True while you touch the pin. Hold GND with your other hand and touch P0, P1 or P2.",
+          "label_ko": "✋ %1 핀 만짐?",
+          "label_en": "✋ pin %1 touched?",
+          "description": "한 손으로 GND 를 잡고 다른 손으로 P0·P1·P2 를 만지고 있는 동안 참이에요.",
+          "description_en": "True while you touch the pin. Hold GND with your other hand and touch P0, P1 or P2.",
           "inputs": [
             {
               "name": "PIN",
@@ -13557,8 +13657,10 @@
         },
         {
           "id": "mbit_when_pin",
-          "label_ko": "✋ when pin %1 is %2",
-          "description": "Put this inside the forever loop. Hold GND with one hand and touch the pin with the other.",
+          "label_ko": "✋ %1 핀을 %2 때",
+          "label_en": "✋ when pin %1 is %2",
+          "description": "반복 안에 두세요. 한 손으로 GND 를 잡고 다른 손으로 핀을 만지는(떼는) 순간 안쪽 블록을 한 번 실행해요.",
+          "description_en": "Put this inside the forever loop. Hold GND with one hand and touch the pin with the other.",
           "inputs": [
             {
               "name": "PIN",
@@ -13587,8 +13689,10 @@
         },
         {
           "id": "mbit_light_level",
-          "label_ko": "☀️ light level %1",
-          "description": "The LED screen works as a light sensor: 0 (dark) ~ 255 (bright). It compares bright and dark; it is not an exact lux value.",
+          "label_ko": "☀️ 빛 센서 밝기 %1",
+          "label_en": "☀️ light level %1",
+          "description": "LED 화면이 빛 센서 역할을 해요: 0(어두움)~255(밝음). 정밀한 lux 값이 아니라 밝다·어둡다를 비교하는 데 써요.",
+          "description_en": "The LED screen works as a light sensor: 0 (dark) ~ 255 (bright). It compares bright and dark; it is not an exact lux value.",
           "inputs": [
             {
               "name": "UNIT",
@@ -13605,16 +13709,20 @@
         },
         {
           "id": "mbit_sound_level",
-          "label_ko": "🎤 sound level (0~255)",
-          "description": "How loud it is around the micro:bit V2 microphone: 0 (quiet) ~ 255 (loud). The microphone LED turns on while it listens.",
+          "label_ko": "🎤 소리 크기 (0~255)",
+          "label_en": "🎤 sound level (0~255)",
+          "description": "마이크로비트 V2 마이크로 잰 소리 크기예요: 0(조용함)~255(시끄러움). 듣는 동안 마이크 LED 가 켜져요.",
+          "description_en": "How loud it is around the micro:bit V2 microphone: 0 (quiet) ~ 255 (loud). The microphone LED turns on while it listens.",
           "output": "Number",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::soundLevel()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_sound_level\"></block>"
         },
         {
           "id": "mbit_when_sound",
-          "label_ko": "🎤 when sound gets %1",
-          "description": "Put this inside the forever loop. «loud» runs once when the sound rises above the loud threshold, «quiet» when it falls below the quiet threshold.",
+          "label_ko": "🎤 소리가 %1 때",
+          "label_en": "🎤 when sound gets %1",
+          "description": "반복 안에 두세요. «커졌을 때» = 소리가 커짐 기준을 넘어 올라갈 때, «조용해졌을 때» = 다시 조용해짐 기준 아래로 내려갈 때 한 번 실행해요.",
+          "description_en": "Put this inside the forever loop. «loud» runs once when the sound rises above the loud threshold, «quiet» when it falls below the quiet threshold.",
           "inputs": [
             {
               "name": "LV",
@@ -13634,8 +13742,10 @@
         },
         {
           "id": "mbit_sound_threshold",
-          "label_ko": "🎤 set %1 threshold to %2",
-          "description": "Sets the sound level (0~255) where «when sound gets loud / quiet» happens. Defaults: loud 175, quiet 70.",
+          "label_ko": "🎤 소리 %1 기준값을 %2 (으)로 정하기",
+          "label_en": "🎤 set %1 threshold to %2",
+          "description": "「소리가 커졌을 때 / 조용해졌을 때」가 일어나는 소리 크기(0~255)를 정해요. 기본: 커짐 175 · 조용해짐 70.",
+          "description_en": "Sets the sound level (0~255) where «when sound gets loud / quiet» happens. Defaults: loud 175, quiet 70.",
           "inputs": [
             {
               "name": "LV",
@@ -13656,15 +13766,19 @@
         },
         {
           "id": "mbit_mic_off",
-          "label_ko": "🔇 turn microphone off",
-          "description": "Turns the microphone and its LED off. Reading the sound level turns it on again.",
+          "label_ko": "🔇 마이크 끄기",
+          "label_en": "🔇 turn microphone off",
+          "description": "마이크와 마이크 LED 를 꺼요. 소리 크기를 다시 읽으면 켜져요.",
+          "description_en": "Turns the microphone and its LED off. Reading the sound level turns it on again.",
           "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::micOff();\\n';",
           "xmlExample": "<block type=\"mbit_mic_off\"></block>"
         },
         {
           "id": "mbit_when_gesture",
-          "label_ko": "🤚 when %1 is detected",
-          "description": "Put this inside the forever loop. Runs once at the moment the micro:bit is moved this way (shake, tilt, face up/down …).",
+          "label_ko": "🤚 %1 감지될 때",
+          "label_en": "🤚 when %1 is detected",
+          "description": "반복 안에 두세요. 마이크로비트를 그렇게 움직인 순간 안쪽 블록을 한 번 실행해요(흔들기·기울이기·뒤집기 …).",
+          "description_en": "Put this inside the forever loop. Runs once at the moment the micro:bit is moved this way (shake, tilt, face up/down …).",
           "inputs": [
             {
               "name": "GES",
@@ -13693,16 +13807,20 @@
         },
         {
           "id": "mbit_gesture",
-          "label_ko": "🤚 current gesture",
-          "description": "The name of the current gesture (shake, tiltleft, screenup …), or none.",
+          "label_ko": "🤚 현재 제스처",
+          "label_en": "🤚 current gesture",
+          "description": "지금 제스처 이름(shake·tiltleft·screenup …)이에요. 없으면 none 이에요.",
+          "description_en": "The name of the current gesture (shake, tiltleft, screenup …), or none.",
           "output": "String",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::gestureName()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_gesture\"></block>"
         },
         {
           "id": "mbit_accel",
-          "label_ko": "📐 acceleration %1 (mg)",
-          "description": "Acceleration in milli-g (1000 = 1 g of gravity). Lying flat, Z is about -1000. «strength» = size of all three axes together.",
+          "label_ko": "📐 가속도 %1 값 (mg)",
+          "label_en": "📐 acceleration %1 (mg)",
+          "description": "가속도를 mg 단위로 재요(1000 = 중력 1배). 평평히 두면 Z 가 약 -1000 이에요. 「세기」는 세 축을 합친 크기예요.",
+          "description_en": "Acceleration in milli-g (1000 = 1 g of gravity). Lying flat, Z is about -1000. «strength» = size of all three axes together.",
           "inputs": [
             {
               "name": "AXIS",
@@ -13721,8 +13839,10 @@
         },
         {
           "id": "mbit_accel_range",
-          "label_ko": "📐 set acceleration range to %1 g",
-          "description": "A bigger range can measure strong bumps but small movements become less precise.",
+          "label_ko": "📐 가속도 범위를 %1 g 로 정하기",
+          "label_en": "📐 set acceleration range to %1 g",
+          "description": "범위가 클수록 큰 충격을 잴 수 있지만 작은 움직임은 덜 세밀해요.",
+          "description_en": "A bigger range can measure strong bumps but small movements become less precise.",
           "inputs": [
             {
               "name": "G",
@@ -13740,8 +13860,10 @@
         },
         {
           "id": "mbit_magnetic",
-          "label_ko": "🧲 magnetic field %1 (µT)",
-          "description": "Magnetic field in micro-tesla. «strength» = size of all three axes. It gets bigger when a magnet comes close.",
+          "label_ko": "🧲 자기장 %1 값 (µT)",
+          "label_en": "🧲 magnetic field %1 (µT)",
+          "description": "나침반 센서가 잰 자기장(µT)이에요. 「세기」는 세 축을 합친 크기예요. 자석을 가까이 대면 커져요.",
+          "description_en": "Magnetic field in micro-tesla. «strength» = size of all three axes. It gets bigger when a magnet comes close.",
           "inputs": [
             {
               "name": "AXIS",
@@ -13760,8 +13882,10 @@
         },
         {
           "id": "mbit_tilt",
-          "label_ko": "📐 tilt %1 (°)",
-          "description": "How far the micro:bit is tilted, in degrees. Pitch = front/back, roll = left/right.",
+          "label_ko": "📐 기울기 %1 (°)",
+          "label_en": "📐 tilt %1 (°)",
+          "description": "마이크로비트가 기운 각도(°)예요. 피치 = 앞뒤, 롤 = 좌우.",
+          "description_en": "How far the micro:bit is tilted, in degrees. Pitch = front/back, roll = left/right.",
           "inputs": [
             {
               "name": "WHICH",
@@ -13778,39 +13902,49 @@
         },
         {
           "id": "mbit_compass",
-          "label_ko": "🧭 compass heading (°)",
-          "description": "Direction the micro:bit points: 0 = north, 90 = east … Calibrate the compass once first; until then it gives -1.",
+          "label_ko": "🧭 나침반 방위 (°)",
+          "label_en": "🧭 compass heading (°)",
+          "description": "마이크로비트가 가리키는 방향이에요: 0 = 북, 90 = 동 … 처음 한 번 나침반을 보정해야 하고, 그 전에는 -1 이에요.",
+          "description_en": "Direction the micro:bit points: 0 = north, 90 = east … Calibrate the compass once first; until then it gives -1.",
           "output": "Number",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::heading()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_compass\"></block>"
         },
         {
           "id": "mbit_compass_calibrate",
-          "label_ko": "🧭 calibrate compass",
-          "description": "Tilt the micro:bit in every direction until all 25 LEDs on the screen are lit. Needed once before reading the heading; the result is saved and stays after power off.",
+          "label_ko": "🧭 나침반 보정하기",
+          "label_en": "🧭 calibrate compass",
+          "description": "화면의 25칸이 모두 켜질 때까지 마이크로비트를 여러 방향으로 기울여요. 나침반 방위를 읽기 전에 한 번 필요하고, 보정값은 저장돼 전원을 꺼도 남아요.",
+          "description_en": "Tilt the micro:bit in every direction until all 25 LEDs on the screen are lit. Needed once before reading the heading; the result is saved and stays after power off.",
           "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::calibrateCompass();\\n';",
           "xmlExample": "<block type=\"mbit_compass_calibrate\"></block>"
         },
         {
           "id": "mbit_compass_calibrated",
-          "label_ko": "🧭 compass calibrated?",
-          "description": "True after the compass has been calibrated.",
+          "label_ko": "🧭 나침반 보정됨?",
+          "label_en": "🧭 compass calibrated?",
+          "description": "나침반을 보정했으면 참이에요.",
+          "description_en": "True after the compass has been calibrated.",
           "output": "Boolean",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::compassCalibrated()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_compass_calibrated\"></block>"
         },
         {
           "id": "mbit_temperature",
-          "label_ko": "🌡 temperature (℃)",
-          "description": "Temperature of the micro:bit chip in °C. It can read a little higher than the room.",
+          "label_ko": "🌡 내부 온도 (℃)",
+          "label_en": "🌡 temperature (℃)",
+          "description": "마이크로비트 칩의 온도(℃)예요. 방 온도보다 조금 높게 나올 수 있어요.",
+          "description_en": "Temperature of the micro:bit chip in °C. It can read a little higher than the room.",
           "output": "Number",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::temperature()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_temperature\"></block>"
         },
         {
           "id": "mbit_runtime",
-          "label_ko": "⏱ running time %1",
-          "description": "Time since the micro:bit started (milliseconds or microseconds).",
+          "label_ko": "⏱ 작동 시간 %1",
+          "label_en": "⏱ running time %1",
+          "description": "마이크로비트가 켜진 뒤 지난 시간이에요(밀리초 또는 마이크로초).",
+          "description_en": "Time since the micro:bit started (milliseconds or microseconds).",
           "inputs": [
             {
               "name": "UNIT",
@@ -13827,8 +13961,10 @@
         },
         {
           "id": "mbit_show_icon",
-          "label_ko": "🟦 show icon %1",
-          "description": "Shows a picture on the 5×5 LED screen. It stays until something else is shown.",
+          "label_ko": "🟦 LED 화면에 %1 보이기",
+          "label_en": "🟦 show icon %1",
+          "description": "5×5 LED 화면에 그림을 보여 줘요. 다른 것을 보일 때까지 그대로 있어요.",
+          "description_en": "Shows a picture on the 5×5 LED screen. It stays until something else is shown.",
           "inputs": [
             {
               "name": "ICON",
@@ -13861,8 +13997,10 @@
         },
         {
           "id": "mbit_show_text",
-          "label_ko": "🟦 show %1",
-          "description": "Shows letters or a number on the LED screen. One character stays; longer text scrolls from right to left and the next block waits until it has passed.",
+          "label_ko": "🟦 LED 화면에 %1 보이기",
+          "label_en": "🟦 show icon %1",
+          "description": "LED 화면에 글자나 숫자를 보여 줘요. 한 글자는 그대로 있고, 두 글자 이상은 오른쪽에서 왼쪽으로 흘러가요(다 흘러갈 때까지 다음 블록이 기다려요). 영어·숫자·기호만 돼요.",
+          "description_en": "Shows letters or a number on the LED screen. One character stays; longer text scrolls from right to left and the next block waits until it has passed. English letters, digits and symbols only.",
           "inputs": [
             {
               "name": "TEXT",
@@ -13874,8 +14012,10 @@
         },
         {
           "id": "mbit_plot",
-          "label_ko": "🟦 LED x %1 y %2 %3",
-          "description": "Turns one LED on, off, or toggles it. x = 0 (left) … 4 (right), y = 0 (top) … 4 (bottom).",
+          "label_ko": "🟦 LED 가로 %1 세로 %2 %3",
+          "label_en": "🟦 LED x %1 y %2 %3",
+          "description": "LED 하나를 켜거나 끄거나 바꿔요. 가로 0(왼쪽)~4(오른쪽), 세로 0(위)~4(아래).",
+          "description_en": "Turns one LED on, off, or toggles it. x = 0 (left) … 4 (right), y = 0 (top) … 4 (bottom).",
           "inputs": [
             {
               "name": "X",
@@ -13902,15 +14042,19 @@
         },
         {
           "id": "mbit_clear_screen",
-          "label_ko": "🟦 clear screen",
-          "description": "Turns off all LEDs on the screen.",
+          "label_ko": "🟦 LED 화면 지우기",
+          "label_en": "🟦 clear screen",
+          "description": "LED 화면을 모두 꺼요.",
+          "description_en": "Turns off all LEDs on the screen.",
           "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::clearDisplay();\\n';",
           "xmlExample": "<block type=\"mbit_clear_screen\"></block>"
         },
         {
           "id": "mbit_play_note",
-          "label_ko": "🎵 play %1 for %2 beat",
-          "description": "Plays a note on the built-in speaker (one beat = 0.5 s at 120 bpm). The next block waits until the note ends.",
+          "label_ko": "🎵 %1 음을 %2 박자 연주하기",
+          "label_en": "🎵 play %1 for %2 beat",
+          "description": "내장 스피커로 음을 연주해요(한 박자 = 0.5초, 120bpm). 다 연주할 때까지 다음 블록이 기다려요.",
+          "description_en": "Plays a note on the built-in speaker (one beat = 0.5 s at 120 bpm). The next block waits until the note ends.",
           "inputs": [
             {
               "name": "NOTE",
@@ -13951,8 +14095,10 @@
         },
         {
           "id": "mbit_play_tone",
-          "label_ko": "🔊 speaker %1 Hz for %2 ms",
-          "description": "Plays any frequency on the built-in speaker for the given time. 0 Hz = silence.",
+          "label_ko": "🔊 내장 스피커 %1 Hz 를 %2 ms 동안",
+          "label_en": "🔊 speaker %1 Hz for %2 ms",
+          "description": "원하는 높이(Hz)의 소리를 정한 시간만큼 내요. 0 Hz 는 쉬기예요.",
+          "description_en": "Plays any frequency on the built-in speaker for the given time. 0 Hz = silence.",
           "inputs": [
             {
               "name": "FREQ",
@@ -13970,23 +14116,122 @@
         },
         {
           "id": "mbit_stop_sound",
-          "label_ko": "🔇 stop all sounds",
-          "description": "Stops the built-in speaker.",
+          "label_ko": "🔇 모든 소리 끄기",
+          "label_en": "🔇 stop all sounds",
+          "description": "내장 스피커 소리를 멈춰요.",
+          "description_en": "Stops the built-in speaker.",
           "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::stopSound();\\n';",
           "xmlExample": "<block type=\"mbit_stop_sound\"></block>"
         },
         {
           "id": "mbit_show_leds",
-          "label_ko": "🟦 show LEDs %1",
-          "description": "Click the small picture, then click the squares to choose which LEDs light up. The picture stays until something else is shown.",
+          "label_ko": "🟦 LED 화면에 그리기 %1 %2 %3 %4 %5 %6 %7 %8 %9 %10 %11 %12 %13 %14 %15 %16 %17 %18 %19 %20 %21 %22 %23 %24 %25",
+          "description": "칸을 눌러 켤 LED 를 골라요(빨간 칸 = 켜짐). 다른 것을 보일 때까지 그대로 있어요.",
+          "description_en": "Click the squares to choose which LEDs light up (red = on). The picture stays until something else is shown.",
           "inputs": [
             {
-              "name": "LEDS",
+              "name": "L00",
+              "type": "field_input"
+            },
+            {
+              "name": "L01",
+              "type": "field_input"
+            },
+            {
+              "name": "L02",
+              "type": "field_input"
+            },
+            {
+              "name": "L03",
+              "type": "field_input"
+            },
+            {
+              "name": "L04",
+              "type": "field_input"
+            },
+            {
+              "name": "L10",
+              "type": "field_input"
+            },
+            {
+              "name": "L11",
+              "type": "field_input"
+            },
+            {
+              "name": "L12",
+              "type": "field_input"
+            },
+            {
+              "name": "L13",
+              "type": "field_input"
+            },
+            {
+              "name": "L14",
+              "type": "field_input"
+            },
+            {
+              "name": "L20",
+              "type": "field_input"
+            },
+            {
+              "name": "L21",
+              "type": "field_input"
+            },
+            {
+              "name": "L22",
+              "type": "field_input"
+            },
+            {
+              "name": "L23",
+              "type": "field_input"
+            },
+            {
+              "name": "L24",
+              "type": "field_input"
+            },
+            {
+              "name": "L30",
+              "type": "field_input"
+            },
+            {
+              "name": "L31",
+              "type": "field_input"
+            },
+            {
+              "name": "L32",
+              "type": "field_input"
+            },
+            {
+              "name": "L33",
+              "type": "field_input"
+            },
+            {
+              "name": "L34",
+              "type": "field_input"
+            },
+            {
+              "name": "L40",
+              "type": "field_input"
+            },
+            {
+              "name": "L41",
+              "type": "field_input"
+            },
+            {
+              "name": "L42",
+              "type": "field_input"
+            },
+            {
+              "name": "L43",
+              "type": "field_input"
+            },
+            {
+              "name": "L44",
               "type": "field_input"
             }
           ],
-          "codePattern": "Arduino._mbitInclude(generator);\n  var s = String(block.getFieldValue('LEDS') || '');\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      va...",
-          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"LEDS\"></field></block>"
+          "codePattern": "Arduino._mbitInclude(generator);\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      var on = block.getFieldValue('L' + y + x) === 'TRUE';\n ...",
+          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"L01\">TRUE</field><field name=\"L03\">TRUE</field><field name=\"L10\">TRUE</field><field name=\"L11\">TRUE</field><field name=\"L12\">TRUE</field><field name=\"L13\">TRUE</field><field name=\"L14\">TRUE</field><field name=\"L20\">TRUE</field><field name=\"L21\">TRUE</field><field name=\"L22\">TRUE</field><field name=\"L23\">TRUE</field><field name=\"L24\">TRUE</field><field name=\"L31\">TRUE</field><field name=\"L32\">TRUE</field><field name=\"L33\">TRUE</field><field name=\"L42\">TRUE</field></block>"
         }
       ]
     }
