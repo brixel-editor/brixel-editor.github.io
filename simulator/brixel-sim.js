@@ -63,7 +63,7 @@ var SimHost = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
 function avrInterrupt(cpu, addr) {
   const sp = cpu.dataView.getUint16(93, true);
   cpu.data[sp] = cpu.pc & 255;
@@ -77,7 +77,7 @@ function avrInterrupt(cpu, addr) {
   cpu.pc = addr;
 }
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
 var registerSpace = 256;
 var MAX_INTERRUPTS = 128;
 var CPU = class {
@@ -269,7 +269,7 @@ var CPU = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
 function isTwoWordInstruction(opcode) {
   return (
     /* LDS */
@@ -916,7 +916,7 @@ function avrInstruction(cpu) {
   cpu.cycles++;
 }
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
 var ADCReference;
 (function(ADCReference2) {
   ADCReference2[ADCReference2["AVCC"] = 0] = "AVCC";
@@ -1104,7 +1104,7 @@ var AVRADC = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
 var EEPROMMemoryBackend = class {
   constructor(size) {
     this.memory = new Uint8Array(size);
@@ -1203,7 +1203,7 @@ var AVREEPROM = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
 var INT0 = {
   EICR: 105,
   EIMSK: 61,
@@ -1566,7 +1566,7 @@ var AVRIOPort = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
 var SPCR_SPIE = 128;
 var SPCR_SPE = 64;
 var SPCR_DORD = 32;
@@ -1682,7 +1682,7 @@ var AVRSPI = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
 var timer01Dividers = {
   0: 0,
   1: 1,
@@ -2276,7 +2276,7 @@ var AVRTimer = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
 var CTC1 = 1 << 7;
 var PWM1A = 1 << 6;
 var PWM1B_BIT = 1 << 6;
@@ -2326,7 +2326,7 @@ var attinyTimer1Config = {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
 var TWCR_TWINT = 128;
 var TWCR_TWEA = 64;
 var TWCR_TWSTA = 32;
@@ -2476,7 +2476,7 @@ var AVRTWI = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
 var usart0Config = {
   rxCompleteInterrupt: 36,
   dataRegisterEmptyInterrupt: 38,
@@ -2699,7 +2699,7 @@ var AVRUSART = class {
   }
 };
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
 var USIDC = 1 << 4;
 var USIPF = 1 << 5;
 var USIOIF = 1 << 6;
@@ -2713,7 +2713,7 @@ var USIWM1 = 1 << 5;
 var USIOIE = 1 << 6;
 var USISIE = 1 << 7;
 
-// ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
+// D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
 var WDTCSR_WDP3 = 32;
 var WDTCSR_WDE = 8;
 var WDTCSR_WDP2 = 4;
@@ -2857,6 +2857,7 @@ var AvrRuntime = class {
     this.board = board;
     this.fCpu = board.fCpu;
     this._pinListeners = /* @__PURE__ */ new Set();
+    this._lineListeners = /* @__PURE__ */ new Set();
     this._serialByteListeners = /* @__PURE__ */ new Set();
     this._serialLineListeners = /* @__PURE__ */ new Set();
     this._i2cDevices = /* @__PURE__ */ new Map();
@@ -2919,6 +2920,16 @@ var AvrRuntime = class {
     this._pinListeners.add(cb);
     return () => this._pinListeners.delete(cb);
   }
+  /**
+   * 선 레벨 변화 — 열린 드레인(open-drain) 장치용(2026-12-03 TM1637).
+   * TM1637Display 같은 라이브러리는 핀을 LOW 로 둔 채 pinMode 만 바꾼다(OUTPUT = 당겨 내림, INPUT = 놓음 → 모듈 풀업이 HIGH).
+   * 그래서 PORT 값만 보는 onPinChange 에는 아무 변화도 안 온다. 여기서는 선 레벨 = DDR ? PORT : HIGH 로 보고 바뀐 핀마다 부른다.
+   * cb(pin: number, high: boolean, timeUs: number)
+   */
+  onLineChange(cb) {
+    this._lineListeners.add(cb);
+    return () => this._lineListeners.delete(cb);
+  }
   /** 핀의 지금 상태: 'low' | 'high' | 'input' | 'input_pullup' */
   pinState(pin) {
     const [port, bit] = this._portBit(pin);
@@ -2958,19 +2969,40 @@ var AvrRuntime = class {
     this.board.digital.forEach(([port, bit], pin) => {
       bitToPin[port][bit] = pin;
     });
+    this._lineLast = {};
     for (const name of Object.keys(this.ports)) {
       const map = bitToPin[name];
+      const ddrAddr = PORT_CONFIGS[name].DDR;
+      this._lineLast[name] = 255;
       this.ports[name].addListener((value, oldValue) => {
-        if (this._pinListeners.size === 0) return;
-        const changed = value ^ oldValue;
-        if (!changed) return;
-        const t = this.timeUs;
-        for (let bit = 0; bit < 8; bit++) {
-          if (!(changed & 1 << bit)) continue;
-          const pin = map[bit];
-          if (pin === void 0) continue;
-          const high = !!(value & 1 << bit);
-          for (const cb of this._pinListeners) cb(pin, high, t);
+        if (this._pinListeners.size !== 0) {
+          const changed = value ^ oldValue;
+          if (changed) {
+            const t = this.timeUs;
+            for (let bit = 0; bit < 8; bit++) {
+              if (!(changed & 1 << bit)) continue;
+              const pin = map[bit];
+              if (pin === void 0) continue;
+              const high = !!(value & 1 << bit);
+              for (const cb of this._pinListeners) cb(pin, high, t);
+            }
+          }
+        }
+        if (this._lineListeners.size !== 0) {
+          const ddr = this.cpu.data[ddrAddr];
+          const line = (value & ddr | ~ddr) & 255;
+          const changed = line ^ this._lineLast[name];
+          if (changed) {
+            this._lineLast[name] = line;
+            const t = this.timeUs;
+            for (let bit = 0; bit < 8; bit++) {
+              if (!(changed & 1 << bit)) continue;
+              const pin = map[bit];
+              if (pin === void 0) continue;
+              const high = !!(line & 1 << bit);
+              for (const cb of this._lineListeners) cb(pin, high, t);
+            }
+          }
         }
       });
     }
@@ -3179,7 +3211,7 @@ var ServoModel = class {
       if (this._rise === null) return;
       const w = t - this._rise;
       this._rise = null;
-      if (w < 300 || w > 3e3) return;
+      if (w < 300 || w > 5500) return;
       this.pulseUs = w;
       this.pulses++;
       const a = (w - this.minUs) / (this.maxUs - this.minUs) * 180;
@@ -3296,6 +3328,565 @@ var NeoPixelModel = class {
   }
 };
 
+// src/devices/oled.js
+var ARGS_SSD1306 = {
+  32: 1,
+  33: 2,
+  34: 2,
+  38: 6,
+  39: 6,
+  41: 5,
+  42: 5,
+  129: 1,
+  141: 1,
+  163: 2,
+  168: 1,
+  211: 1,
+  213: 1,
+  214: 1,
+  217: 1,
+  218: 1,
+  219: 1
+};
+var ARGS_SH1106 = { 129: 1, 141: 1, 168: 1, 173: 1, 211: 1, 213: 1, 217: 1, 218: 1, 219: 1, 220: 1 };
+var OledModel = class {
+  /** @param {{address?:number, controller?:'ssd1306'|'sh1106'}} o */
+  constructor({ address = 60, controller = "ssd1306" } = {}) {
+    this.address = address;
+    this.controller = controller === "sh1106" ? "sh1106" : "ssd1306";
+    this.ramCols = this.controller === "sh1106" ? 132 : 128;
+    this.colOffset = this.controller === "sh1106" ? 2 : 0;
+    this.args = this.controller === "sh1106" ? ARGS_SH1106 : ARGS_SSD1306;
+    this.reset();
+  }
+  reset() {
+    this.ram = new Uint8Array(this.ramCols * 8);
+    this.page = 0;
+    this.col = 0;
+    this.mode = 2;
+    this.colStart = 0;
+    this.colEnd = 127;
+    this.pageStart = 0;
+    this.pageEnd = 7;
+    this.on = false;
+    this.invert = false;
+    this.allOn = false;
+    this.contrast = 127;
+    this.mux = 63;
+    this.startLine = 0;
+    this.offset = 0;
+    this.segRemap = false;
+    this.comRemap = false;
+    this.scroll = null;
+    this._ctrl = null;
+    this._cmd = null;
+    this._args = [];
+    this._need = 0;
+    this.version = 0;
+  }
+  // ── I2C 장치 규약 ──
+  start() {
+    this._ctrl = null;
+  }
+  stop() {
+    this._ctrl = null;
+  }
+  read() {
+    return this.on ? 0 : 64;
+  }
+  // 상태 읽기(쓰는 라이브러리는 없다)
+  write(byte) {
+    if (this._ctrl === null) {
+      this._ctrl = byte;
+      return true;
+    }
+    const isData = !!(this._ctrl & 64);
+    if (isData) this._data(byte);
+    else this._command(byte);
+    if (this._ctrl & 128) this._ctrl = null;
+    return true;
+  }
+  _data(b) {
+    const i = this.page * this.ramCols + this.col;
+    if (i >= 0 && i < this.ram.length && this.ram[i] !== b) {
+      this.ram[i] = b;
+      this.version++;
+    }
+    if (this.controller === "sh1106") {
+      this.col = (this.col + 1) % this.ramCols;
+      return;
+    }
+    if (this.mode === 0) {
+      if (++this.col > this.colEnd) {
+        this.col = this.colStart;
+        if (++this.page > this.pageEnd) this.page = this.pageStart;
+      }
+    } else if (this.mode === 1) {
+      if (++this.page > this.pageEnd) {
+        this.page = this.pageStart;
+        if (++this.col > this.colEnd) this.col = this.colStart;
+      }
+    } else {
+      this.col = this.col + 1 & 127;
+    }
+  }
+  _command(c) {
+    if (this._need > 0) {
+      this._args.push(c);
+      if (--this._need === 0) this._exec(this._cmd, this._args);
+      return;
+    }
+    const n = this.args[c];
+    if (n) {
+      this._cmd = c;
+      this._args = [];
+      this._need = n;
+      return;
+    }
+    this._exec(c, []);
+  }
+  _exec(c, a) {
+    const sh = this.controller === "sh1106";
+    const changed = () => {
+      this.version++;
+    };
+    if (c <= 15) {
+      this.col = this.col & 240 | c;
+      return;
+    }
+    if (c <= 31) {
+      this.col = (c & 15) << 4 | this.col & 15;
+      if (this.col >= this.ramCols) this.col %= this.ramCols;
+      return;
+    }
+    if (!sh && c === 32) {
+      this.mode = a[0] & 3;
+      return;
+    }
+    if (!sh && c === 33) {
+      this.colStart = a[0] & 127;
+      this.colEnd = a[1] & 127;
+      this.col = this.colStart;
+      return;
+    }
+    if (!sh && c === 34) {
+      this.pageStart = a[0] & 7;
+      this.pageEnd = a[1] & 7;
+      this.page = this.pageStart;
+      return;
+    }
+    if (!sh && (c === 38 || c === 39)) {
+      this.scroll = { dir: c === 38 ? "right" : "left", startPage: a[1] & 7, endPage: a[3] & 7, active: false };
+      changed();
+      return;
+    }
+    if (!sh && (c === 41 || c === 42)) {
+      this.scroll = { dir: c === 41 ? "right" : "left", startPage: a[1] & 7, endPage: a[3] & 7, active: false };
+      changed();
+      return;
+    }
+    if (!sh && c === 46) {
+      if (this.scroll) this.scroll.active = false;
+      changed();
+      return;
+    }
+    if (!sh && c === 47) {
+      if (this.scroll) this.scroll.active = true;
+      changed();
+      return;
+    }
+    if (c >= 64 && c <= 127) {
+      this.startLine = c & 63;
+      changed();
+      return;
+    }
+    if (c === 129) {
+      this.contrast = a[0];
+      changed();
+      return;
+    }
+    if (c === 160 || c === 161) {
+      this.segRemap = c === 161;
+      changed();
+      return;
+    }
+    if (c === 164 || c === 165) {
+      this.allOn = c === 165;
+      changed();
+      return;
+    }
+    if (c === 166 || c === 167) {
+      this.invert = c === 167;
+      changed();
+      return;
+    }
+    if (c === 168) {
+      this.mux = Math.max(15, Math.min(63, a[0] & 63));
+      changed();
+      return;
+    }
+    if (c === 174 || c === 175) {
+      this.on = c === 175;
+      changed();
+      return;
+    }
+    if (c >= 176 && c <= 183) {
+      this.page = c & 7;
+      return;
+    }
+    if (c === 192 || c === 200) {
+      this.comRemap = c === 200;
+      changed();
+      return;
+    }
+    if (c === 211) {
+      this.offset = a[0] & 63;
+      changed();
+      return;
+    }
+    if (sh && c === 220) {
+      this.startLine = a[0] & 127;
+      changed();
+      return;
+    }
+  }
+  /** 보이는 화면 줄 수(멀티플렉스 + 1) */
+  get height() {
+    return this.mux + 1;
+  }
+  /** 화면에 보이는 그대로(128 × height) — 페이지 묶음 바이트 배열(가로 128 × 페이지 수) */
+  screen() {
+    const h = this.height, pages = Math.ceil(h / 8);
+    const out = new Uint8Array(128 * pages);
+    const ram = this.ram, W = this.ramCols;
+    for (let y = 0; y < h; y++) {
+      const row = this.comRemap ? y : h - 1 - y;
+      const line = row + this.startLine + this.offset & 63;
+      const p = line >> 3, bit = 1 << (line & 7);
+      const outByte = (y >> 3) * 128, outBit = 1 << (y & 7);
+      for (let x = 0; x < 128; x++) {
+        const c = this.segRemap ? x + this.colOffset : 127 - x + this.colOffset;
+        if (ram[p * W + c] & bit) out[outByte + x] |= outBit;
+      }
+    }
+    return out;
+  }
+  /** 스냅샷용 상태 */
+  state() {
+    return {
+      w: 128,
+      h: this.height,
+      on: this.on,
+      invert: this.invert,
+      allOn: this.allOn,
+      contrast: this.contrast,
+      // 하드웨어 스크롤(Adafruit startscrollright/left): 칩이 스스로 옮기므로 RAM 은 그대로 — 그림 쪽이 움직여 보인다
+      scroll: this.scroll && this.scroll.active ? { dir: this.scroll.dir, start: this.scroll.startPage, end: this.scroll.endPage } : null,
+      bits: this.screen(),
+      version: this.version
+    };
+  }
+};
+
+// src/devices/tm1637.js
+var Tm1637Model = class {
+  /** @param {import('../avr-runtime.js').AvrRuntime} runtime */
+  constructor(runtime, clkPin, dioPin) {
+    this.rt = runtime;
+    this.clk = digitalIndex(runtime.board, clkPin);
+    this.dio = digitalIndex(runtime.board, dioPin);
+    this.reset();
+    this._off = runtime.onLineChange((pin, high) => {
+      if (pin === this.dio) {
+        this._mcuDio = high;
+        this._dioChanged();
+        return;
+      }
+      if (pin === this.clk) this._clkChanged(high);
+    });
+  }
+  reset() {
+    this.segs = [0, 0, 0, 0, 0, 0];
+    this.on = false;
+    this.brightness = 7;
+    this.version = 0;
+    this._clkHigh = true;
+    this._mcuDio = true;
+    this._line = true;
+    this._inTx = false;
+    this._bits = 0;
+    this._cur = 0;
+    this._first = true;
+    this._ack = 0;
+    this._addr = 0;
+    this._fixed = false;
+    this._writing = false;
+    this._pull(false);
+  }
+  /** 칩이 DIO 를 당기는지 — MCU 가 입력으로 읽는 값(PIN)과 선 레벨에 반영 */
+  _pull(low) {
+    this._ackLow = low;
+    try {
+      this.rt.setDigitalInput(this.dio, !low);
+    } catch (e) {
+    }
+  }
+  _dioChanged() {
+    const line = this._mcuDio && !this._ackLow;
+    if (line === this._line) return;
+    this._line = line;
+    if (!this._clkHigh) return;
+    if (!line) {
+      this._inTx = true;
+      this._bits = 0;
+      this._cur = 0;
+      this._first = true;
+      this._ack = 0;
+    } else {
+      this._inTx = false;
+      this._ack = 0;
+    }
+  }
+  _clkChanged(high) {
+    this._clkHigh = high;
+    if (!high) {
+      if (this._ack === 1) {
+        this._ack = 2;
+        this._pull(true);
+        this._dioChanged();
+      } else if (this._ack === 2) {
+        this._ack = 0;
+        this._pull(false);
+        this._dioChanged();
+      }
+      return;
+    }
+    if (!this._inTx) return;
+    if (this._ack === 2) {
+      this._bits = 0;
+      this._cur = 0;
+      return;
+    }
+    if (this._bits < 8) {
+      if (this._line) this._cur |= 1 << this._bits;
+      if (++this._bits === 8) {
+        this._byte(this._cur);
+        this._ack = 1;
+      }
+    }
+  }
+  _byte(b) {
+    if (this._first) {
+      this._first = false;
+      const kind = b & 192;
+      if (kind === 64) {
+        this._fixed = !!(b & 4);
+        this._writing = false;
+        return;
+      }
+      if (kind === 192) {
+        this._addr = b & 7;
+        this._writing = true;
+        return;
+      }
+      if (kind === 128) {
+        this.on = !!(b & 8);
+        this.brightness = b & 7;
+        this.version++;
+        this._writing = false;
+        return;
+      }
+      this._writing = false;
+      return;
+    }
+    if (!this._writing) return;
+    if (this._addr < 6 && this.segs[this._addr] !== b) {
+      this.segs[this._addr] = b;
+      this.version++;
+    }
+    if (!this._fixed) this._addr++;
+  }
+  state() {
+    return { segs: this.segs.slice(), on: this.on, brightness: this.brightness, version: this.version };
+  }
+  dispose() {
+    if (this._off) this._off();
+  }
+};
+
+// src/devices/ht16k33.js
+var Ht16k33Model = class {
+  constructor({ address = 112 } = {}) {
+    this.address = address;
+    this.reset();
+  }
+  reset() {
+    this.ram = new Uint8Array(16);
+    this.osc = false;
+    this.on = false;
+    this.blink = 0;
+    this.brightness = 15;
+    this._first = true;
+    this._ptr = 0;
+    this._writing = false;
+    this.version = 0;
+  }
+  start() {
+    this._first = true;
+    this._writing = false;
+  }
+  stop() {
+    this._first = true;
+    this._writing = false;
+  }
+  read() {
+    return this.ram[this._ptr & 15];
+  }
+  write(b) {
+    if (this._first) {
+      this._first = false;
+      const hi = b & 240;
+      if (hi === 0) {
+        this._ptr = b & 15;
+        this._writing = true;
+        return true;
+      }
+      if (hi === 32) {
+        this.osc = !!(b & 1);
+        this.version++;
+        return true;
+      }
+      if (hi === 128) {
+        this.on = !!(b & 1);
+        this.blink = b >> 1 & 3;
+        this.version++;
+        return true;
+      }
+      if (hi === 224) {
+        this.brightness = b & 15;
+        this.version++;
+        return true;
+      }
+      return true;
+    }
+    if (this._writing) {
+      if (this.ram[this._ptr] !== b) {
+        this.ram[this._ptr] = b;
+        this.version++;
+      }
+      this._ptr = this._ptr + 1 & 15;
+    }
+    return true;
+  }
+  state() {
+    return { ram: Array.from(this.ram), on: this.on && this.osc, blink: this.blink, brightness: this.brightness, version: this.version };
+  }
+};
+
+// src/devices/pca9685.js
+var OSC = 25e6;
+var Pca9685Model = class {
+  constructor({ address = 64 } = {}) {
+    this.address = address;
+    this.reset();
+  }
+  reset() {
+    this.reg = new Uint8Array(256);
+    this.reg[0] = 17;
+    this.reg[1] = 4;
+    this.reg[254] = 30;
+    this._ptr = 0;
+    this._first = true;
+    this.version = 0;
+  }
+  start(read) {
+    if (!read) this._first = true;
+  }
+  stop() {
+    this._first = true;
+  }
+  read() {
+    const v = this.reg[this._ptr];
+    this._ptr = this._ptr + 1 & 255;
+    return v;
+  }
+  write(b) {
+    if (this._first) {
+      this._first = false;
+      this._ptr = b;
+      return true;
+    }
+    const r = this._ptr;
+    if (r === 254 && !(this.reg[0] & 16)) {
+    } else this.reg[r] = b;
+    if (r >= 250 && r <= 253) for (let n = 0; n < 16; n++) this.reg[6 + 4 * n + (r - 250)] = b;
+    if (r === 0 && b & 128) this.reg[0] = b & 127;
+    this._ptr = r + 1 & 255;
+    this.version++;
+    return true;
+  }
+  get freq() {
+    return OSC / (4096 * (this.reg[254] + 1));
+  }
+  channel(n) {
+    const b = 6 + 4 * n, R = this.reg;
+    const on = R[b] | R[b + 1] << 8, off = R[b + 2] | R[b + 3] << 8;
+    if (off & 4096) return 0;
+    if (on & 4096) return 1;
+    return ((off & 4095) - (on & 4095) + 4096) % 4096 / 4096;
+  }
+  state() {
+    const sleep = !!(this.reg[0] & 16), f = this.freq;
+    const duty = [], us = [];
+    for (let n = 0; n < 16; n++) {
+      const d = sleep ? 0 : this.channel(n);
+      duty.push(Math.round(d * 1e4) / 1e4);
+      us.push(Math.round(d * 1e6 / f));
+    }
+    return { freq: Math.round(f * 10) / 10, sleep, duty, us, version: this.version };
+  }
+};
+
+// src/devices/stepper.js
+var StepperModel = class {
+  /** @param {import('../avr-runtime.js').AvrRuntime} runtime */
+  constructor(runtime, stepPin, dirPin) {
+    this.rt = runtime;
+    this.step = digitalIndex(runtime.board, stepPin);
+    this.dir = digitalIndex(runtime.board, dirPin);
+    this.reset();
+    this._off = runtime.onPinChange((p, high, t) => {
+      if (p === this.dir) {
+        this._dirHigh = high;
+        return;
+      }
+      if (p !== this.step || !high) return;
+      this.pos += this._dirHigh ? 1 : -1;
+      this._times.push(t);
+      if (this._times.length > 32) this._times.shift();
+      this.version++;
+    });
+  }
+  reset() {
+    this.pos = 0;
+    this._dirHigh = false;
+    this._times = [];
+    this.version = 0;
+  }
+  /** 최근 걸음 빠르기(걸음/초) — 마지막 걸음이 0.3초보다 오래전이면 0(멈춤) */
+  get sps() {
+    const n = this._times.length;
+    if (n < 2 || this.rt.timeUs - this._times[n - 1] > 3e5) return 0;
+    return (n - 1) * 1e6 / (this._times[n - 1] - this._times[0]);
+  }
+  state() {
+    return { pos: this.pos, sps: Math.round(this.sps), version: this.version };
+  }
+  dispose() {
+    if (this._off) this._off();
+  }
+};
+
 // src/session.js
 var now = () => typeof performance !== "undefined" ? performance.now() : Date.now();
 var DEVICE_KINDS = {
@@ -3319,6 +3910,30 @@ var DEVICE_KINDS = {
       m.flush();
       return { pixels: m.pixels, frames: m.frames };
     }, dispose: () => m.dispose() };
+  },
+  // 🆕 2026-12-03 — 디스플레이(글자·숫자·그림이 화면에 나오게) · 움직임(PWM 드라이버·스텝 모터)
+  oled: (rt, d) => {
+    const m = new OledModel({ address: d.address ?? 60, controller: d.controller });
+    rt.attachI2C(m.address, m);
+    return { model: m, state: () => m.state() };
+  },
+  tm1637: (rt, d) => {
+    const m = new Tm1637Model(rt, d.clk, d.dio);
+    return { model: m, state: () => m.state(), dispose: () => m.dispose() };
+  },
+  ht16k33: (rt, d) => {
+    const m = new Ht16k33Model({ address: d.address ?? 112 });
+    rt.attachI2C(m.address, m);
+    return { model: m, state: () => m.state() };
+  },
+  pca9685: (rt, d) => {
+    const m = new Pca9685Model({ address: d.address ?? 64 });
+    rt.attachI2C(m.address, m);
+    return { model: m, state: () => m.state() };
+  },
+  stepper: (rt, d) => {
+    const m = new StepperModel(rt, d.step, d.dir);
+    return { model: m, state: () => m.state(), dispose: () => m.dispose() };
   }
 };
 var SimSession = class {
@@ -3495,10 +4110,17 @@ var SimSession = class {
 export {
   AvrRuntime,
   BOARDS,
+  Ht16k33Model,
   LcdI2C,
+  NeoPixelModel,
+  OledModel,
+  Pca9685Model,
   ServoModel,
   SimHost,
   SimSession,
+  StepperModel,
+  Tm1637Model,
+  ToneModel,
   UNSUPPORTED,
   analogChannel,
   digitalIndex,
