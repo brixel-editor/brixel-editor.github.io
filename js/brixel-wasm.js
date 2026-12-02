@@ -233,7 +233,10 @@ export class BrixelWasmCompiler {
       //  URL 을 mainScriptUrlOrBlob 에 그대로 쓰면 new Worker() 가 SecurityError 로 막힌다.
       //  blob URL 은 same-origin 으로 취급되어 워커 생성이 가능하다.
       let outResp;
-      try { outResp = await fetch(base + 'out.js'); } catch (e) { throw new Error(BrixelWasmCompiler.serverMissingMsg(e.message, base + 'out.js')); }
+      // 2026-12-03: 작은 파일(out.js·load.js·arg-module.js)은 늘 새로 받는다 — 서버의 컴파일러를 새 판으로 바꿨는데 브라우저 캐시의
+      //   옛 load.js(.data 안 파일 위치표)가 새 .data 와 섞여 VM 이 «Not a migration stream» 으로 부팅 92% 에서 멈췄다(실측).
+      const fresh = '?v=' + Date.now();
+      try { outResp = await fetch(base + 'out.js' + fresh, { cache: 'no-store' }); } catch (e) { throw new Error(BrixelWasmCompiler.serverMissingMsg(e.message, base + 'out.js')); }
       if (!outResp.ok || /text\/html/i.test(outResp.headers.get('content-type') || '')) {
         throw new Error(BrixelWasmCompiler.serverMissingMsg(outResp.ok ? 'HTML' : outResp.status, base + 'out.js'));
       }
@@ -258,8 +261,8 @@ export class BrixelWasmCompiler {
       Module.getPreloadedPackage = () => dataBuf;
 
       // 3) load.js (데이터 패키지 등록 — getPreloadedPackage 로 즉시) + arg-module.js (QEMU 인자)
-      await this._injectScript(base + 'load.js');
-      await this._injectScript(base + 'arg-module.js');
+      await this._injectScript(base + 'load.js' + fresh);
+      await this._injectScript(base + 'arg-module.js' + fresh);
       this.onProgress(88, 'boot');
 
       // 4) PTY 구성
