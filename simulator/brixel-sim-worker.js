@@ -1,5 +1,5 @@
 (() => {
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
   function avrInterrupt(cpu, addr) {
     const sp = cpu.dataView.getUint16(93, true);
     cpu.data[sp] = cpu.pc & 255;
@@ -13,7 +13,7 @@
     cpu.pc = addr;
   }
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
   var registerSpace = 256;
   var MAX_INTERRUPTS = 128;
   var CPU = class {
@@ -205,7 +205,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
   function isTwoWordInstruction(opcode) {
     return (
       /* LDS */
@@ -852,7 +852,7 @@
     cpu.cycles++;
   }
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
   var ADCReference;
   (function(ADCReference2) {
     ADCReference2[ADCReference2["AVCC"] = 0] = "AVCC";
@@ -1040,7 +1040,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
   var EEPROMMemoryBackend = class {
     constructor(size) {
       this.memory = new Uint8Array(size);
@@ -1139,7 +1139,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
   var INT0 = {
     EICR: 105,
     EIMSK: 61,
@@ -1183,6 +1183,12 @@
     mask: 255,
     offset: 0
   };
+  var portAConfig = {
+    PIN: 32,
+    DDR: 33,
+    PORT: 34,
+    externalInterrupts: []
+  };
   var portBConfig = {
     PIN: 35,
     DDR: 36,
@@ -1206,6 +1212,48 @@
     // Interrupt settings
     pinChange: PCINT2,
     externalInterrupts: [null, null, INT0, INT1]
+  };
+  var portEConfig = {
+    PIN: 44,
+    DDR: 45,
+    PORT: 46,
+    externalInterrupts: []
+  };
+  var portFConfig = {
+    PIN: 47,
+    DDR: 48,
+    PORT: 49,
+    externalInterrupts: []
+  };
+  var portGConfig = {
+    PIN: 50,
+    DDR: 51,
+    PORT: 52,
+    externalInterrupts: []
+  };
+  var portHConfig = {
+    PIN: 256,
+    DDR: 257,
+    PORT: 258,
+    externalInterrupts: []
+  };
+  var portJConfig = {
+    PIN: 259,
+    DDR: 260,
+    PORT: 261,
+    externalInterrupts: []
+  };
+  var portKConfig = {
+    PIN: 262,
+    DDR: 263,
+    PORT: 264,
+    externalInterrupts: []
+  };
+  var portLConfig = {
+    PIN: 265,
+    DDR: 266,
+    PORT: 267,
+    externalInterrupts: []
   };
   var PinState;
   (function(PinState2) {
@@ -1296,9 +1344,9 @@
         const { PCIFR, PCMSK } = pinChange;
         cpu.writeHooks[PCIFR] = (value) => {
           for (const gpio of this.cpu.gpioPorts) {
-            const { PCINT } = gpio;
-            if (PCINT) {
-              cpu.clearInterruptByFlag(PCINT, value);
+            const { PCINT: PCINT3 } = gpio;
+            if (PCINT3) {
+              cpu.clearInterruptByFlag(PCINT3, value);
             }
           }
           return true;
@@ -1306,9 +1354,9 @@
         cpu.writeHooks[PCMSK] = (value) => {
           cpu.data[PCMSK] = value;
           for (const gpio of this.cpu.gpioPorts) {
-            const { PCINT } = gpio;
-            if (PCINT) {
-              cpu.updateInterruptEnable(PCINT, value);
+            const { PCINT: PCINT3 } = gpio;
+            if (PCINT3) {
+              cpu.updateInterruptEnable(PCINT3, value);
             }
           }
           return true;
@@ -1401,7 +1449,7 @@
       }
     }
     toggleInterrupt(pin, risingEdge) {
-      const { cpu, portConfig, externalInts, PCINT } = this;
+      const { cpu, portConfig, externalInts, PCINT: PCINT3 } = this;
       const { externalInterrupts, pinChange } = portConfig;
       const externalConfig = externalInterrupts[pin];
       const external = externalInts[pin];
@@ -1433,10 +1481,10 @@
           }
         }
       }
-      if (pinChange && PCINT && pinChange.mask & 1 << pin) {
+      if (pinChange && PCINT3 && pinChange.mask & 1 << pin) {
         const { PCMSK } = pinChange;
         if (cpu.data[PCMSK] & 1 << pin + pinChange.offset) {
-          cpu.setInterruptFlag(PCINT);
+          cpu.setInterruptFlag(PCINT3);
         }
       }
     }
@@ -1502,7 +1550,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
   var SPCR_SPIE = 128;
   var SPCR_SPE = 64;
   var SPCR_DORD = 32;
@@ -1618,7 +1666,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
   var timer01Dividers = {
     0: 0,
     1: 1,
@@ -2212,7 +2260,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
   var CTC1 = 1 << 7;
   var PWM1A = 1 << 6;
   var PWM1B_BIT = 1 << 6;
@@ -2262,7 +2310,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
   var TWCR_TWINT = 128;
   var TWCR_TWEA = 64;
   var TWCR_TWSTA = 32;
@@ -2412,7 +2460,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
   var usart0Config = {
     rxCompleteInterrupt: 36,
     dataRegisterEmptyInterrupt: 38,
@@ -2635,7 +2683,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
   var USIDC = 1 << 4;
   var USIPF = 1 << 5;
   var USIOIF = 1 << 6;
@@ -2649,7 +2697,7 @@
   var USIOIE = 1 << 6;
   var USISIE = 1 << 7;
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
+  // ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
   var WDTCSR_WDP3 = 32;
   var WDTCSR_WDE = 8;
   var WDTCSR_WDP2 = 4;
@@ -2720,6 +2768,97 @@
     ["C", 5]
     // D14~D19 = A0~A5
   ];
+  var ATMEGA2560_DIGITAL = [
+    ["E", 0],
+    ["E", 1],
+    ["E", 4],
+    ["E", 5],
+    ["G", 5],
+    ["E", 3],
+    ["H", 3],
+    ["H", 4],
+    ["H", 5],
+    ["H", 6],
+    // 0~9
+    ["B", 4],
+    ["B", 5],
+    ["B", 6],
+    ["B", 7],
+    ["J", 1],
+    ["J", 0],
+    ["H", 1],
+    ["H", 0],
+    ["D", 3],
+    ["D", 2],
+    // 10~19
+    ["D", 1],
+    ["D", 0],
+    ["A", 0],
+    ["A", 1],
+    ["A", 2],
+    ["A", 3],
+    ["A", 4],
+    ["A", 5],
+    ["A", 6],
+    ["A", 7],
+    // 20~29
+    ["C", 7],
+    ["C", 6],
+    ["C", 5],
+    ["C", 4],
+    ["C", 3],
+    ["C", 2],
+    ["C", 1],
+    ["C", 0],
+    ["D", 7],
+    ["G", 2],
+    // 30~39
+    ["G", 1],
+    ["G", 0],
+    ["L", 7],
+    ["L", 6],
+    ["L", 5],
+    ["L", 4],
+    ["L", 3],
+    ["L", 2],
+    ["L", 1],
+    ["L", 0],
+    // 40~49
+    ["B", 3],
+    ["B", 2],
+    ["B", 1],
+    ["B", 0],
+    // 50~53
+    ["F", 0],
+    ["F", 1],
+    ["F", 2],
+    ["F", 3],
+    ["F", 4],
+    ["F", 5],
+    ["F", 6],
+    ["F", 7],
+    // 54~61 = A0~A7
+    ["K", 0],
+    ["K", 1],
+    ["K", 2],
+    ["K", 3],
+    ["K", 4],
+    ["K", 5],
+    ["K", 6],
+    ["K", 7]
+    // 62~69 = A8~A15
+  ];
+  var range = (n) => Array.from({ length: n }, (_, i) => i);
+  var ANALOG_NAMES = (n) => Object.fromEntries(range(n).map((i) => ["A" + i, i]));
+  var MEGA_BASE = {
+    mcu: "atmega2560",
+    fCpu: 16e6,
+    flashBytes: 262144,
+    sramBytes: 8448,
+    // avr8js 데이터 공간 = sramBytes + 0x100 → 0x2200(메가 레지스터는 0x1FF 까지, SRAM 0x200~0x21FF)
+    digital: ATMEGA2560_DIGITAL,
+    vref: 5
+  };
   var BOARDS = {
     uno: {
       id: "uno",
@@ -2731,6 +2870,8 @@
       digital: ATMEGA328P_DIGITAL,
       analog: { A0: 0, A1: 1, A2: 2, A3: 3, A4: 4, A5: 5 },
       // 이름 → ADC 채널
+      analogBase: 14,
+      // 디지털 번호 14 = A0
       vref: 5,
       i2c: { sda: "A4", scl: "A5" }
     },
@@ -2743,31 +2884,181 @@
       sramBytes: 2048,
       digital: ATMEGA328P_DIGITAL,
       analog: { A0: 0, A1: 1, A2: 2, A3: 3, A4: 4, A5: 5, A6: 6, A7: 7 },
+      analogBase: 14,
       vref: 5,
       i2c: { sda: "A4", scl: "A5" }
+    },
+    mega: {
+      id: "mega",
+      name: "Arduino Mega 2560",
+      ...MEGA_BASE,
+      analog: ANALOG_NAMES(16),
+      analogBase: 54,
+      i2c: { sda: "20", scl: "21" }
+    },
+    // 마이크로비트 V2 — 메가 2560 대역(위 머리말)
+    microbit: {
+      id: "microbit",
+      name: "micro:bit V2 (\uBA54\uAC00 \uB300\uC5ED \uC2E4\uD589)",
+      ...MEGA_BASE,
+      analog: {},
+      analogByPin: [0, 1, 2, 3, 4, 10],
+      // analogRead 를 쓸 수 있는 마이크로비트 핀 → 같은 번호의 ADC 채널
+      analogBase: null,
+      pinPrefix: "P",
+      // 'P12' 도 받는다
+      speakerPin: 40,
+      // 내장 스피커 = 대역 라이브러리가 소리를 내는 메가 핀(shim 의 PIN_SPEAKER 와 같게)
+      i2c: { sda: "20", scl: "19" }
     }
   };
   function digitalIndex(board, pin) {
     if (typeof pin === "number") return pin;
     const s = String(pin).trim().toUpperCase();
     if (/^\d+$/.test(s)) return Number(s);
-    if (/^D\d+$/.test(s)) return Number(s.slice(1));
+    if (/^[DP]\d+$/.test(s)) return Number(s.slice(1));
     if (/^A\d+$/.test(s)) {
       const n = Number(s.slice(1));
-      return n <= 5 ? 14 + n : -1;
+      if (board.analogBase === null || board.analogBase === void 0) return -1;
+      const d = board.analogBase + n;
+      return d < board.digital.length ? d : -1;
     }
     throw new Error(`\uC54C \uC218 \uC5C6\uB294 \uD540 \uC774\uB984: ${pin}`);
   }
   function analogChannel(board, pin) {
-    if (typeof pin === "number") return pin >= 14 && pin <= 19 ? pin - 14 : -1;
+    if (board.analogByPin) {
+      const n = typeof pin === "number" ? pin : Number(String(pin).trim().toUpperCase().replace(/^P/, ""));
+      return board.analogByPin.includes(n) ? n : -1;
+    }
+    if (typeof pin === "number") {
+      const n = Object.keys(board.analog).length;
+      return pin >= board.analogBase && pin < board.analogBase + n ? pin - board.analogBase : -1;
+    }
     const s = String(pin).trim().toUpperCase();
     if (s in board.analog) return board.analog[s];
     if (/^\d+$/.test(s)) return analogChannel(board, Number(s));
     return -1;
   }
 
+  // src/mcu.js
+  var ATMEGA328P = {
+    id: "atmega328p",
+    ports: { B: portBConfig, C: portCConfig, D: portDConfig },
+    timers: [timer0Config, timer1Config, timer2Config],
+    adc: { ...adcConfig, muxChannels: atmega328Channels },
+    usart: usart0Config,
+    twi: twiConfig,
+    spi: spiConfig,
+    eeprom: eepromConfig,
+    eepromBytes: 1024
+  };
+  var v = (n) => (n - 1) * 2;
+  var EXT = (index, EICR, iscOffset, vec) => ({ EICR, EIMSK: 61, EIFR: 60, index, iscOffset, interrupt: v(vec) });
+  var PCINT = (n, PCMSK, vec) => ({ PCIE: n, PCICR: 104, PCIFR: 59, PCMSK, pinChangeInterrupt: v(vec), mask: 255, offset: 0 });
+  var MEGA_PORTS = {
+    A: portAConfig,
+    B: { ...portBConfig, pinChange: PCINT(0, 107, 10) },
+    // PCINT0~7 = PB0~7 (핀 10~13·50~53)
+    C: { ...portCConfig, pinChange: void 0 },
+    D: {
+      ...portDConfig,
+      pinChange: void 0,
+      // INT0~3 = PD0~3 (핀 21·20·19·18)
+      externalInterrupts: [EXT(0, 105, 0, 2), EXT(1, 105, 2, 3), EXT(2, 105, 4, 4), EXT(3, 105, 6, 5)]
+    },
+    E: {
+      ...portEConfig,
+      // INT4~7 = PE4~7 (핀 2·3 = INT4·INT5)
+      externalInterrupts: [null, null, null, null, EXT(4, 106, 0, 6), EXT(5, 106, 2, 7), EXT(6, 106, 4, 8), EXT(7, 106, 6, 9)]
+    },
+    F: portFConfig,
+    G: portGConfig,
+    H: portHConfig,
+    J: portJConfig,
+    K: { ...portKConfig, pinChange: PCINT(2, 109, 12) },
+    // PCINT16~23 = PK0~7 (A8~A15)
+    L: portLConfig
+  };
+  var P = (cfg) => cfg.PORT;
+  var T16 = (base, TIMSK, TIFR, capt, compA, compB, compC, ovf, oc, clk) => ({
+    ...timer1Config,
+    TCCRA: base,
+    TCCRB: base + 1,
+    TCCRC: base + 2,
+    TCNT: base + 4,
+    ICR: base + 6,
+    OCRA: base + 8,
+    OCRB: base + 10,
+    OCRC: base + 12,
+    TIMSK,
+    TIFR,
+    captureInterrupt: v(capt),
+    compAInterrupt: v(compA),
+    compBInterrupt: v(compB),
+    compCInterrupt: v(compC),
+    ovfInterrupt: v(ovf),
+    compPortA: P(oc[0][0]),
+    compPinA: oc[0][1],
+    compPortB: P(oc[1][0]),
+    compPinB: oc[1][1],
+    compPortC: P(oc[2][0]),
+    compPinC: oc[2][1],
+    externalClockPort: P(clk[0]),
+    externalClockPin: clk[1]
+  });
+  var MEGA_TIMERS = [
+    // 타이머0(8비트): OC0A = PB7(핀 13) · OC0B = PG5(핀 4) · millis()
+    {
+      ...timer0Config,
+      compAInterrupt: v(22),
+      compBInterrupt: v(23),
+      ovfInterrupt: v(24),
+      compPortA: P(portBConfig),
+      compPinA: 7,
+      compPortB: P(portGConfig),
+      compPinB: 5,
+      externalClockPort: P(portDConfig),
+      externalClockPin: 7
+    },
+    // 타이머1(16비트): OC1A·B·C = PB5·6·7(핀 11·12·13)
+    T16(128, 111, 54, 17, 18, 19, 20, 21, [[portBConfig, 5], [portBConfig, 6], [portBConfig, 7]], [portDConfig, 6]),
+    // 타이머2(8비트): OC2A = PB4(핀 10) · OC2B = PH6(핀 9) · tone()
+    {
+      ...timer2Config,
+      compAInterrupt: v(14),
+      compBInterrupt: v(15),
+      ovfInterrupt: v(16),
+      compPortA: P(portBConfig),
+      compPinA: 4,
+      compPortB: P(portHConfig),
+      compPinB: 6
+    },
+    // 타이머3: OC3A·B·C = PE3·4·5(핀 5·2·3)
+    T16(144, 113, 56, 32, 33, 34, 35, 36, [[portEConfig, 3], [portEConfig, 4], [portEConfig, 5]], [portEConfig, 6]),
+    // 타이머4: OC4A·B·C = PH3·4·5(핀 6·7·8)
+    T16(160, 114, 57, 42, 43, 44, 45, 46, [[portHConfig, 3], [portHConfig, 4], [portHConfig, 5]], [portHConfig, 7]),
+    // 타이머5: OC5A·B·C = PL3·4·5(핀 46·45·44) · 메가의 Servo 라이브러리가 먼저 쓴다
+    T16(288, 115, 58, 47, 48, 49, 50, 51, [[portLConfig, 3], [portLConfig, 4], [portLConfig, 5]], [portLConfig, 2])
+  ];
+  var MEGA_ADC_CHANNELS = { 30: { type: ADCMuxInputType.Constant, voltage: 1.1 }, 31: { type: ADCMuxInputType.Constant, voltage: 0 } };
+  for (let i = 0; i < 8; i++) {
+    MEGA_ADC_CHANNELS[i] = { type: ADCMuxInputType.SingleEnded, channel: i };
+    MEGA_ADC_CHANNELS[32 + i] = { type: ADCMuxInputType.SingleEnded, channel: 8 + i };
+  }
+  var ATMEGA2560 = {
+    id: "atmega2560",
+    ports: MEGA_PORTS,
+    timers: MEGA_TIMERS,
+    adc: { ...adcConfig, adcInterrupt: v(30), numChannels: 16, muxInputMask: 63, muxChannels: MEGA_ADC_CHANNELS },
+    usart: { ...usart0Config, rxCompleteInterrupt: v(26), dataRegisterEmptyInterrupt: v(27), txCompleteInterrupt: v(28) },
+    twi: { ...twiConfig, twiInterrupt: v(40) },
+    spi: { ...spiConfig, spiInterrupt: v(25) },
+    eeprom: { ...eepromConfig, eepromReadyInterrupt: v(31) },
+    eepromBytes: 4096
+  };
+  var MCUS = { atmega328p: ATMEGA328P, atmega2560: ATMEGA2560 };
+
   // src/avr-runtime.js
-  var PORT_CONFIGS = { B: portBConfig, C: portCConfig, D: portDConfig };
   var STATE_NAME = {
     [PinState.Low]: "low",
     [PinState.High]: "high",
@@ -2780,6 +3071,8 @@
       const board = BOARDS[boardId];
       if (!board) throw new Error(`\uC2DC\uBBAC\uB808\uC774\uC158\uC744 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uB294 \uBCF4\uB4DC: ${boardId}`);
       this.board = board;
+      this.mcu = MCUS[board.mcu];
+      if (!this.mcu) throw new Error(`\uCE69 \uC124\uC815\uC774 \uC5C6\uC2B5\uB2C8\uB2E4: ${board.mcu}`);
       this.fCpu = board.fCpu;
       this._pinListeners = /* @__PURE__ */ new Set();
       this._lineListeners = /* @__PURE__ */ new Set();
@@ -2788,6 +3081,8 @@
       this._i2cDevices = /* @__PURE__ */ new Map();
       this._digitalInputs = /* @__PURE__ */ new Map();
       this._analogVolts = /* @__PURE__ */ new Map();
+      this._memoryDevices = [];
+      this.dutyOverride = /* @__PURE__ */ new Map();
       this.loaded = false;
     }
     /** HEX 를 적재하고 처음부터 다시 시작한다(리셋). */
@@ -2798,19 +3093,22 @@
       this.cpu = cpu;
       this.programBytes = info.bytes;
       this._hexText = hexText;
+      const mcu = this.mcu;
       this.ports = {};
-      for (const name of Object.keys(PORT_CONFIGS)) this.ports[name] = new AVRIOPort(cpu, PORT_CONFIGS[name]);
-      this.timers = [new AVRTimer(cpu, timer0Config), new AVRTimer(cpu, timer1Config), new AVRTimer(cpu, timer2Config)];
-      this.adc = new AVRADC(cpu, { ...adcConfig, muxChannels: atmega328Channels });
-      this.usart = new AVRUSART(cpu, usart0Config, board.fCpu);
-      this.twi = new AVRTWI(cpu, twiConfig, board.fCpu);
-      this.spi = new AVRSPI(cpu, spiConfig, board.fCpu);
-      this.eeprom = new AVREEPROM(cpu, new EEPROMMemoryBackend(1024), eepromConfig);
+      for (const name of Object.keys(mcu.ports)) this.ports[name] = new AVRIOPort(cpu, mcu.ports[name]);
+      this.timers = mcu.timers.map((cfg) => new AVRTimer(cpu, cfg));
+      this.adc = new AVRADC(cpu, mcu.adc);
+      this.usart = new AVRUSART(cpu, mcu.usart, board.fCpu);
+      this.twi = new AVRTWI(cpu, mcu.twi, board.fCpu);
+      this.spi = new AVRSPI(cpu, mcu.spi, board.fCpu);
+      this.eeprom = new AVREEPROM(cpu, new EEPROMMemoryBackend(mcu.eepromBytes), mcu.eeprom);
+      this.dutyOverride.clear();
+      for (const dev of this._memoryDevices) dev.install(cpu, this);
       this._wirePins();
       this._wireSerial();
       this._wireI2C();
       for (const [pin, high] of this._digitalInputs) this._applyDigitalInput(pin, high);
-      for (const [ch, v] of this._analogVolts) this.adc.channelValues[ch] = v;
+      for (const [ch, v2] of this._analogVolts) this.adc.channelValues[ch] = v2;
       for (const dev of this._i2cDevices.values()) if (dev.reset) dev.reset();
       this.loaded = true;
       return info;
@@ -2875,9 +3173,9 @@
     setAnalogVoltage(pin, volts) {
       const ch = analogChannel(this.board, pin);
       if (ch < 0) throw new Error(`\uC544\uB0A0\uB85C\uADF8 \uD540\uC774 \uC544\uB2D9\uB2C8\uB2E4: ${pin}`);
-      const v = Math.max(0, Math.min(this.board.vref, Number(volts) || 0));
-      this._analogVolts.set(ch, v);
-      if (this.loaded) this.adc.channelValues[ch] = v;
+      const v2 = Math.max(0, Math.min(this.board.vref, Number(volts) || 0));
+      this._analogVolts.set(ch, v2);
+      if (this.loaded) this.adc.channelValues[ch] = v2;
     }
     _portBit(pin) {
       const d = digitalIndex(this.board, pin);
@@ -2889,15 +3187,24 @@
       const [port, bit] = this.board.digital[d];
       this.ports[port].setPin(bit, high);
     }
+    /**
+     * 가상 레지스터 장치 연결 — dev.install(cpu, runtime) 가 CPU 를 만들 때마다(적재·리셋) 불린다.
+     * 실제 칩에 없는 주소(메가 0x1C0~ 등 예약 영역)에 cpu.readHooks·writeHooks 를 건다(마이크로비트 대역 — devices/microbit.js).
+     */
+    attachMemory(dev) {
+      this._memoryDevices.push(dev);
+      if (this.loaded && this.cpu) dev.install(this.cpu, this);
+    }
     _wirePins() {
-      const bitToPin = { B: [], C: [], D: [] };
+      const bitToPin = {};
+      for (const name of Object.keys(this.ports)) bitToPin[name] = [];
       this.board.digital.forEach(([port, bit], pin) => {
         bitToPin[port][bit] = pin;
       });
       this._lineLast = {};
       for (const name of Object.keys(this.ports)) {
         const map = bitToPin[name];
-        const ddrAddr = PORT_CONFIGS[name].DDR;
+        const ddrAddr = this.mcu.ports[name].DDR;
         this._lineLast[name] = 255;
         this.ports[name].addListener((value, oldValue) => {
           if (this._pinListeners.size !== 0) {
@@ -3060,40 +3367,40 @@
       this._pending = null;
       this._exec(rs, value);
     }
-    _exec(rs, v) {
+    _exec(rs, v2) {
       if (rs) {
-        this.ddram[this.addr & 127] = v;
+        this.ddram[this.addr & 127] = v2;
         this.addr = this.addr + (this.increment ? 1 : -1) & 127;
         this.version++;
         return;
       }
-      if (v & 128) {
-        this.addr = v & 127;
+      if (v2 & 128) {
+        this.addr = v2 & 127;
         return;
       }
-      if (v & 64) return;
-      if (v & 32) {
-        this.fourBit = !(v & 16);
+      if (v2 & 64) return;
+      if (v2 & 32) {
+        this.fourBit = !(v2 & 16);
         this._pending = null;
         return;
       }
-      if (v & 16) return;
-      if (v & 8) {
-        this.displayOn = !!(v & 4);
-        this.cursorOn = !!(v & 2);
-        this.blinkOn = !!(v & 1);
+      if (v2 & 16) return;
+      if (v2 & 8) {
+        this.displayOn = !!(v2 & 4);
+        this.cursorOn = !!(v2 & 2);
+        this.blinkOn = !!(v2 & 1);
         this.version++;
         return;
       }
-      if (v & 4) {
-        this.increment = !!(v & 2);
+      if (v2 & 4) {
+        this.increment = !!(v2 & 2);
         return;
       }
-      if (v & 2) {
+      if (v2 & 2) {
         this.addr = 0;
         return;
       }
-      if (v & 1) {
+      if (v2 & 1) {
         this.ddram.fill(32);
         this.addr = 0;
         this.version++;
@@ -3731,9 +4038,9 @@
       this._first = true;
     }
     read() {
-      const v = this.reg[this._ptr];
+      const v2 = this.reg[this._ptr];
       this._ptr = this._ptr + 1 & 255;
-      return v;
+      return v2;
     }
     write(b) {
       if (this._first) {
@@ -3812,6 +4119,227 @@
     }
   };
 
+  // src/devices/microbit.js
+  var MB = {
+    BASE: 448,
+    ID: 448,
+    // 읽기 = 0xB7 (대역 라이브러리가 «시뮬레이터 안» 인지 안다)
+    DISP0: 449,
+    // 화면 25비트(비트 y*5+x) — 0~3 바이트, DISP3 를 쓰는 순간 한 장면 확정
+    DISP3: 452,
+    INPUT: 453,
+    // 읽기: 비트0 A · 1 B · 2 로고 · 3 P0 터치 · 4 P1 · 5 P2
+    LIGHT: 454,
+    // 읽기 0~255
+    SOUND: 455,
+    // 읽기 0~255
+    TEMP: 456,
+    // 읽기 int8 ℃
+    ACC_SEL: 457,
+    // 쓰기: k = 몇 표본(20ms) 전 값을 읽을지(0 = 지금) — 대역 라이브러리가 FIFO 처럼 여러 표본을 읽어 제스처를 계산한다
+    ACC: 458,
+    // 읽기 int16 ×3 (x·y·z mg, 낮은 바이트 먼저) — 0x1CA 를 읽는 순간 세 값을 잡아 둔다
+    HEADING: 464,
+    // 읽기 uint16 0~359 (0x1D0 을 읽는 순간 잡는다)
+    MAG: 466,
+    // 읽기 int16 ×3 (x·y·z, 0.1µT 단위) — 0x1D2 를 읽는 순간 잡는다
+    PWM_PIN: 472,
+    // 쓰기: 다음 PWM_VAL 의 핀
+    PWM_VAL: 473,
+    // 쓰기: 그 핀의 analogWrite 값 0~255 → 듀티(하드웨어 PWM 이 없는 메가 핀)
+    PWM_CLR: 474,
+    // 쓰기: 그 핀의 듀티 덮어쓰기를 지운다(digitalWrite 가 다시 정함)
+    CAL: 475,
+    // 쓰기 1 = 나침반 보정 끝 · 읽기 = 보정했나(시뮬레이션 동안 기억 — 실물은 플래시에 남는다)
+    END: 479
+  };
+  var clamp = (v2, lo, hi) => Math.max(lo, Math.min(hi, v2));
+  var MicrobitModel = class _MicrobitModel {
+    constructor() {
+      this.inputs = {
+        a: false,
+        b: false,
+        logo: false,
+        touch: [false, false, false],
+        light: 128,
+        sound: 40,
+        temp: 22,
+        tiltX: 0,
+        tiltY: 0,
+        faceDown: false,
+        // mg — 기울기 슬라이더(왼쪽 −, 로고 쪽이 들리면 +)
+        heading: 0
+        // 0 = 북 · 90 = 동
+      };
+      this.shakeUntil = -1;
+      this.freefallUntil = -1;
+      this.calibrated = false;
+      this._holdUntil = { a: -1, b: -1, logo: -1, t0: -1, t1: -1, t2: -1 };
+      this._now = 0;
+      this.reset();
+    }
+    static get MIN_PRESS() {
+      return 0.1;
+    }
+    /** 지금 눌려 있나(누르고 있거나, 누른 지 MIN_PRESS 안) */
+    _pressed(key) {
+      const i = this.inputs;
+      const on = key[0] === "t" && key.length === 2 ? i.touch[Number(key[1])] : i[key];
+      return !!on || this._now < this._holdUntil[key];
+    }
+    reset() {
+      this.mask = 0;
+      this._dispBytes = [0, 0, 0, 0];
+      this.frames = 0;
+      this.version = 0;
+      this._accSel = 0;
+      this._acc = [0, 0, -1e3];
+      this._mag = [0, 0, 0];
+      this._heading = 0;
+      this._pwmPin = 0;
+    }
+    /** 화면 쪽 입력 — { a, b, logo, touch:[p0,p1,p2], light, sound, temp, tiltX, tiltY, faceDown, heading, shake:true, freefall:true } 중 일부 */
+    setInput(msg, simTime) {
+      const i = this.inputs;
+      for (const k of ["a", "b", "logo"]) if (k in msg) {
+        const on = !!msg[k];
+        if (on && !i[k]) this._holdUntil[k] = simTime + _MicrobitModel.MIN_PRESS;
+        i[k] = on;
+      }
+      if ("faceDown" in msg) i.faceDown = !!msg.faceDown;
+      if (Array.isArray(msg.touch)) {
+        for (let n = 0; n < 3; n++) {
+          const on = !!msg.touch[n];
+          if (on && !i.touch[n]) this._holdUntil["t" + n] = simTime + _MicrobitModel.MIN_PRESS;
+          i.touch[n] = on;
+        }
+      }
+      if ("light" in msg) i.light = clamp(Math.round(msg.light), 0, 255);
+      if ("sound" in msg) i.sound = clamp(Math.round(msg.sound), 0, 255);
+      if ("temp" in msg) i.temp = clamp(Math.round(msg.temp), -40, 100);
+      if ("tiltX" in msg) i.tiltX = clamp(Math.round(msg.tiltX), -1e3, 1e3);
+      if ("tiltY" in msg) i.tiltY = clamp(Math.round(msg.tiltY), -1e3, 1e3);
+      if ("heading" in msg) i.heading = (Math.round(msg.heading) % 360 + 360) % 360;
+      if (msg.shake) this.shakeUntil = simTime + 0.6;
+      if (msg.freefall) this.freefallUntil = simTime + 0.6;
+    }
+    /** t(초) 의 가속도 mg [x, y, z] — 마이크로비트 보드 좌표(MakeCode 와 같게: 화면이 위면 z = −1000) */
+    accelAt(t) {
+      if (t < this.freefallUntil) return [0, 0, 0];
+      const i = this.inputs;
+      const x = i.tiltX, y = i.tiltY;
+      const z = Math.sqrt(Math.max(0, 1e6 - x * x - y * y)) * (i.faceDown ? 1 : -1);
+      if (t < this.shakeUntil) {
+        const s = Math.sin(2 * Math.PI * 7 * t) >= 0 ? 1 : -1;
+        return [Math.round(x + 1500 * s), Math.round(y + 900 * s), Math.round(z)];
+      }
+      return [Math.round(x), Math.round(y), Math.round(z)];
+    }
+    /** 지구 자기장(수평 30µT + 수직 아래 40µT)을 방위에 맞춰 보드 좌표로 — 그림용 값(나침반 블록은 방위 레지스터를 쓴다) */
+    magAt() {
+      const h = this.inputs.heading * Math.PI / 180;
+      return [Math.round(-300 * Math.sin(h)), Math.round(300 * Math.cos(h)), Math.round(400 * (this.inputs.faceDown ? -1 : 1))];
+    }
+    install(cpu, rt) {
+      const M = MB;
+      this.reset();
+      const self2 = this;
+      const timeNow = () => rt.time;
+      const rd = cpu.readHooks, wr = cpu.writeHooks;
+      rd[M.ID] = () => 183;
+      for (let k = 0; k < 4; k++) {
+        const addr = M.DISP0 + k;
+        rd[addr] = () => self2.mask >>> 8 * k & 255;
+        wr[addr] = (value) => {
+          self2._dispBytes[k] = value & 255;
+          if (addr === M.DISP3) {
+            const m = (self2._dispBytes[0] | self2._dispBytes[1] << 8 | self2._dispBytes[2] << 16 | self2._dispBytes[3] << 24) & 33554431;
+            if (m !== self2.mask) {
+              self2.mask = m >>> 0;
+              self2.frames++;
+              self2.version++;
+            }
+          }
+          cpu.data[addr] = value;
+          return true;
+        };
+      }
+      rd[M.INPUT] = () => {
+        self2._now = timeNow();
+        const p = (k) => self2._pressed(k);
+        return (p("a") ? 1 : 0) | (p("b") ? 2 : 0) | (p("logo") ? 4 : 0) | (p("t0") ? 8 : 0) | (p("t1") ? 16 : 0) | (p("t2") ? 32 : 0);
+      };
+      rd[M.LIGHT] = () => self2.inputs.light & 255;
+      rd[M.SOUND] = () => self2.inputs.sound & 255;
+      rd[M.TEMP] = () => self2.inputs.temp & 255;
+      wr[M.ACC_SEL] = (value) => {
+        self2._accSel = value & 255;
+        cpu.data[M.ACC_SEL] = value;
+        return true;
+      };
+      const i16 = (arr, idx, hi) => {
+        const v2 = arr[idx] & 65535;
+        return hi ? v2 >> 8 : v2 & 255;
+      };
+      for (let k = 0; k < 6; k++) {
+        rd[M.ACC + k] = () => {
+          if (k === 0) self2._acc = self2.accelAt(timeNow() - self2._accSel * 0.02);
+          return i16(self2._acc, k >> 1, k & 1);
+        };
+        rd[M.MAG + k] = () => {
+          if (k === 0) self2._mag = self2.magAt();
+          return i16(self2._mag, k >> 1, k & 1);
+        };
+      }
+      rd[M.HEADING] = () => {
+        self2._heading = self2.inputs.heading;
+        return self2._heading & 255;
+      };
+      rd[M.HEADING + 1] = () => self2._heading >> 8 & 255;
+      wr[M.PWM_PIN] = (value) => {
+        self2._pwmPin = value & 255;
+        cpu.data[M.PWM_PIN] = value;
+        return true;
+      };
+      wr[M.PWM_VAL] = (value) => {
+        rt.dutyOverride.set(self2._pwmPin, (value & 255) / 255);
+        cpu.data[M.PWM_VAL] = value;
+        return true;
+      };
+      wr[M.PWM_CLR] = (value) => {
+        rt.dutyOverride.delete(value & 255);
+        cpu.data[M.PWM_CLR] = value;
+        return true;
+      };
+      rd[M.CAL] = () => self2.calibrated ? 1 : 0;
+      wr[M.CAL] = (value) => {
+        self2.calibrated = !!(value & 1);
+        cpu.data[M.CAL] = value;
+        return true;
+      };
+    }
+    state() {
+      const i = this.inputs;
+      return {
+        display: this.mask,
+        frames: this.frames,
+        version: this.version,
+        a: i.a,
+        b: i.b,
+        logo: i.logo,
+        touch: i.touch.slice(),
+        light: i.light,
+        sound: i.sound,
+        temp: i.temp,
+        tiltX: i.tiltX,
+        tiltY: i.tiltY,
+        faceDown: i.faceDown,
+        heading: i.heading,
+        calibrated: this.calibrated
+      };
+    }
+  };
+
   // src/session.js
   var now = () => typeof performance !== "undefined" ? performance.now() : Date.now();
   var DEVICE_KINDS = {
@@ -3859,6 +4387,21 @@
     stepper: (rt, d) => {
       const m = new StepperModel(rt, d.step, d.dir);
       return { model: m, state: () => m.state(), dispose: () => m.dispose() };
+    },
+    // 🆕 2026-12-03 마이크로비트 내장 기능(메가 대역 실행) — 5×5 화면·버튼·로고·핀 터치·빛·소리·온도·가속도·나침반 + 내장 스피커
+    //   입력 = session.input({ kind:'device', id, data:{ a, b, logo, touch, light, sound, temp, tiltX, tiltY, faceDown, heading, shake, freefall } })
+    microbit: (rt, d) => {
+      const m = new MicrobitModel();
+      rt.attachMemory(m);
+      const spk = rt.board.speakerPin !== void 0 ? new ToneModel(rt, rt.board.speakerPin) : null;
+      return {
+        model: m,
+        state: () => ({ ...m.state(), speaker: spk && spk.playing ? Math.round(spk.freq) : 0 }),
+        input: (data) => m.setInput(data || {}, rt.time),
+        dispose: () => {
+          if (spk) spk.dispose();
+        }
+      };
     }
   };
   var SimSession = class {
@@ -3890,7 +4433,9 @@
       for (const d of this.devices.values()) if (d.dispose) d.dispose();
       this.devices.clear();
       const rt = new AvrRuntime(cfg.board || "uno");
-      for (const d of cfg.devices || []) {
+      const list = (cfg.devices || []).slice();
+      if (rt.board.id === "microbit" && !list.some((d) => d.kind === "microbit")) list.push({ id: "microbit", kind: "microbit" });
+      for (const d of list) {
         const make = DEVICE_KINDS[d.kind];
         if (!make) {
           this.emit({ type: "warn", message: `\uC2DC\uBBAC\uB808\uC774\uC158 \uBAA8\uB378\uC774 \uC5C6\uB294 \uC7A5\uCE58: ${d.kind}`, id: d.id });
@@ -3899,7 +4444,7 @@
         this.devices.set(d.id, make(rt, d));
       }
       for (const [pin, high] of Object.entries(cfg.inputs?.digital || {})) rt.setDigitalInput(pin, high);
-      for (const [pin, v] of Object.entries(cfg.inputs?.analog || {})) rt.setAnalogVoltage(pin, v);
+      for (const [pin, v2] of Object.entries(cfg.inputs?.analog || {})) rt.setAnalogVoltage(pin, v2);
       rt.onSerialByte((b) => this._serialOut.push(b));
       const info = rt.load(cfg.hex);
       this.rt = rt;
@@ -3951,12 +4496,16 @@
       this._sim0 = this.rt ? this.rt.time : 0;
       this._speedWin = [];
     }
-    /** 바깥 입력: { kind:'digital', pin, high } · { kind:'analog', pin, volts } · { kind:'serial', text } */
+    /** 바깥 입력: { kind:'digital', pin, high } · { kind:'analog', pin, volts } · { kind:'serial', text } · { kind:'device', id, data } */
     input(msg) {
       if (!this.rt) return;
       if (msg.kind === "digital") this.rt.setDigitalInput(msg.pin, msg.high);
       else if (msg.kind === "analog") this.rt.setAnalogVoltage(msg.pin, msg.volts);
       else if (msg.kind === "serial") this.rt.serialWrite(msg.text);
+      else if (msg.kind === "device") {
+        const d = this.devices.get(msg.id);
+        if (d && d.input) d.input(msg.data);
+      }
     }
     _loop() {
       if (!this.running) return;
@@ -4012,6 +4561,7 @@
         return Math.round(d * 100) / 100;
       });
       this._dutyWin0 = tNow;
+      for (const [pin, v2] of rt.dutyOverride) if (pin < duty.length) duty[pin] = Math.round(v2 * 100) / 100;
       const devices = {};
       for (const [id, d] of this.devices) devices[id] = d.state();
       let serial = "";
