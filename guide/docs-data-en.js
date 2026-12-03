@@ -347,7 +347,7 @@ var DOCS_DATA = {
   'display-b': {
     title: 'Display B',
     color: '#FAC907',
-    description: 'OLED (SSD1306, SH110X, SH1106), LED Matrix (HT16K33) blocks',
+    description: 'OLED (English · numbers · drawing / Korean), LED dot matrix (HT16K33) blocks',
     hardwareImages: [
       { src: 'assets/DIS_011_OLED_096_SSD1306.jpg', label: 'OLED 0.96" SSD1306' },
       { src: 'assets/DIS_012_OLED_1.3_SH1106.jpg', label: 'OLED 1.3" SH1106' },
@@ -356,71 +356,38 @@ var DOCS_DATA = {
     ],
     subsections: [
       {
-        label: 'SSD1306 OLED',
+        label: 'OLED (English · numbers · drawing)',
         blocks: [
-          { id: 'ssd1306_setup_i2c', name: 'SSD1306 Init', params: ['NUM', 'RST'], output: null, description: 'Initialize SSD1306 OLED via I2C' },
-          { id: 'ssd1306_text', name: 'Display Text', params: ['NUM', 'TEXT', 'X', 'Y', 'SIZE'], output: null, description: 'Show text on OLED' },
-          { id: 'ssd1306_screen', name: 'OLED ( ) [Display/Clear/Invert/Normal/Dim screen/Bright screen]', params: ['NUM'], output: null, description: 'Shows, clears, inverts or dims the OLED screen. Text and drawings appear only after Display.' },
-          { id: 'ssd1306_pixel', name: 'Draw Pixel', params: ['NUM', 'X', 'Y'], output: null, description: 'Draw single pixel' },
-          { id: 'ssd1306_line', name: 'Draw Line', params: ['NUM', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: 'Draw line between two points' },
-          { id: 'ssd1306_rect', name: 'Draw Rectangle', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'Draw rectangle' },
-          { id: 'ssd1306_circle', name: 'Draw Circle', params: ['NUM', 'X', 'Y', 'R'], output: null, description: 'Draw circle' },
-          { id: 'ssd1306_scroll', name: 'Scroll Display', params: ['NUM'], output: null, description: 'OLED scroll effect' },
-          { id: 'ssd1306_bitmap', name: 'Display Bitmap', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'Show bitmap image on OLED' }
+          { id: 'oled_print', name: 'OLED write ( ) at X ( ) Y ( ) size [small]', params: ['X', 'Y', 'TEXT', 'SIZE'], output: null, description: 'Writes text or a number at pixel X (0–127), Y (0–63). Small = 6×8 per letter (21 letters × 8 lines) · medium 12×16 · large · huge. Writing again at the same place clears the old text first. Works without a setup block (0.96″, address found automatically). The screen updates automatically.' },
+          { id: 'oled_canvas', name: 'OLED draw [canvas]', params: ['DRAW'], output: null, description: 'Click the small screen and draw with the mouse — free drawing, dot, line, box, circle, triangle, eraser, undo. The drawing becomes drawing code (oled.line …).' },
+          { id: 'oled_shape', name: 'OLED [line] X1 ( ) Y1 ( ) X2 ( ) Y2 ( )', params: ['SHAPE', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: 'A shape from two points: line = both ends · box = two opposite corners · circle = center and a point on the edge · dot = first point only (the second point is hidden) · erase box. Use variables to make it move.' },
+          { id: 'oled_image', name: 'OLED picture [smiley] at X ( ) Y ( )', params: ['IMAGE', 'X', 'Y'], output: null, description: '19 whole-screen pictures (scissors, rock, paper, arrows, eyes …). Change X, Y to slide the picture.' },
+          { id: 'oled_face', name: 'OLED robot face eyes [ ] [ ] mouth [ ]', params: ['EYE_L', 'EYE_R', 'MOUTH'], output: null, description: 'Pick the left eye, right eye (10 kinds) and mouth (6 kinds). Only the face areas are redrawn, so blinking is quick.' },
+          { id: 'oled_action', name: 'OLED [clear screen/invert/normal colors/screen off·on/brightness %/scroll → ← stop]', params: ['ACTION', 'LEVEL'], output: null, description: 'A % box appears when you pick brightness. Scrolling works only on 0.96″ screens and stops when you draw again.' },
+          { id: 'oled_setup', name: 'OLED size [0.96″] address [auto]', params: ['SIZE', 'ADDR'], output: null, description: 'Needed only for a 1.3″ (SH1106) screen or a fixed address. Can go in setup or loop.' }
         ]
       },
       {
-        label: 'Korean OLED (SSD1306)',
+        label: 'Korean OLED (Korean · English · numbers)',
         blocks: [
-          { id: 'oled_han_setup', name: 'Korean OLED Init', params: null, output: null, description: 'Initialize Korean-capable OLED display' },
-          { id: 'oled_han_clear', name: 'Clear Korean OLED', params: null, output: null, description: 'Clear Korean OLED screen' },
-          { id: 'oled_han_print_text', name: 'Print Korean Text', params: ['TEXT', 'X', 'Y'], output: null, description: 'Print mixed Korean/English/number text' },
-          { id: 'oled_han_big_digit', name: 'Large Digit', params: ['DIGIT', 'X', 'Y'], output: null, description: '7-segment style large number (0~9)' },
-          { id: 'oled_han_draw_bar', name: 'Bar Graph', params: ['X', 'Y', 'VALUE'], output: null, description: 'Horizontal bar graph (0~128)' }
+          { id: 'oledhan_print', name: 'Korean OLED write ( ) at X ( ) Y ( ) [normal size/big letters/big numbers] [normal/inverted]', params: ['X', 'Y', 'TEXT', 'SIZE', 'STYLE'], output: null, description: 'Writes Korean, English and numbers at pixel X, Y (Y moves in steps of 8). Normal size = 16 pixels tall (4 lines, 8 Korean letters per line) · big letters = twice as big, 32 pixels tall (2 lines, 4 Korean letters per line) · big numbers = clock-style digits, 32 pixels tall, 0–9 : . - ° (a clock like 12:30). Inverted = dark letters on a light box. Writing something shorter at the same place clears the leftover.' },
+          { id: 'oledhan_bar', name: 'Korean OLED bar ( ) % at X ( ) Y ( )', params: ['X', 'Y', 'VALUE'], output: null, description: 'A bar graph from X to the right edge (0–100 %). Show a sensor value as a bar.' },
+          { id: 'oledhan_action', name: 'Korean OLED [clear screen/invert/normal colors/screen off·on/brightness %]', params: ['ACTION', 'LEVEL'], output: null, description: 'A % box appears when you pick brightness.' },
+          { id: 'oledhan_setup', name: 'Korean OLED size [0.96″] address [auto]', params: ['SIZE', 'ADDR'], output: null, description: 'Needed only for a 1.3″ (SH1106) screen or a fixed address. Do not mix with the OLED group on the same screen (they erase each other).' }
         ]
       },
       {
-        label: 'HT16K33 LED Matrix',
+        label: 'Dot matrix (HT16K33)',
         blocks: [
-          { id: 'ht16k33_setup', name: 'HT16K33 Init', params: ['BRI'], output: null, description: 'Initialize LED matrix' },
-          { id: 'ht16k33_scroll_text', name: 'Scroll Text', params: ['NUM', 'TEXT', 'SEC'], output: null, description: 'Scroll text display' },
-          { id: 'ht16k33_screen', name: 'I2C Matrix ( ) | [Display/Clear screen/Blink off/Blink 2 Hz/Blink 1 Hz/Blink 0.5 Hz]', params: ['NUM'], output: null, description: 'Shows or clears the dot matrix, or sets blinking. Pixels and patterns appear only after Display.' },
-          { id: 'ht16k33_set_brightness', name: 'Set Brightness', params: null, output: null, description: 'Adjust matrix brightness' },
-          { id: 'ht16k33_pixel', name: 'Pixel (Mono)', params: ['NUM', 'ROW', 'COL'], output: null, description: 'Mono LED matrix pixel ON/OFF' },
-          { id: 'ht16k33_bicolor_pixel', name: 'Pixel (Bicolor)', params: ['NUM', 'ROW', 'COL', 'COLOR'], output: null, description: 'Bicolor matrix pixel color' },
-          { id: 'ht16k33_pattern_8x8', name: '8x8 Pattern', params: ['NUM'], output: null, description: 'Display 8x8 LED pattern' },
-          { id: 'ht16k33_pattern_8x16', name: '8x16 Pattern', params: ['NUM'], output: null, description: 'Display 8x16 LED pattern' },
-          { id: 'ht16k33_line', name: 'Draw Line', params: ['R1', 'C1', 'R2', 'C2'], output: null, description: 'Draw line on matrix' },
-          { id: 'ht16k33_circle', name: 'Draw Circle', params: ['R', 'C', 'RADIUS'], output: null, description: 'Draw circle on matrix' },
-          { id: 'ht16k33_rect', name: 'Draw Rectangle', params: ['R', 'C', 'W', 'H'], output: null, description: 'Draw rectangle on matrix' }
-        ]
-      },
-      {
-        label: 'SH110X OLED',
-        blocks: [
-          { id: 'sh110x_setup_i2c', name: 'SH110X Init', params: ['NUM', 'RST', 'WIDTH', 'HEIGHT'], output: null, description: 'Initialize SH110X OLED' },
-          { id: 'sh110x_text', name: 'Display Text', params: ['NUM', 'TXT', 'X', 'Y', 'SIZE'], output: null, description: 'SH110X text display' },
-          { id: 'sh110x_screen', name: 'OLED ( ) [Display/Clear/Invert/Normal/Screen on/Screen off]', params: ['NUM'], output: null, description: 'Shows, clears, inverts or turns the OLED screen on/off. Text and drawings appear only after Display.' },
-          { id: 'sh110x_pixel', name: 'Draw Pixel', params: ['NUM', 'X', 'Y'], output: null, description: 'Draw single pixel' },
-          { id: 'sh110x_line', name: 'Draw Line', params: ['NUM', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: 'Draw line between two points' },
-          { id: 'sh110x_rect', name: 'Draw Rectangle', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'Draw rectangle' },
-          { id: 'sh110x_circle', name: 'Draw Circle', params: ['NUM', 'X', 'Y', 'R'], output: null, description: 'Draw circle' },
-          { id: 'sh110x_contrast', name: 'Set Contrast', params: ['NUM', 'VALUE'], output: null, description: 'Adjust OLED contrast' },
-          { id: 'sh110x_bitmap', name: 'Display Bitmap', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'Show SH110X bitmap image' }
-        ]
-      },
-      {
-        label: 'Korean SH1106 OLED',
-        blocks: [
-          { id: 'sh1106_setup', name: 'SH1106 Korean Init', params: null, output: null, description: 'Initialize Korean SH1106 OLED' },
-          { id: 'sh1106_clear', name: 'SH1106 Clear', params: null, output: null, description: 'Clear SH1106 screen' },
-          { id: 'sh1106_print_text', name: 'SH1106 Korean Text', params: ['TEXT', 'X', 'Y'], output: null, description: 'Print Korean text' },
-          { id: 'sh1106_large_number', name: 'SH1106 Large Number', params: ['NUM', 'X', 'Y'], output: null, description: 'Display large number' },
-          { id: 'sh1106_draw_bar', name: 'SH1106 Bar Graph', params: ['X', 'Y', 'VALUE'], output: null, description: 'Horizontal bar graph' }
+          { id: 'matrix_picture', name: 'dot matrix picture [grid]', params: ['PIC'], output: null, description: 'Click dots to switch them on and off (drag to paint many). The grid follows the type in the setup block (8×8 · 8×16); two-color matrices can use red, green, yellow.' },
+          { id: 'matrix_scroll', name: 'dot matrix scroll ( ) speed ( ) ms', params: ['TEXT', 'SPEED'], output: null, description: 'Slides text or a number once from right to left, then goes on.' },
+          { id: 'matrix_shape', name: 'dot matrix [dot] X1 ( ) Y1 ( ) X2 ( ) Y2 ( ) [on]', params: ['SHAPE', 'X1', 'Y1', 'X2', 'Y2', 'COLOR'], output: null, description: 'Turns a dot, line, box or circle on or off (X = column, Y = row, from 0). For a dot the second point is hidden.' },
+          { id: 'matrix_action', name: 'dot matrix [clear/brightness %/blink]', params: ['ACTION', 'LEVEL'], output: null, description: 'Clear · brightness 0–100 % · blinking off, fast, medium, slow.' },
+          { id: 'matrix_setup', name: 'dot matrix type [8×8] rotate [0°] address [auto]', params: ['TYPE', 'ROT', 'ADDR'], output: null, description: 'Needed only for 8×16, mini or two-color matrices, or when the matrix is turned.' }
         ]
       }
     ],
-    tips: ['SSD1306: 0.96 inch (128x64), SH1106: 1.3 inch', 'Default OLED I2C address: 0x3C', 'HT16K33 supports 8x8 or 8x16 LED matrix']
+    tips: ['Without setup blocks: 0.96″ OLED · 8×8 matrix · address found automatically', 'The screen updates automatically — once at the end of each drawing group', 'For Korean use the Korean OLED group — do not mix both groups on one screen']
   },
 
   'sensors-a': {

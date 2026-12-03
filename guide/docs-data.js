@@ -346,7 +346,7 @@ var DOCS_DATA = {
   'display-b': {
     title: '디스플레이 B',
     color: '#FAC907',
-    description: 'OLED (SSD1306, SH110X, SH1106), LED 매트릭스 (HT16K33) 블록',
+    description: 'OLED(영어·숫자·그림 / 한글), LED 도트 매트릭스(HT16K33) 블록',
     hardwareImages: [
       { src: 'assets/DIS_011_OLED_096_SSD1306.jpg', label: 'OLED 0.96" SSD1306' },
       { src: 'assets/DIS_012_OLED_1.3_SH1106.jpg', label: 'OLED 1.3" SH1106' },
@@ -355,71 +355,38 @@ var DOCS_DATA = {
     ],
     subsections: [
       {
-        label: 'SSD1306 OLED',
+        label: 'OLED (영어·숫자·그림)',
         blocks: [
-          { id: 'ssd1306_setup_i2c', name: 'SSD1306 초기화', params: ['NUM', 'RST'], output: null, description: 'SSD1306 OLED I2C 초기화' },
-          { id: 'ssd1306_text', name: '텍스트 출력', params: ['NUM', 'TEXT', 'X', 'Y', 'SIZE'], output: null, description: 'OLED에 텍스트 표시' },
-          { id: 'ssd1306_screen', name: 'OLED ( ) [화면 표시/화면 지우기/화면 반전/정상 표시/화면 어둡게/화면 밝게]', params: ['NUM'], output: null, description: 'OLED 화면을 표시·지우기·반전하거나 밝기를 바꿉니다. 글자와 그림은 「화면 표시」를 해야 보입니다.' },
-          { id: 'ssd1306_pixel', name: '픽셀 그리기', params: ['NUM', 'X', 'Y'], output: null, description: '단일 픽셀 표시' },
-          { id: 'ssd1306_line', name: '선 그리기', params: ['NUM', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: '두 점 사이 직선' },
-          { id: 'ssd1306_rect', name: '사각형 그리기', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: '사각형 도형' },
-          { id: 'ssd1306_circle', name: '원 그리기', params: ['NUM', 'X', 'Y', 'R'], output: null, description: '원 도형' },
-          { id: 'ssd1306_scroll', name: '화면 스크롤', params: ['NUM'], output: null, description: 'OLED 화면 스크롤 효과' },
-          { id: 'ssd1306_bitmap', name: '비트맵 표시', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'OLED에 비트맵 이미지 표시' }
+          { id: 'oled_print', name: 'OLED X ( ) Y ( ) 에 ( ) 쓰기 크기 [작게]', params: ['X', 'Y', 'TEXT', 'SIZE'], output: null, description: '픽셀 X(0~127)·Y(0~63)에 글자·숫자를 씁니다. 크기 작게 = 글자 6×8(한 줄 21글자 × 8줄) · 보통 12×16 · 크게 · 아주 크게. 같은 자리에 다시 쓰면 지난 글자를 먼저 지웁니다. 설정 블록 없이도 됩니다(0.96″·주소 자동). 화면 내보내기는 자동.' },
+          { id: 'oled_canvas', name: 'OLED 그리기 [그림판]', params: ['DRAW'], output: null, description: '작은 화면을 눌러 마우스로 그립니다 — 자유 그리기·점·선·사각형·원·삼각형·지우개·되돌리기. 그린 것이 그대로 그리는 코드(oled.line … )가 됩니다.' },
+          { id: 'oled_shape', name: 'OLED [선] X1 ( ) Y1 ( ) X2 ( ) Y2 ( )', params: ['SHAPE', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: '점 두 개로 도형: 선 = 양 끝 · 사각형 = 마주 보는 두 모서리 · 원 = 중심과 테두리 위의 한 점 · 점 = 첫 번째 점만(두 번째 칸이 숨겨짐) · 영역 지우기. 변수를 넣으면 움직이는 그림.' },
+          { id: 'oled_image', name: 'OLED 그림 [웃는 얼굴] X ( ) Y ( )', params: ['IMAGE', 'X', 'Y'], output: null, description: '화면 가득한 그림 19가지(가위·바위·보·화살표·눈 …). X, Y 로 옮기며 미끄러지듯 움직일 수 있습니다.' },
+          { id: 'oled_face', name: 'OLED 로봇 얼굴 눈 [ ] [ ] 입 [ ]', params: ['EYE_L', 'EYE_R', 'MOUTH'], output: null, description: '왼눈·오른눈(10가지)·입(6가지)을 골라 로봇 얼굴을 그립니다. 얼굴 자리만 다시 그려 눈 깜빡임도 빠릅니다.' },
+          { id: 'oled_action', name: 'OLED [화면 지우기/색 뒤집기/원래 색/화면 끄기·켜기/밝기 %/흐르기 → ← 멈춤]', params: ['ACTION', 'LEVEL'], output: null, description: '밝기를 고르면 % 칸이 나타납니다. 흐르기는 0.96″ 만 되고 다시 그리면 멈춥니다.' },
+          { id: 'oled_setup', name: 'OLED 크기 [0.96″] 주소 [자동]', params: ['SIZE', 'ADDR'], output: null, description: '1.3″(SH1106) 화면이거나 주소를 직접 정할 때만 필요합니다. setup·loop 어디에 두어도 됩니다.' }
         ]
       },
       {
-        label: '한글 OLED (SSD1306)',
+        label: '한글 OLED (한글·영어·숫자)',
         blocks: [
-          { id: 'oled_han_setup', name: '한글 OLED 초기화', params: null, output: null, description: '한글 지원 OLED 디스플레이 초기화' },
-          { id: 'oled_han_clear', name: '한글 OLED 지우기', params: null, output: null, description: '한글 OLED 화면 지우기' },
-          { id: 'oled_han_print_text', name: '한글 텍스트 출력', params: ['TEXT', 'X', 'Y'], output: null, description: '한글/영어/숫자 혼합 텍스트 출력' },
-          { id: 'oled_han_big_digit', name: '큰 숫자 표시', params: ['DIGIT', 'X', 'Y'], output: null, description: '7세그먼트 스타일 큰 숫자 (0~9)' },
-          { id: 'oled_han_draw_bar', name: '바 그래프', params: ['X', 'Y', 'VALUE'], output: null, description: '수평 바 그래프 (0~128)' }
+          { id: 'oledhan_print', name: '한글 OLED X ( ) Y ( ) 에 ( ) 쓰기 [보통 크기/큰 글자/큰 숫자] [보통/반전]', params: ['X', 'Y', 'TEXT', 'SIZE', 'STYLE'], output: null, description: '한글·영어·숫자를 픽셀 X·Y 에 씁니다(Y 는 8칸씩 맞춰짐). 보통 크기 = 높이 16(4줄 · 한 줄에 한글 8글자) · 큰 글자 = 2배, 높이 32(2줄 · 한 줄에 한글 4글자) · 큰 숫자 = 시계 모양 숫자, 높이 32, 0~9 : . - ° (12:30 처럼 시계도). 반전 = 밝은 바탕에 어두운 글자. 같은 자리에 짧게 쓰면 남는 글자를 지웁니다.' },
+          { id: 'oledhan_bar', name: '한글 OLED X ( ) Y ( ) 에 막대 ( ) %', params: ['X', 'Y', 'VALUE'], output: null, description: 'X 부터 오른쪽 끝까지 막대 그래프(0~100 %). 센서 값을 막대로.' },
+          { id: 'oledhan_action', name: '한글 OLED [화면 지우기/색 뒤집기/원래 색/화면 끄기·켜기/밝기 %]', params: ['ACTION', 'LEVEL'], output: null, description: '밝기를 고르면 % 칸이 나타납니다.' },
+          { id: 'oledhan_setup', name: '한글 OLED 크기 [0.96″] 주소 [자동]', params: ['SIZE', 'ADDR'], output: null, description: '1.3″(SH1106) 화면이거나 주소를 직접 정할 때만 필요합니다. «OLED» 묶음과 한 화면에 섞어 쓰지 마세요(서로 지웁니다).' }
         ]
       },
       {
-        label: 'HT16K33 LED 매트릭스',
+        label: '도트 매트릭스 (HT16K33)',
         blocks: [
-          { id: 'ht16k33_setup', name: 'HT16K33 초기화', params: ['BRI'], output: null, description: 'LED 매트릭스 초기화' },
-          { id: 'ht16k33_scroll_text', name: '텍스트 스크롤', params: ['NUM', 'TEXT', 'SEC'], output: null, description: '텍스트 스크롤 표시' },
-          { id: 'ht16k33_screen', name: 'I2C 매트릭스 ( )번 | [화면에 나타내기/화면 지우기/깜빡임 끄기/깜빡임 2 Hz/깜빡임 1 Hz/깜빡임 0.5 Hz]', params: ['NUM'], output: null, description: '도트매트릭스 화면을 나타내거나 지우고, 깜빡임을 설정합니다. 점·패턴은 「화면에 나타내기」를 해야 보입니다.' },
-          { id: 'ht16k33_set_brightness', name: '밝기 설정', params: null, output: null, description: '매트릭스 밝기 조절' },
-          { id: 'ht16k33_pixel', name: '픽셀 (단색)', params: ['NUM', 'ROW', 'COL'], output: null, description: '단색 매트릭스 LED ON/OFF' },
-          { id: 'ht16k33_bicolor_pixel', name: '픽셀 (양색)', params: ['NUM', 'ROW', 'COL', 'COLOR'], output: null, description: '양색 매트릭스 LED 색상 설정' },
-          { id: 'ht16k33_pattern_8x8', name: '8x8 패턴', params: ['NUM'], output: null, description: '8x8 LED 패턴 표시' },
-          { id: 'ht16k33_pattern_8x16', name: '8x16 패턴', params: ['NUM'], output: null, description: '8x16 LED 패턴 표시' },
-          { id: 'ht16k33_line', name: '선 그리기', params: ['R1', 'C1', 'R2', 'C2'], output: null, description: '매트릭스에 직선 그리기' },
-          { id: 'ht16k33_circle', name: '원 그리기', params: ['R', 'C', 'RADIUS'], output: null, description: '매트릭스에 원 그리기' },
-          { id: 'ht16k33_rect', name: '사각형 그리기', params: ['R', 'C', 'W', 'H'], output: null, description: '매트릭스에 사각형 그리기' }
-        ]
-      },
-      {
-        label: 'SH110X OLED',
-        blocks: [
-          { id: 'sh110x_setup_i2c', name: 'SH110X 초기화', params: ['NUM', 'RST', 'WIDTH', 'HEIGHT'], output: null, description: 'SH110X OLED 초기화' },
-          { id: 'sh110x_text', name: '텍스트 출력', params: ['NUM', 'TXT', 'X', 'Y', 'SIZE'], output: null, description: 'SH110X 텍스트 표시' },
-          { id: 'sh110x_screen', name: 'OLED ( ) [화면 표시하기/화면 지우기/화면 반전/정상 표시/화면 켜기/화면 끄기]', params: ['NUM'], output: null, description: 'OLED 화면을 표시·지우기·반전하거나 켜고 끕니다. 글자와 그림은 「화면 표시하기」를 해야 보입니다.' },
-          { id: 'sh110x_pixel', name: '픽셀 그리기', params: ['NUM', 'X', 'Y'], output: null, description: '단일 픽셀 표시' },
-          { id: 'sh110x_line', name: '선 그리기', params: ['NUM', 'X1', 'Y1', 'X2', 'Y2'], output: null, description: '두 점 사이 직선' },
-          { id: 'sh110x_rect', name: '사각형 그리기', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: '사각형 도형' },
-          { id: 'sh110x_circle', name: '원 그리기', params: ['NUM', 'X', 'Y', 'R'], output: null, description: '원 도형' },
-          { id: 'sh110x_contrast', name: '대비 조절', params: ['NUM', 'VALUE'], output: null, description: 'OLED 대비 설정' },
-          { id: 'sh110x_bitmap', name: '비트맵 표시', params: ['NUM', 'X', 'Y', 'W', 'H'], output: null, description: 'SH110X 비트맵 이미지 표시' }
-        ]
-      },
-      {
-        label: '한글 SH1106 OLED',
-        blocks: [
-          { id: 'sh1106_setup', name: 'SH1106 한글 초기화', params: null, output: null, description: 'SH1106 한글 OLED 초기화' },
-          { id: 'sh1106_clear', name: 'SH1106 화면 지우기', params: null, output: null, description: 'SH1106 화면 지우기' },
-          { id: 'sh1106_print_text', name: 'SH1106 한글 텍스트', params: ['TEXT', 'X', 'Y'], output: null, description: '한글 텍스트 출력' },
-          { id: 'sh1106_large_number', name: 'SH1106 큰 숫자', params: ['NUM', 'X', 'Y'], output: null, description: '큰 숫자 표시' },
-          { id: 'sh1106_draw_bar', name: 'SH1106 바 그래프', params: ['X', 'Y', 'VALUE'], output: null, description: '수평 바 그래프' }
+          { id: 'matrix_picture', name: '도트 매트릭스 그림 [격자]', params: ['PIC'], output: null, description: '칸을 눌러 점을 켜고 끕니다(끌면 여러 칸). 칸 수는 설정 블록의 종류를 따르고(8×8 · 8×16), 두 색이면 빨강·초록·노랑.' },
+          { id: 'matrix_scroll', name: '도트 매트릭스 ( ) 흐르기 빠르기 ( ) ms', params: ['TEXT', 'SPEED'], output: null, description: '글자·숫자를 오른쪽에서 왼쪽으로 한 번 흘린 뒤 다음 블록으로.' },
+          { id: 'matrix_shape', name: '도트 매트릭스 [점] X1 ( ) Y1 ( ) X2 ( ) Y2 ( ) [켜기]', params: ['SHAPE', 'X1', 'Y1', 'X2', 'Y2', 'COLOR'], output: null, description: '점·선·사각형·원을 켜거나 끕니다(X = 가로 칸, Y = 세로 줄, 0부터). 점이면 두 번째 칸이 숨겨집니다.' },
+          { id: 'matrix_action', name: '도트 매트릭스 [지우기/밝기 %/깜빡임]', params: ['ACTION', 'LEVEL'], output: null, description: '지우기 · 밝기 0~100 % · 깜빡임 멈춤·빠르게·보통·천천히.' },
+          { id: 'matrix_setup', name: '도트 매트릭스 종류 [8×8] 돌리기 [0°] 주소 [자동]', params: ['TYPE', 'ROT', 'ADDR'], output: null, description: '8×16·미니·두 색 매트릭스이거나 돌려 붙였을 때만 필요합니다.' }
         ]
       }
     ],
-    tips: ['SSD1306은 0.96인치(128x64), SH1106은 1.3인치', 'OLED 기본 I2C 주소: 0x3C', 'HT16K33은 8x8 또는 8x16 LED 매트릭스 지원']
+    tips: ['설정 블록이 없으면 0.96″ OLED · 8×8 매트릭스 · 주소 자동', '화면에 내보내기(display)는 자동 — 그린 묶음 끝에서 한 번', '한글은 «한글 OLED» 묶음으로 — 한 화면에 두 묶음을 섞지 마세요']
   },
 
   'sensors-a': {
