@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Une lumière au hasard clignote",
   "BKY_NEO_EFFECT_TIP": "Joue un effet lumineux : allumer ou éteindre un par un, une lumière qui se déplace (→ ← va-et-vient), allumer ou éteindre au hasard, ou un scintillement au hasard. La vitesse est l'attente par étape (ms) ; Fois est le nombre de répétitions. Attend la fin de l'effet.",
   "BKY_NEOX_PINS": "💡 NeoPixel broche %1 LED %2 type %3",
-  "BKY_NEOX_PINS_TIP": "Indique la broche et le nombre de LED. Nécessaire une seule fois, dans setup ou loop. La plupart des anneaux et bandes sont de type GRB (si les couleurs sont fausses, choisis un autre type).",
+  "BKY_NEOX_PINS_TIP": "Indique la broche et le nombre de LED. Nécessaire une seule fois, dans setup ou loop. La plupart des anneaux et bandes sont de type RGB (si les couleurs sont fausses, choisis un autre type).",
   "BKY_NEOX_LED": "💡 NeoPixel LED n° %1 couleur %2",
   "BKY_NEOX_LED_TIP": "Allume une LED (1 = première LED) d'une couleur. Ça s'affiche tout de suite. Choisis noir pour éteindre seulement cette LED.",
   "BKY_NEOX_ALL": "💡 NeoPixel toutes les LED %1",

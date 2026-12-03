@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Rastgele bir LED yanıp söner",
   "BKY_NEO_EFFECT_TIP": "Bir ışık efekti oynatır: tek tek yakma veya söndürme, hareket eden tek ışık (→ ← gidip gelme), rastgele yakma veya söndürme, rastgele parıldama. Hız, adım başına bekleme süresidir (ms); Tekrar, kaç kez tekrarlanacağıdır. Efekt bitene kadar bekler.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 tür %3",
-  "BKY_NEOX_PINS_TIP": "Pini ve LED sayısını söyler. Bir kez yeterlidir, setup ya da loop içinde olabilir. Çoğu halka ve şerit GRB türündedir (renkler yanlış çıkarsa başka bir tür seç).",
+  "BKY_NEOX_PINS_TIP": "Pini ve LED sayısını söyler. Bir kez yeterlidir, setup ya da loop içinde olabilir. Çoğu halka ve şerit RGB türündedir (renkler yanlış çıkarsa başka bir tür seç).",
   "BKY_NEOX_LED": "💡 NeoPixel %1. LED renk %2",
   "BKY_NEOX_LED_TIP": "Bir LED'i (1 = ilk LED) seçilen renkte yakar. Hemen görünür. Yalnızca o LED'i söndürmek için siyahı seç.",
   "BKY_NEOX_ALL": "💡 NeoPixel tüm LED %1",

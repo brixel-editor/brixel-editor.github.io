@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Un LED a caso lampeggia",
   "BKY_NEO_EFFECT_TIP": "Riproduce un effetto luminoso: accendere o spegnere uno alla volta, una luce che si sposta (→ ← avanti e indietro), accendere o spegnere a caso, o un lampeggio casuale. La velocità è l'attesa per passo (ms); Volte è il numero di ripetizioni. Attende la fine dell'effetto.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 tipo %3",
-  "BKY_NEOX_PINS_TIP": "Indica il pin e il numero di LED. Serve una volta sola e può stare in setup o in loop. Quasi tutti gli anelli e le strisce sono di tipo GRB (se i colori escono sbagliati, scegli un altro tipo).",
+  "BKY_NEOX_PINS_TIP": "Indica il pin e il numero di LED. Serve una volta sola e può stare in setup o in loop. Quasi tutti gli anelli e le strisce sono di tipo RGB (se i colori escono sbagliati, scegli un altro tipo).",
   "BKY_NEOX_LED": "💡 NeoPixel LED %1 colore %2",
   "BKY_NEOX_LED_TIP": "Accende un LED (1 = primo LED) di un colore. Si vede subito. Scegli il nero per spegnere solo quel LED.",
   "BKY_NEOX_ALL": "💡 NeoPixel tutti i LED %1",

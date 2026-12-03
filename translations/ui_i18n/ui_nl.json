@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Willekeurig lampje knippert",
   "BKY_NEO_EFFECT_TIP": "Speelt een lichteffect af: een voor een aan- of uitzetten, één bewegend lichtje (→ ← heen en weer), willekeurig aan- of uitzetten of een willekeurige flits. Snelheid is de wachttijd per stap (ms), Keer is het aantal herhalingen. Wacht tot het effect klaar is.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 type %3",
-  "BKY_NEOX_PINS_TIP": "Vertelt de pin en het aantal LED. Je hebt dit maar één keer nodig, in setup of loop. De meeste ringen en strips zijn type GRB (komen de kleuren fout uit, kies dan een ander type).",
+  "BKY_NEOX_PINS_TIP": "Vertelt de pin en het aantal LED. Je hebt dit maar één keer nodig, in setup of loop. De meeste ringen en strips zijn type RGB (komen de kleuren fout uit, kies dan een ander type).",
   "BKY_NEOX_LED": "💡 NeoPixel LED %1 kleur %2",
   "BKY_NEOX_LED_TIP": "Zet één LED aan (1 = eerste LED) in een kleur. Je ziet het meteen. Kies zwart om alleen die LED uit te zetten.",
   "BKY_NEOX_ALL": "💡 NeoPixel alle LED %1",

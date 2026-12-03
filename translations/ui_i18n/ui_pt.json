@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Um LED aleatório pisca",
   "BKY_NEO_EFFECT_TIP": "Executa um efeito de luz: acender ou apagar um a um, uma luz que se move (→ ← vai e volta), acender ou apagar aleatoriamente, ou uma cintilação aleatória. A velocidade é a espera por passo (ms); Vezes é quantas vezes repetir. Espera até o efeito terminar.",
   "BKY_NEOX_PINS": "💡 NeoPixel pino %1 LED %2 tipo %3",
-  "BKY_NEOX_PINS_TIP": "Diz o pino e o número de LED. Só precisa uma vez e pode ficar em setup ou loop. A maioria dos anéis e fitas é do tipo GRB (se as cores saírem erradas, escolha outro tipo).",
+  "BKY_NEOX_PINS_TIP": "Diz o pino e o número de LED. Só precisa uma vez e pode ficar em setup ou loop. A maioria dos anéis e fitas é do tipo RGB (se as cores saírem erradas, escolha outro tipo).",
   "BKY_NEOX_LED": "💡 NeoPixel LED %1 cor %2",
   "BKY_NEOX_LED_TIP": "Acende um LED (1 = primeiro LED) com uma cor. Aparece na hora. Escolha preto para apagar só esse LED.",
   "BKY_NEOX_ALL": "💡 NeoPixel todos os LED %1",

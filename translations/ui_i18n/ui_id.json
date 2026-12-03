@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Satu LED acak berkedip",
   "BKY_NEO_EFFECT_TIP": "Memutar efek cahaya: menyalakan atau mematikan satu per satu, satu lampu bergerak (→ ← bolak-balik), menyalakan atau mematikan secara acak, atau kedipan acak. Kecepatan adalah waktu tunggu per langkah (ms), Kali adalah jumlah pengulangan. Menunggu sampai efek selesai.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 jenis %3",
-  "BKY_NEOX_PINS_TIP": "Memberi tahu pin dan jumlah LED. Hanya perlu sekali dan boleh di setup atau loop. Kebanyakan cincin dan strip berjenis GRB (kalau warnanya salah, pilih jenis lain).",
+  "BKY_NEOX_PINS_TIP": "Memberi tahu pin dan jumlah LED. Hanya perlu sekali dan boleh di setup atau loop. Kebanyakan cincin dan strip berjenis RGB (kalau warnanya salah, pilih jenis lain).",
   "BKY_NEOX_LED": "💡 NeoPixel LED ke-%1 warna %2",
   "BKY_NEOX_LED_TIP": "Menyalakan satu LED (1 = LED pertama) dengan satu warna. Langsung terlihat. Pilih hitam untuk mematikan LED itu saja.",
   "BKY_NEOX_ALL": "💡 NeoPixel semua LED %1",

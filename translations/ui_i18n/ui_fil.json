@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Random na isang LED ang kumukurap",
   "BKY_NEO_EFFECT_TIP": "Nagpapatugtog ng epekto ng ilaw: pagsindi o pagpatay nang isa-isa, isang gumagalaw na ilaw (→ ← pabalik-balik), random na pagsindi o pagpatay, o random na pagkislap. Ang bilis ay ang paghihintay bawat hakbang (ms), ang Beses ay kung ilang beses uulitin. Maghihintay hanggang matapos ang epekto.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 uri %3",
-  "BKY_NEOX_PINS_TIP": "Sinasabi ang pin at kung ilan ang LED. Isang beses lang kailangan at puwede sa setup o loop. Karamihan ng ring at strip ay uri GRB (kung mali ang labas ng kulay, pumili ng ibang uri).",
+  "BKY_NEOX_PINS_TIP": "Sinasabi ang pin at kung ilan ang LED. Isang beses lang kailangan at puwede sa setup o loop. Karamihan ng ring at strip ay uri RGB (kung mali ang labas ng kulay, pumili ng ibang uri).",
   "BKY_NEOX_LED": "💡 NeoPixel LED bilang %1 kulay %2",
   "BKY_NEOX_LED_TIP": "Sinisindihan ang isang LED (1 = unang LED) sa isang kulay. Lalabas agad. Piliin ang itim para patayin lang ang LED na iyon.",
   "BKY_NEOX_ALL": "💡 NeoPixel lahat ng LED %1",
