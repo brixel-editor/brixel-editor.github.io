@@ -69,8 +69,7 @@ var DOCS_DATA = {
       { id: 'read_analog_pin', name: '아날로그 핀 읽기', params: ['PIN'], output: 'Number', description: '아날로그 핀 값을 읽음 (0~1023)' },
       { id: 'set_digital_pin', name: '디지털 핀 출력', params: ['PIN'], output: null, description: '핀에 HIGH 또는 LOW 출력 (출력 모드는 자동 설정 — 핀 모드 블록 필요 없음)' },
       { id: 'set_pwm_pin', name: 'PWM 출력', params: ['PIN', 'VALUE'], output: null, description: 'PWM 값 출력 (0~255)' },
-      { id: 'servo_setup', name: '서보 모터 설정', params: ['PIN'], output: null, description: '서보 모터 핀 연결' },
-      { id: 'set_servo_angle', name: '서보 각도 설정', params: ['PIN', 'ANGLE'], output: null, description: '서보 모터 각도 지정 (0~180)' },
+      { id: 'servo_set', name: '서보 핀 ( ) [각도/펄스/힘 빼기] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: '일반 서보를 각도(0~180°)로 돌리거나 펄스를 µs 로 직접 보냅니다(500~2500). 힘 빼기 = 신호를 끊어 손으로 돌릴 수 있게 합니다 — 다음에 움직이면 저절로 다시 연결됩니다. setup·loop 어디서나 되고, 설정 블록은 필요 없습니다.' },
       { id: 'tone_out', name: '톤 출력', params: ['PIN', 'FREQUENCY', 'DURATION'], output: null, description: '부저에 특정 주파수의 톤 출력' },
       { id: 'no_tone', name: '톤 중지', params: ['PIN'], output: null, description: '톤 출력 중지' },
       { id: 'delay_ms', name: '지연', params: ['DELAY_TIME'], output: null, description: '밀리초 단위 대기' },
@@ -263,6 +262,14 @@ var DOCS_DATA = {
         ]
       },
       {
+        label: '센서 값 다듬기',
+        blocks: [
+          { id: 'util_smooth', name: '[부드럽게 (평균)/튀는 값 없애기 (중앙값)/천천히 따라가기/범위 밖 값 무시] ( ) 세기 [약하게/보통/강하게]', params: ['METHOD', 'VALUE', 'STRENGTH', 'MIN', 'MAX'], output: 'Number', description: '들쭉날쭉한 센서 값을 고르게 합니다(옛 필터 4블록을 하나로). 세기가 강할수록 고르지만 반응이 느립니다. «범위 밖 값 무시» 를 고르면 세기 대신 최소·최대 칸이 나오고, 그 밖의 값이 오면 바로 전 좋은 값을 그대로 줍니다. 블록마다 따로 기억합니다.' },
+          { id: 'util_calibrate2', name: '교정 ( ) 센서 ( ) 이면 실제 ( ) , 센서 ( ) 이면 실제 ( )', params: ['VALUE', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: 'Number', description: '두 점 교정(옛 교정 3블록을 하나로 — 이름 칸 없음, 소수까지 계산). 센서가 보인 값과 실제 값을 두 쌍 넣으면 그 사이를 직선으로 바꿉니다. 두 센서 값이 같으면 차이만 더합니다(오프셋).' },
+          { id: 'util_adc_read', name: '아날로그 핀 ( ) 읽기 [16번 평균/64번 평균/256번 평균/안정 (두 번 읽기)]', params: ['PIN', 'MODE'], output: 'Number', description: '아날로그 핀을 더 정밀하게 읽습니다(옛 2블록을 하나로). 평균 = 여러 번 읽어 평균 · 안정 = 첫 번째 읽은 값을 버림.' }
+        ]
+      },
+      {
         label: '블록 조립 기록/재생',
         blocks: [
           { id: 'util_record_start', name: '기록 시작', params: null, output: null, description: '블록 조립 과정 기록 시작' },
@@ -320,7 +327,7 @@ var DOCS_DATA = {
       {
         label: '7세그먼트 (TM1637)',
         blocks: [
-          { id: 'tm1637_pins', name: 'FND 핀 CLK ( ) DIO ( )', params: ['CLK', 'DIO'], output: null, description: 'FND(4자리 7세그먼트, TM1637)를 꽂은 핀. 한 번만 두면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'tm1637_pins', name: 'FND 핀 DIO ( ) CLK ( )', params: ['DIO', 'CLK'], output: null, description: 'FND(4자리 7세그먼트, TM1637)를 꽂은 핀. 한 번만 두면 되고 setup·loop 어디에 두어도 됩니다.' },
           { id: 'tm1637_show', name: 'FND에 ( ) 보이기', params: ['VALUE'], output: null, description: '숫자·글자 무엇이든. 숫자는 오른쪽 맞춤(12, -5), 소수는 반올림(25.5 → 26 — 브릭셀 FND 는 가운데 콜론만 있고 소수점이 없다), 글자는 4칸까지 왼쪽부터·더 길면 흘러갑니다. 4칸에 안 들어가는 숫자는 ----.' },
           { id: 'tm1637_time', name: 'FND 시계 ( ) : ( )', params: ['HOUR', 'MINUTE'], output: null, description: '12:30처럼 시·분을 콜론과 함께.' },
           { id: 'tm1637_show_at', name: 'FND ( )칸에 ( ) 보이기', params: ['POS', 'VALUE'], output: null, description: '한 칸만 바꿉니다(1 = 왼쪽 … 4 = 오른쪽).' },
@@ -428,37 +435,30 @@ var DOCS_DATA = {
       {
         label: '초음파 센서',
         blocks: [
-          { id: 'ultrasonic_setup', name: '초음파 초기화', params: ['TRIG', 'ECHO'], output: null, description: '초음파 센서 핀 설정 (Trig/Echo)' },
-          { id: 'ultrasonic_distance', name: '거리 측정', params: null, output: 'Number', description: 'cm 단위 거리 반환' }
+          { id: 'ultrasonic_config', name: '초음파 센서 핀 ECHO ( ) TRIG ( ) 단위 [cm/mm]', params: ['ECHO_PIN', 'TRIG_PIN', 'UNIT'], output: null, description: '초음파 센서를 꽂은 핀(ECHO · TRIG)과 거리 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'ultrasonic_get', name: '초음파 거리', params: null, output: 'Number', description: '설정 블록의 단위로 잰 거리(cm 는 소수 첫째 자리, mm 는 정수). 에코가 돌아오지 않으면(앞에 아무것도 없거나 약 4 m 보다 멀면) -1. 0.05초 안에 쓴 블록들은 같은 측정값을 나눠 씁니다.' }
         ]
       },
       {
         label: 'DHT 온습도 센서',
         blocks: [
-          { id: 'dht_setup', name: 'DHT 초기화', params: ['PIN', 'TYPE'], output: null, description: 'DHT11/DHT22 센서 설정' },
-          { id: 'dht_read', name: 'DHT 센서: ( )번 핀 [온도 (°C)/온도 (°F)/습도 (%)] 읽기', params: ['PIN'], output: 'Number', description: '그 핀에 연결한 DHT 센서의 온도나 습도를 읽습니다.' },
-          { id: 'dht_convert_temperature', name: '온도 변환', params: ['TEMP', 'FROM', 'TO'], output: 'Number', description: '섭씨↔화씨 온도 변환' },
-          { id: 'dht_heat_index', name: '체감온도', params: ['TEMPERATURE', 'HUMIDITY'], output: 'Number', description: '체감온도 계산' }
+          { id: 'dht_config', name: '온습도 센서 핀 ( ) 종류 [DHT11/DHT22/DHT21] 온도 단위 [°C/°F]', params: ['PIN', 'TYPE', 'UNIT'], output: null, description: '온습도 센서를 꽂은 핀, 종류(파란색 DHT11 / 흰색 DHT22), 온도 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'dht_get', name: '온습도 센서 [온도/습도 (%)/체감온도]', params: ['WHAT'], output: 'Number', description: '온도(설정 블록의 단위) · 습도(%) · 체감온도. 센서는 2초마다 재고, 그 사이에는 같은 값을 나눠 씁니다. 읽기에 실패하면 온도는 바로 전 값, 습도는 -1.' }
         ]
       },
       {
         label: 'Dallas 온도 센서 (DS18B20)',
         blocks: [
-          { id: 'dallas_temp_setup', name: 'Dallas 초기화', params: ['PIN'], output: null, description: 'DS18B20 수온/온도 센서 설정' },
-          { id: 'dallas_temp_request', name: '온도 요청', params: null, output: null, description: '모든 Dallas 센서에 온도 측정 요청' },
-          { id: 'dallas_temp_read', name: '온도 읽기', params: ['INDEX', 'UNIT'], output: 'Number', description: '측정된 온도 반환 (섭씨/화씨)' },
-          { id: 'dallas_temp_count', name: '센서 개수', params: null, output: 'Number', description: '연결된 Dallas 센서 수' }
+          { id: 'dallas_temp_config', name: '물온도 센서 핀 [A0] 단위 [°C/°F]', params: ['PIN', 'UNIT'], output: null, description: '방수 물온도 센서(DS18B20)를 꽂은 핀과 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'dallas_temp_get', name: '물온도 ( ) 번', params: ['INDEX'], output: 'Number', description: '그 번호 센서의 물온도(소수 첫째 자리). 한 핀에 센서 여럿을 이으면 0, 1, 2 … 번(하나면 0). «측정 요청» 블록이 필요 없습니다 — 처음 한 번만 0.75초 기다리고, 그 뒤로는 프로그램을 멈추지 않습니다. 선이 빠지면 바로 전 값.' }
         ]
       },
       {
         label: '무게 센서 (HX711)',
         blocks: [
-          { id: 'hx711_setup', name: 'HX711 초기화', params: ['DOUT_PIN', 'CLK_PIN', 'GAIN'], output: null, description: '로드셀 앰프 초기화' },
-          { id: 'hx711_read', name: 'HX711 무게 센서 [무게 측정/원본 값/평균 값/실제 값]', params: null, output: 'Number', description: 'HX711 무게 센서에서 무게나 원본 데이터를 읽습니다.' },
-          { id: 'hx711_tare', name: '영점 조정', params: ['TIMES'], output: null, description: '저울 영점 설정 (평균 횟수)' },
-          { id: 'hx711_set_scale', name: '스케일 설정', params: ['SCALE'], output: null, description: '보정 계수 설정' },
-          { id: 'hx711_is_ready', name: '준비 상태', params: null, output: 'Boolean', description: 'HX711 데이터 읽기 준비 확인' },
-          { id: 'hx711_power_control', name: '전원 제어', params: null, output: null, description: 'HX711 전원 ON/OFF' },
+          { id: 'hx711_config', name: '무게 센서(HX711) 핀 DOUT ( ) CLK ( )', params: ['DOUT_PIN', 'CLK_PIN'], output: null, description: 'HX711 무게 센서를 꽂은 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 프로그램이 시작될 때 판을 비워 두세요(영점을 저장하기 전에는 시작할 때마다 스스로 0 을 맞춥니다).' },
+          { id: 'hx711_get', name: '무게 [무게 (g)/원시값]', params: ['WHAT'], output: 'Number', description: '무게(g, 소수 첫째 자리). 아는 무게로 보정하기 전에는 그램이 아니라 원시값 차이가 나옵니다. 원시값 = HX711 이 읽은 값.' },
+          { id: 'hx711_cal', name: '무게 [영점 맞추기 (판을 비우고)/보정: 지금 올린 물건을/보정 지우기] ( ) g 으로 맞추기', params: ['ACTION', 'VALUE'], output: null, description: '영점 = 판을 비운 채로 지금 무게를 0 g 으로. 보정 = 무게를 아는 물건(예: 100 g)을 올리고 지금 무게를 그 값으로 — 배율은 센서가 알아서 계산합니다. 둘 다 보드에 저장됩니다. 버튼을 눌렀을 때처럼 한 번만 쓰세요.' },
         ]
       },
       {
@@ -478,112 +478,87 @@ var DOCS_DATA = {
       {
         label: '로터리 엔코더',
         blocks: [
-          { id: 'rotary_setup', name: '로터리 초기화', params: ['DT_PIN', 'CLK_PIN'], output: null, description: '로터리 엔코더 핀 설정' },
-          { id: 'rotary_read', name: '로터리 엔코더 [회전 값/누적 카운터]', params: null, output: 'Number', description: '로터리 엔코더의 회전 값이나 누적 카운터를 읽습니다.' },
-          { id: 'rotary_direction', name: '방향', params: null, output: 'Number', description: '회전 방향 (CW/CCW)' },
-          { id: 'rotary_reset_counter', name: '카운터 초기화', params: null, output: null, description: '회전 카운트 리셋' }
+          { id: 'rotary_config', name: '로터리 엔코더 핀 CLK ( ) DT ( ) SW ( )', params: ['CLK_PIN', 'DT_PIN', 'SW_PIN'], output: null, description: '로터리 엔코더를 꽂은 핀(CLK · DT · 버튼 SW)을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. DT 가 인터럽트 핀이면(우노 2·3, ESP32·피코는 거의 모든 핀) loop 가 느려도 회전을 놓치지 않습니다.' },
+          { id: 'rotary_get', name: '로터리 [누적 값/방향 (1 / -1 / 0)/버튼 눌림 (1 / 0)]', params: ['WHAT'], output: 'Number', description: '누적 값 = 지금까지 돌린 칸 수(한쪽 방향 +, 반대 −). 방향 = 최근 0.3초 안에 돌렸으면 1 또는 -1, 아니면 0. 버튼 = 누르고 있으면 1. 이 블록들은 서로 회전을 빼앗지 않습니다.' },
+          { id: 'rotary_reset', name: '로터리 누적 값을 0으로', params: null, output: null, description: '로터리 엔코더의 누적 값을 0 으로 되돌립니다.' }
         ]
       },
       {
         label: '서미스터 (NTC)',
         blocks: [
-          { id: 'thermistor_setup', name: '서미스터 초기화', params: ['PIN'], output: null, description: 'NTC 서미스터 핀 설정' },
-          { id: 'thermistor_read', name: '서미스터 온도 센서 [온도 (°C)/온도 (°F)/원본 값/저항 값]', params: null, output: 'Number', description: '서미스터의 온도, 원본 값, 저항 값을 읽습니다.' },
+          { id: 'thermistor_config', name: '서미스터 핀 ( )', params: ['PIN'], output: null, description: '서미스터(NTC 10 kΩ 모듈)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'thermistor_get', name: '서미스터 [온도 (°C)/온도 (°F)/원시값]', params: ['WHAT'], output: 'Number', description: '서미스터로 잰 온도(소수 첫째 자리). 선이 빠지면 바로 전 값을 그대로 줍니다. 원시값 = 핀의 아날로그 읽은 값.' },
+          { id: 'thermistor_cal', name: '서미스터 보정 [지금 온도 = ( ) °C / 지우기]', params: ['ACTION', 'VALUE'], output: null, description: '믿을 만한 온도계를 센서 옆에 두고, 지금 온도를 그 온도계 값으로 맞춥니다. 맞춘 값은 보드에 저장돼 전원을 껐다 켜도 남습니다. 버튼을 눌렀을 때처럼 한 번만 쓰세요(loop 에 그냥 두면 매번 다시 맞춥니다).' },
         ]
       },
       {
         label: '미세먼지 센서 (PMS)',
         blocks: [
-          { id: 'pms_setup', name: 'PMS 초기화', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: 'PMS 미세먼지 센서 설정' },
-          { id: 'pms_control', name: 'PMS 미세먼지 센서 [깨우기/절전 모드/활성 모드/수동 모드/읽기 요청 (수동 모드)]', params: null, output: null, description: 'PMS 센서를 깨우거나 재우고, 모드를 바꾸거나, 수동 모드에서 읽기를 요청합니다.' },
-          { id: 'pms_read_data', name: '미세먼지 읽기', params: null, output: 'Number', description: 'PM1.0/PM2.5/PM10 농도(μg/m³)' },
-          { id: 'pms_data_available', name: '데이터 유효', params: null, output: 'Boolean', description: 'PMS 데이터 수신 완료 확인' }
+          { id: 'pms_config', name: '미세먼지 센서 핀 TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: '센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'pms_get', name: '미세먼지 [PM2.5 (µg/m³)/PM10 (µg/m³)/PM1.0 (µg/m³)]', params: ['WHAT'], output: 'Number', description: '미세먼지 농도(µg/m³, 대기 기준). 센서가 1초마다 보내는 값 가운데 마지막 값을 줍니다. 10초 동안 받지 못하면 -1.' }
         ]
       },
       {
         label: 'CO2 센서 (MH-Z19)',
         blocks: [
-          { id: 'mhz19_setup', name: 'MH-Z19 초기화', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: 'MH-Z19 CO2 센서 설정' },
-          { id: 'mhz19_set_range', name: '측정 범위 설정', params: ['RANGE'], output: null, description: 'CO2 측정 범위(ppm) 설정' },
-          { id: 'mhz19_filter_mode', name: '필터 설정', params: null, output: null, description: 'MH-Z19 필터 유형 설정' },
-          { id: 'mhz19_read_value', name: 'CO2 읽기', params: null, output: 'Number', description: 'CO2 농도/온도 값 반환' },
-          { id: 'mhz19_calibration', name: '교정', params: null, output: null, description: 'MH-Z19 센서 교정' },
-          { id: 'mhz19_get_status', name: '상태 정보', params: null, output: 'Number', description: 'MH-Z19 상태 정보 반환' }
+          { id: 'mhz19_config', name: 'CO2 센서 핀 TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: '센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 자동 보정은 예전처럼 켜집니다.' },
+          { id: 'mhz19_get', name: 'CO2 센서 [CO2 (ppm)/온도 (°C)]', params: ['WHAT'], output: 'Number', description: 'CO2 농도(ppm) 또는 센서 안의 대략적인 온도(°C). 2초마다 재고, 그 사이에는 같은 값을 나눠 씁니다. 전원을 켠 뒤 몇 분은 값이 안정되지 않습니다. 세 번 잇달아 응답이 없으면 -1.' },
+          { id: 'mhz19_cal', name: 'CO2 [보정: 바깥 공기(400 ppm)에서 영점 맞추기/자동 보정 켜기/자동 보정 끄기]', params: ['ACTION'], output: null, description: '영점 = 센서를 바깥(약 400 ppm)에서 20분 넘게 켠 뒤 한 번 실행 — 모듈의 «Zero 7s» 버튼을 7초 누르는 것과 같습니다. 자동 보정은 하루 중 가장 낮은 값을 400 ppm 으로 맞춥니다. 환기가 안 되는 곳에서는 끄세요.' }
         ]
       },
       {
         label: 'TDS 수질 센서',
         blocks: [
-          { id: 'gravity_tds_setup', name: 'TDS 초기화', params: ['PIN'], output: null, description: 'TDS 수질 센서 아날로그 핀 설정' },
-          { id: 'gravity_tds_set_temp', name: '온도 보정', params: ['TEMP'], output: null, description: 'TDS 온도 보정값 설정 (°C)' },
-          { id: 'gravity_tds_update', name: 'TDS 업데이트', params: null, output: null, description: 'TDS 센서 값 갱신' },
-          { id: 'gravity_tds_read_value', name: 'TDS 값 읽기', params: null, output: 'Number', description: 'TDS/전압/온도 값 반환' },
-          { id: 'gravity_tds_advanced_config', name: 'TDS 고급 설정', params: null, output: null, description: 'TDS 고급 파라미터 설정' }
+          { id: 'gravity_tds_config', name: 'TDS 센서 핀 ( )', params: ['PIN'], output: null, description: 'TDS(수질) 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'gravity_tds_get', name: 'TDS [TDS (ppm)/EC (µS/cm)/원시값]', params: ['WHAT'], output: 'Number', description: '물에 녹아 있는 물질의 양(TDS, ppm) 또는 전기전도도(EC, µS/cm). 보정 블록으로 물온도를 알려 주지 않으면 25 °C 로 계산합니다.' },
+          { id: 'gravity_tds_cal', name: 'TDS 보정 [지금 값 = ( ) ppm / 물온도 ( ) °C / 지우기]', params: ['ACTION', 'VALUE'], output: null, description: '표준 용액(예: 707 ppm)에 담그고 지금 값을 그 값으로 맞춥니다 — 보드에 저장됩니다. «물온도는» 에 물온도(물온도 센서 값 등)를 넣으면 더 정확해집니다.' }
         ]
       },
       {
         label: 'pH 센서',
         blocks: [
-          { id: 'dfrobot_ph_setup', name: 'pH 초기화', params: ['PIN'], output: null, description: 'pH 센서 아날로그 핀 설정' },
-          { id: 'dfrobot_ph_read', name: 'pH 값 읽기', params: ['TEMPERATURE'], output: 'Number', description: '온도 보정된 pH 값 반환' },
-          { id: 'dfrobot_ph_voltage', name: 'pH 전압 읽기', params: null, output: 'Number', description: 'pH 센서 원시 전압 반환' },
-          { id: 'dfrobot_ph_calibration', name: 'pH 교정', params: null, output: null, description: 'pH 센서 보정 명령 전송' }
+          { id: 'dfrobot_ph_config', name: 'pH 센서 핀 ( )', params: ['PIN'], output: null, description: 'pH 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'dfrobot_ph_get', name: 'pH [pH/전압 (mV)/원시값]', params: ['WHAT'], output: 'Number', description: '액체의 pH(0~14, 소수 둘째 자리). 기본값으로도 재지만, 정확하게 재려면 pH 7 · pH 4 용액으로 보정하세요.' },
+          { id: 'dfrobot_ph_cal', name: 'pH 보정 [pH 7 용액 / pH 4 용액 / 물온도 ( ) °C / 지우기]', params: ['ACTION', 'VALUE'], output: null, description: '센서를 pH 7 용액에 담그고 값이 멈추면 «pH 7» 을 실행 → 물로 헹군 뒤 pH 4 용액으로 같은 일을 합니다. 보드에 저장됩니다. «물온도는» 은 온도에 따른 차이를 고칩니다.' }
         ]
       },
       {
         label: '지문 센서 (AS608)',
         blocks: [
-          { id: 'fingerprint_setup', name: '지문 센서 초기화', params: ['RX', 'TX', 'BAUD'], output: null, description: '지문 센서 시리얼 설정' },
-          { id: 'fingerprint_enroll_process', name: '지문 등록', params: ['ID'], output: null, description: '지문 등록 프로세스 실행' },
-          { id: 'fingerprint_search', name: '지문 검색', params: null, output: 'Boolean', description: '등록된 지문 일치 검색' },
-          { id: 'fingerprint_get_result', name: '검색 결과', params: null, output: 'Number', description: '일치 ID/신뢰도 반환' },
-          { id: 'fingerprint_database', name: 'DB 관리', params: ['ID'], output: null, description: '지문 데이터베이스 삭제/초기화' },
-          { id: 'fingerprint_led_control', name: 'LED 제어', params: null, output: null, description: '지문 센서 LED ON/OFF' }
+          { id: 'fingerprint_config', name: '지문 센서 핀 TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: '센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 센서가 없어도 프로그램이 멈추지 않습니다(값은 -1).' },
+          { id: 'fingerprint_get', name: '지문 [확인한 번호 (없으면 0)/저장된 지문 수]', params: ['WHAT'], output: 'Number', description: '확인한 번호 = 지금 센서에 올린 손가락의 저장 번호(손가락이 없거나 저장되지 않은 지문이면 0). 기다리지 않습니다. -1 = 센서가 연결되지 않음.' },
+          { id: 'fingerprint_do', name: '지문 [등록하기/지우기/모두 지우기] ( ) 번', params: ['ACTION', 'VALUE'], output: null, description: '등록 = 손가락을 올리고 → 떼고 → 다시 올립니다(각각 10초까지 기다리며 그동안 프로그램이 멈춥니다). 지우기 = 그 번호만 지웁니다. 모두 지우기 = 저장된 지문을 모두 지웁니다.' }
         ]
       },
       {
         label: '탁도 센서',
         blocks: [
-          { id: 'turbidity_setup', name: '탁도 초기화', params: ['PIN'], output: null, description: '탁도 센서 아날로그 핀 설정' },
-          { id: 'turbidity_calibrate', name: '탁도 교정', params: null, output: null, description: '탁도 센서 교정' },
-          { id: 'turbidity_update', name: '탁도 업데이트', params: null, output: null, description: '탁도 센서 값 갱신' },
-          { id: 'turbidity_read_value', name: '탁도 값 읽기', params: null, output: 'Number', description: '탁도(NTU)/전압 반환' }
+          { id: 'turbidity_config', name: '탁도 센서 핀 ( )', params: ['PIN'], output: null, description: '탁도 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'turbidity_get', name: '탁도 [탁한 정도 (%)/NTU/원시값]', params: ['WHAT'], output: 'Number', description: '물이 얼마나 흐린지: 0 % = 맑은 물, 100 % = 빛이 전혀 지나가지 못함. NTU 는 추정값(0~3000). 맑은 물에서 한 번 보정하면 더 정확합니다.' },
+          { id: 'turbidity_cal', name: '탁도 보정 [맑은 물 / 지우기]', params: ['ACTION'], output: null, description: '센서를 맑은 물(수돗물·생수)에 담그고 한 번 실행하면 그때가 0 % 가 됩니다. 보드에 저장됩니다.' }
         ]
       },
       {
         label: 'UV 센서',
         blocks: [
-          { id: 'uv_sensor_setup', name: 'UV 초기화', params: ['PIN'], output: null, description: 'UV 센서 아날로그 핀 설정' },
-          { id: 'uv_sensor_calibrate', name: 'UV 교정', params: null, output: null, description: 'UV 센서 교정' },
-          { id: 'uv_sensor_read_value', name: 'UV 값 읽기', params: null, output: 'Number', description: 'UV 지수/전압 반환' }
+          { id: 'uv_sensor_config', name: '자외선 센서 핀 ( )', params: ['PIN'], output: null, description: '자외선 센서(GUVA-S12SD)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'uv_sensor_get', name: '자외선 [자외선 지수/전압 (mV)/원시값]', params: ['WHAT'], output: 'Number', description: '자외선 지수(0~11 이상, 소수 첫째 자리) = 센서 전압(mV) ÷ 100. 실내에서는 0 근처, 햇빛 아래에서 올라갑니다.' },
+          { id: 'uv_sensor_cal', name: '자외선 보정 [빛 가림 = 0 / 지우기]', params: ['ACTION'], output: null, description: '센서를 손이나 뚜껑으로 덮어 빛이 들지 않게 하고 한 번 실행하면 그때가 자외선 0 이 됩니다. 보드에 저장됩니다.' }
         ]
       },
       {
         label: '소리 센서 (MAX4466)',
         blocks: [
-          { id: 'max4466_read', name: '소리 센서(MAX4466) 핀 [ ] 의 [소리 세기 (dB)/소리 크기 (0~100)/진폭 (원시값)/dB 보정값]', params: ['PIN', 'WHAT'], output: 'Number', description: '0.05초 동안 소리를 듣고 크기를 알려 줍니다. dB는 RMS(실효값)로 계산한 추정값(약 40~95 dB) — 보정 블록으로 한 번 맞추면 정확해집니다. 크기(0~100)·진폭은 보정 없이 씁니다' },
-          { id: 'max4466_calibrate', name: '소리 센서 핀 [ ] [지금 소리를 이 dB로 맞추기/dB 보정값 정하기] [ ]', params: ['PIN', 'MODE', 'VALUE'], output: null, description: '휴대폰 소음계 앱 옆에서 일정한 소리를 틀고 앱의 dB로 맞춥니다. 그때의 「dB 보정값」을 적어 두었다가 다음엔 시작할 때 「dB 보정값 정하기」로 넣습니다' }
+          { id: 'max4466_config', name: '소리 센서 핀 ( )', params: ['PIN'], output: null, description: '소리 센서(MAX4466)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'max4466_get', name: '소리 [크기 (0~100)/세기 (dB)/진폭/원시값]', params: ['WHAT'], output: 'Number', description: '0.05초 동안 소리를 듣고 크기를 알려 줍니다. 0.02초 안에 쓴 블록들은 같은 측정값을 나눠 씁니다. dB 는 추정값(약 40~95 dB) — 휴대폰 소음계 앱 옆에서 한 번 보정하면 정확해집니다.' },
+          { id: 'max4466_cal', name: '소리 보정 [지금 소리 = ( ) dB / 지우기]', params: ['ACTION', 'VALUE'], output: null, description: '센서를 휴대폰 소음계 앱 옆에 두고 일정한 소리를 내면서, 지금 소리를 앱의 dB 값으로 맞춥니다. 보드에 저장됩니다.' }
         ]
       },
       {
         label: '수중 초음파 센서 (UART)',
         blocks: [
-          { id: 'uwsonar_setup', name: '수중 초음파 설정', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: '방수 UART 초음파 센서(DFRobot SEN0598)의 RX핀·TX핀·통신 속도(115200) 설정' },
-          { id: 'uwsonar_distance', name: '수중 초음파 거리', params: ['UNIT'], output: 'Number', description: '물속 거리 측정(cm/mm). 응답이 없으면 -1, 물에 넣지 않으면 0' }
-        ]
-      },
-      {
-        label: '필터 / 교정 도구',
-        blocks: [
-          { id: 'util_filter_moving_avg', name: '이동평균 필터', params: ['VALUE', 'SAMPLES'], output: 'Number', description: '노이즈 제거용 이동평균 필터' },
-          { id: 'util_filter_ema', name: '지수평활 필터', params: ['VALUE', 'ALPHA'], output: 'Number', description: 'EMA 방식 노이즈 필터' },
-          { id: 'util_filter_median', name: '중앙값 필터', params: ['VALUE', 'WINDOW'], output: 'Number', description: '이상치 제거용 중앙값 필터' },
-          { id: 'util_filter_range', name: '범위제한 필터', params: ['VALUE', 'MIN', 'MAX'], output: 'Number', description: '범위 밖 값 제거 필터' },
-          { id: 'util_cal_setup', name: '2점 교정 설정', params: ['NAME', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: null, description: '센서 2점 교정 데이터 설정' },
-          { id: 'util_cal_apply', name: '교정 적용', params: ['NAME', 'VALUE'], output: 'Number', description: '교정 데이터로 값 보정' },
-          { id: 'util_cal_offset', name: '오프셋 보정', params: ['VALUE', 'OFFSET'], output: 'Number', description: '값에 오프셋 적용' },
-          { id: 'util_adc_stable', name: '안정 아날로그 읽기', params: ['PIN'], output: 'Number', description: '노이즈 제거된 안정적 아날로그 읽기' },
-          { id: 'util_adc_oversample', name: '오버샘플링 읽기', params: ['PIN', 'SAMPLES'], output: 'Number', description: '오버샘플링 방식 아날로그 읽기' }
+          { id: 'uwsonar_config', name: '수중 초음파 센서 핀 RX ( ) TX ( ) 단위 [cm/mm]', params: ['RX_PIN', 'TX_PIN', 'UNIT'], output: null, description: '센서의 RX 선(노랑)과 TX 선(하양)이 꽂힌 보드 핀 번호를 적으세요. 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'uwsonar_get', name: '수중 초음파 거리', params: null, output: 'Number', description: '설정 블록의 단위로 잰 거리. 물 밖이면 0, 응답이 없으면 -1.' }
         ]
       }
     ],
@@ -711,20 +686,6 @@ var DOCS_DATA = {
           { id: 'si7021_read', name: 'Si7021 값 읽기: [온도(℃)/습도(%)/시리얼 번호 A/시리얼 번호 B]', params: null, output: 'Number', description: 'Si7021의 온도, 습도, 시리얼 번호를 읽습니다.' },
           { id: 'si7021_reset', name: '센서 리셋', params: null, output: null, description: 'SI7021 소프트 리셋' },
         ]
-      },
-      {
-        label: '필터 / 교정 도구',
-        blocks: [
-          { id: 'util_filter_moving_avg', name: '이동평균 필터', params: ['VALUE', 'SAMPLES'], output: 'Number', description: '노이즈 제거용 이동평균 필터' },
-          { id: 'util_filter_ema', name: '지수평활 필터', params: ['VALUE', 'ALPHA'], output: 'Number', description: 'EMA 방식 노이즈 필터' },
-          { id: 'util_filter_median', name: '중앙값 필터', params: ['VALUE', 'WINDOW'], output: 'Number', description: '이상치 제거용 중앙값 필터' },
-          { id: 'util_filter_range', name: '범위제한 필터', params: ['VALUE', 'MIN', 'MAX'], output: 'Number', description: '범위 밖 값 제거 필터' },
-          { id: 'util_cal_setup', name: '2점 교정 설정', params: ['NAME', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: null, description: '센서 2점 교정 데이터 설정' },
-          { id: 'util_cal_apply', name: '교정 적용', params: ['NAME', 'VALUE'], output: 'Number', description: '교정 데이터로 값 보정' },
-          { id: 'util_cal_offset', name: '오프셋 보정', params: ['VALUE', 'OFFSET'], output: 'Number', description: '값에 오프셋 적용' },
-          { id: 'util_adc_stable', name: '안정 아날로그 읽기', params: ['PIN'], output: 'Number', description: '노이즈 제거된 안정적 아날로그 읽기' },
-          { id: 'util_adc_oversample', name: '오버샘플링 읽기', params: ['PIN', 'SAMPLES'], output: 'Number', description: '오버샘플링 방식 아날로그 읽기' }
-        ]
       }
     ],
     tips: ['I2C 센서는 SDA(A4), SCL(A5) 핀 사용', '여러 I2C 센서를 동시에 연결할 때 주소 충돌 주의']
@@ -749,33 +710,23 @@ var DOCS_DATA = {
     ],
     subsections: [
       {
-        label: '서보 모터',
+        label: '서보 모터 (0~180°)',
         blocks: [
-          { id: 'servo_connect', name: '서보 핀 ( ) [연결/분리]', params: ['PIN'], output: null, description: '그 핀의 서보를 연결(각도를 붙잡음)하거나 분리(힘을 뺌)합니다.' },
-          { id: 'attach_servo_minmax', name: '서보 연결 (범위)', params: ['PIN', 'MIN', 'MAX'], output: null, description: '최소/최대 펄스폭 지정 서보 연결' },
-          { id: 'set_servo_angle', name: '서보 각도', params: ['PIN', 'ANGLE'], output: null, description: '0~180도 각도 설정' },
-          { id: 'set_servo_microseconds', name: '서보 마이크로초', params: ['PIN', 'US'], output: null, description: '펄스폭(μs)으로 정밀 위치 제어' },
-          { id: 'servo_read', name: '서보 핀 ( ) [각도/마이크로초] 읽기', params: ['PIN'], output: 'Number', description: '그 핀의 서보에 마지막으로 보낸 각도(또는 마이크로초)를 읽습니다.' },
-          { id: 'is_servo_attached', name: '서보 연결 확인', params: ['PIN'], output: 'Boolean', description: '서보가 핀에 연결되어 있는지 확인' }
+          { id: 'servo_set', name: '서보 핀 ( ) [각도/펄스/힘 빼기] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: '일반 서보를 각도(0~180°)로 돌리거나 펄스를 µs 로 직접 보냅니다(500~2500). 힘 빼기 = 신호를 끊어 손으로 돌릴 수 있게 합니다 — 다음에 움직이면 저절로 다시 연결됩니다. setup·loop 어디서나 되고, 설정 블록은 필요 없습니다.' },
+          { id: 'servo_get', name: '서보 핀 ( ) [각도 (°)/펄스 (µs)/연결됨 (1 / 0)]', params: ['PIN', 'WHAT'], output: 'Number', description: '그 핀의 서보에 마지막으로 보낸 각도·펄스, 또는 연결돼 있으면 1(힘을 빼면 0). 서보의 실제 위치를 재는 것은 아닙니다.' }
         ]
       },
       {
-        label: '5Kg Big GeekServo',
+        label: '긱서보 360 (회색·주황 · 5kg 파랑·흰색)',
         blocks: [
-          { id: 'geekservo_setup', name: '5Kg 긱서보 초기화', params: ['PIN'], output: null, description: '5Kg GeekServo 핀 설정 (각도: 500-2500μs, 바퀴: 3000-5000μs)' },
-          { id: 'geekservo_angle_360', name: '5Kg 긱서보 각도', params: ['PIN', 'ANGLE'], output: null, description: '360도 위치 제어 (0~360)' },
-          { id: 'geekservo_wheel', name: '5Kg 긱서보 바퀴', params: ['PIN', 'SPEED', 'DIR'], output: null, description: '무한 회전 속도/방향 (3000-5000μs)' },
-          { id: 'geekservo_wheel_timed', name: '5Kg 긱서보 바퀴 (시간)', params: ['PIN', 'SPEED', 'DIR', 'DURATION'], output: null, description: '지정 시간(ms) 동안 바퀴 회전 후 자동 정지' },
-          { id: 'geekservo_stop', name: '5Kg 긱서보 정지', params: ['PIN'], output: null, description: '5Kg GeekServo 모터 정지' }
+          { id: 'geekservo_360_set', name: '긱서보 360 핀 ( ) [각도/힘 빼기] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: '긱서보 360(회색·주황 · 5kg 파랑·흰색)을 각도 0~360° 로 돌립니다. 힘 빼기 = 신호를 끊습니다. setup·loop 어디서나 되고, 설정 블록은 필요 없습니다.' },
+          { id: 'geekservo_5kg_wheel', name: '5kg 긱서보 핀 ( ) 바퀴 모드 [시계 방향/반시계 방향/멈춤] 속도 ( ) %', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: '파랑·흰색 5kg 긱서보만 됩니다(회색·주황은 각도 전용). 바퀴처럼 시계 방향 또는 반시계 방향으로 속도 0~100 % 로 돌립니다. 멈춤 = 속도 0. 같은 핀에 각도 블록을 쓰면 다시 각도 모드가 됩니다.' }
         ]
       },
       {
-        label: 'Green GeekServo (연속회전)',
+        label: '긱서보 DC (초록 · 시계/반시계 회전)',
         blocks: [
-          { id: 'green_geekservo_setup', name: '그린 긱서보 초기화', params: ['PIN'], output: null, description: 'Green GeekServo 핀 설정 (500-2500μs 연속회전)' },
-          { id: 'green_geekservo_wheel', name: '그린 긱서보 바퀴', params: ['PIN', 'SPEED', 'DIR'], output: null, description: '연속회전 속도/방향 (500-2500μs)' },
-          { id: 'green_geekservo_wheel_timed', name: '그린 긱서보 바퀴 (시간)', params: ['PIN', 'SPEED', 'DIR', 'DURATION'], output: null, description: '지정 시간(ms) 동안 바퀴 회전 후 자동 정지' },
-          { id: 'green_geekservo_stop', name: '그린 긱서보 정지', params: ['PIN'], output: null, description: 'Green GeekServo 모터 정지' }
+          { id: 'green_geekservo_dc', name: '긱서보 DC 핀 ( ) [시계 방향/반시계 방향/멈춤] 속도 ( ) %', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: '초록 긱서보(연속 회전)를 시계 방향 또는 반시계 방향으로 속도 0~100 % 로 돌립니다. 멈춤 = 속도 0. 다른 연속 회전 서보(1500 µs = 멈춤)도 돌릴 수 있습니다.' }
         ]
       },
       {
@@ -814,16 +765,10 @@ var DOCS_DATA = {
         ]
       },
       {
-        label: 'PCA9685 PWM 서보 드라이버',
+        label: '서보 드라이버 (PCA9685 · 16채널)',
         blocks: [
-          { id: 'pwmservo_setup', name: 'PCA9685 서보 초기화', params: ['NUM', 'ADDR', 'FREQ'], output: null, description: '16채널 I2C PWM 서보 드라이버 설정' },
-          { id: 'pwmservo_servo_angle', name: '서보 각도', params: ['NUM', 'CHANNEL', 'ANGLE'], output: null, description: '채널별 서보 각도 (0~180도)' },
-          { id: 'pwmservo_servo_microseconds', name: '서보 마이크로초', params: ['NUM', 'CHANNEL', 'US'], output: null, description: '채널별 서보 펄스폭 (500~2500μs)' },
-          { id: 'pwmservo_pwm_output', name: 'PWM 출력', params: ['NUM', 'CHANNEL', 'VALUE'], output: null, description: 'PWM 값 출력 (0~4095)' },
-          { id: 'pwmservo_pwm_advanced', name: 'PWM 고급 제어', params: ['NUM', 'CHANNEL', 'ON', 'OFF'], output: null, description: '고급 PWM On/Off 타이밍 (0~4095)' },
-          { id: 'pwmservo_power', name: '전원 관리', params: null, output: null, description: '서보 드라이버 전원 관리' },
-          { id: 'pwmservo_multi_servo', name: '다중 서보', params: ['NUM'], output: null, description: '여러 서보 동시 제어 (최대 4채널)' },
-          { id: 'pwmservo_led_brightness', name: 'LED 밝기', params: ['NUM', 'CHANNEL', 'BRIGHTNESS'], output: null, description: 'PWM으로 LED 밝기 제어 (0~100%)' }
+          { id: 'pwmservo_config', name: '서보 드라이버(PCA9685) 주소 [0x40]', params: ['ADDR'], output: null, description: '드라이버의 I2C 주소가 0x40 이 아닐 때만 필요합니다. setup·loop 어디에 두어도 됩니다.' },
+          { id: 'pwmservo_set', name: '서보 드라이버 채널 ( ) [각도/펄스/힘 빼기] ( )', params: ['CHANNEL', 'ACTION', 'VALUE'], output: null, description: '그 채널(보드에 적힌 0~15)의 서보를 각도(0~180°)로 돌리거나 펄스를 µs 로 보냅니다. 힘 빼기 = 그 채널의 신호를 끕니다. 드라이버는 스스로 시작합니다(50 Hz).' }
         ]
       }
     ],

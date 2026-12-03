@@ -69,8 +69,7 @@ var DOCS_DATA = {
       { id: 'read_analog_pin', name: 'Read Analog Pin', params: ['PIN'], output: 'Number', description: 'Read analog pin value (0~1023)' },
       { id: 'set_digital_pin', name: 'Digital Pin Output', params: ['PIN'], output: null, description: 'Output HIGH or LOW to pin (output mode is set automatically — no pin mode block needed)' },
       { id: 'set_pwm_pin', name: 'PWM Output', params: ['PIN', 'VALUE'], output: null, description: 'Output PWM value (0~255)' },
-      { id: 'servo_setup', name: 'Servo Setup', params: ['PIN'], output: null, description: 'Connect servo motor pin' },
-      { id: 'set_servo_angle', name: 'Set Servo Angle', params: ['PIN', 'ANGLE'], output: null, description: 'Set servo motor angle (0~180)' },
+      { id: 'servo_set', name: 'Servo pin ( ) [angle/pulse/release (no force)] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: 'Turns a standard servo to an angle (0–180°) or sends a pulse width in µs (500–2500). Release = stop the signal so it can be turned by hand; the next move connects it again. Works in setup or loop — no setup block is needed.' },
       { id: 'tone_out', name: 'Tone Output', params: ['PIN', 'FREQUENCY', 'DURATION'], output: null, description: 'Output tone at specific frequency to buzzer' },
       { id: 'no_tone', name: 'Stop Tone', params: ['PIN'], output: null, description: 'Stop tone output' },
       { id: 'delay_ms', name: 'Delay', params: ['DELAY_TIME'], output: null, description: 'Wait in milliseconds' },
@@ -263,6 +262,14 @@ var DOCS_DATA = {
         ]
       },
       {
+        label: 'Smooth sensor values',
+        blocks: [
+          { id: 'util_smooth', name: '[smooth (average)/remove spikes (median)/follow slowly/ignore values out of range] ( ) strength [weak/normal/strong]', params: ['METHOD', 'VALUE', 'STRENGTH', 'MIN', 'MAX'], output: 'Number', description: 'Makes a jumpy sensor value steady (the old four filter blocks in one). Stronger = steadier but slower to react. With «ignore values out of range» the strength box is replaced by min and max, and a value outside them gives the last good value instead. Each block remembers its own values.' },
+          { id: 'util_calibrate2', name: 'calibrate ( ) sensor ( ) → real ( ) , sensor ( ) → real ( )', params: ['VALUE', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: 'Number', description: 'Two-point calibration (the old three calibration blocks in one — no name box, decimals kept). Give two pairs of «what the sensor showed» and «the real value»; values in between are worked out on a straight line. If both sensor numbers are the same, only the difference is added (offset).' },
+          { id: 'util_adc_read', name: 'analog read pin ( ) [average of 16/average of 64/average of 256/steady (read twice)]', params: ['PIN', 'MODE'], output: 'Number', description: 'Reads an analog pin more precisely (the old two blocks in one). Average = reads many times · steady = throws away the first reading.' }
+        ]
+      },
+      {
         label: 'Block Assembly Record/Play',
         blocks: [
           { id: 'util_record_start', name: 'Start Recording', params: null, output: null, description: 'Start recording block assembly process' },
@@ -321,7 +328,7 @@ var DOCS_DATA = {
       {
         label: '7-Segment (TM1637)',
         blocks: [
-          { id: 'tm1637_pins', name: 'FND pins CLK ( ) DIO ( )', params: ['CLK', 'DIO'], output: null, description: 'Pins the FND (4-digit 7-segment, TM1637) is connected to. Needed once; it can go in setup or loop.' },
+          { id: 'tm1637_pins', name: 'FND pins DIO ( ) CLK ( )', params: ['DIO', 'CLK'], output: null, description: 'Pins the FND (4-digit 7-segment, TM1637) is connected to. Needed once; it can go in setup or loop.' },
           { id: 'tm1637_show', name: 'FND show ( )', params: ['VALUE'], output: null, description: 'Any number or text. Numbers are right-aligned (12, -5); decimals are rounded (25.5 → 26 — the Brixel FND has only the middle colon, no decimal points); text up to 4 letters starts at the left, longer text scrolls. Numbers that do not fit show ----.' },
           { id: 'tm1637_time', name: 'FND clock ( ) : ( )', params: ['HOUR', 'MINUTE'], output: null, description: 'Shows a time like 12:30 with the colon on.' },
           { id: 'tm1637_show_at', name: 'FND show ( ) at digit ( )', params: ['POS', 'VALUE'], output: null, description: 'Changes only one digit (1 = left … 4 = right).' },
@@ -429,37 +436,30 @@ var DOCS_DATA = {
       {
         label: 'Ultrasonic Sensor',
         blocks: [
-          { id: 'ultrasonic_setup', name: 'Ultrasonic Init', params: ['TRIG', 'ECHO'], output: null, description: 'Set ultrasonic sensor pins (Trig/Echo)' },
-          { id: 'ultrasonic_distance', name: 'Measure Distance', params: null, output: 'Number', description: 'Return distance in cm' }
+          { id: 'ultrasonic_config', name: 'Ultrasonic pins ECHO ( ) TRIG ( ) unit [cm/mm]', params: ['ECHO_PIN', 'TRIG_PIN', 'UNIT'], output: null, description: 'Tells which pins the ultrasonic sensor is on (ECHO, TRIG) and the unit of the distance. Needed once; it can go in setup or loop.' },
+          { id: 'ultrasonic_get', name: 'Ultrasonic distance', params: null, output: 'Number', description: 'Distance in the unit of the setup block (cm with one decimal place, or mm). If no echo comes back (nothing in front, or more than about 4 m) it gives -1. Blocks used within 0.05 s share one measurement.' }
         ]
       },
       {
         label: 'DHT Temp/Humidity',
         blocks: [
-          { id: 'dht_setup', name: 'DHT Init', params: ['PIN', 'TYPE'], output: null, description: 'Setup DHT11/DHT22 sensor' },
-          { id: 'dht_read', name: 'DHT Sensor: Pin ( ) Read [Temperature (°C)/Temperature (°F)/Humidity (%)]', params: ['PIN'], output: 'Number', description: 'Reads temperature or humidity from the DHT sensor on the pin.' },
-          { id: 'dht_convert_temperature', name: 'Convert Temperature', params: ['TEMP', 'FROM', 'TO'], output: 'Number', description: 'Convert Celsius↔Fahrenheit' },
-          { id: 'dht_heat_index', name: 'Heat Index', params: ['TEMPERATURE', 'HUMIDITY'], output: 'Number', description: 'Calculate heat index' }
+          { id: 'dht_config', name: 'DHT pin ( ) type [DHT11/DHT22/DHT21] temperature unit [°C/°F]', params: ['PIN', 'TYPE', 'UNIT'], output: null, description: 'Tells which pin the temperature-humidity sensor is on, its type (blue DHT11 / white DHT22) and the temperature unit. Needed once; it can go in setup or loop.' },
+          { id: 'dht_get', name: 'DHT [temperature/humidity (%)/feels-like temperature]', params: ['WHAT'], output: 'Number', description: 'Temperature (in the unit of the setup block), humidity (%) or feels-like temperature. The sensor measures every 2 seconds; blocks in between share the value. If reading fails, temperature keeps the last value and humidity gives -1.' }
         ]
       },
       {
         label: 'Dallas Temperature (DS18B20)',
         blocks: [
-          { id: 'dallas_temp_setup', name: 'Dallas Init', params: ['PIN'], output: null, description: 'Setup DS18B20 temperature sensor' },
-          { id: 'dallas_temp_request', name: 'Request Temperature', params: null, output: null, description: 'Request temperature measurement from all sensors' },
-          { id: 'dallas_temp_read', name: 'Read Temperature', params: ['INDEX', 'UNIT'], output: 'Number', description: 'Return measured temperature (C/F)' },
-          { id: 'dallas_temp_count', name: 'Sensor Count', params: null, output: 'Number', description: 'Number of connected Dallas sensors' }
+          { id: 'dallas_temp_config', name: 'Water temperature sensor pin [A0] unit [°C/°F]', params: ['PIN', 'UNIT'], output: null, description: 'Tells which pin the waterproof temperature sensor (DS18B20) is on and the unit. Needed once; it can go in setup or loop.' },
+          { id: 'dallas_temp_get', name: 'Water temperature sensor ( )', params: ['INDEX'], output: 'Number', description: 'Water temperature of that sensor number (one decimal place). Several sensors on one pin are numbered 0, 1, 2 … (one sensor = 0). No \'request\' block is needed: only the first reading waits 0.75 s, after that it never stops the program. If the wire comes off, the last value stays.' }
         ]
       },
       {
         label: 'Load Cell (HX711)',
         blocks: [
-          { id: 'hx711_setup', name: 'HX711 Init', params: ['DOUT_PIN', 'CLK_PIN', 'GAIN'], output: null, description: 'Initialize load cell amplifier' },
-          { id: 'hx711_read', name: 'HX711 Weight Sensor [Weight/Raw value/Average value/Actual value]', params: null, output: 'Number', description: 'Reads the weight or raw data from the HX711 weight sensor.' },
-          { id: 'hx711_tare', name: 'Tare', params: ['TIMES'], output: null, description: 'Set zero point (average count)' },
-          { id: 'hx711_set_scale', name: 'Set Scale', params: ['SCALE'], output: null, description: 'Set calibration factor' },
-          { id: 'hx711_is_ready', name: 'Is Ready', params: null, output: 'Boolean', description: 'Check HX711 data ready' },
-          { id: 'hx711_power_control', name: 'Power Control', params: null, output: null, description: 'HX711 power ON/OFF' },
+          { id: 'hx711_config', name: 'Weight sensor (HX711) pins DOUT ( ) CLK ( )', params: ['DOUT_PIN', 'CLK_PIN'], output: null, description: 'Tells which pins the HX711 weight sensor is on. Needed once; it can go in setup or loop. Keep the plate empty when the program starts (until you save a zero it zeroes itself at every start).' },
+          { id: 'hx711_get', name: 'Weight [weight (g)/raw value]', params: ['WHAT'], output: 'Number', description: 'Weight in grams (one decimal place). Until you calibrate with a known weight it is not grams yet but a raw difference. Raw value = the HX711 reading.' },
+          { id: 'hx711_cal', name: 'Weight [zero (empty plate)/calibrate: set the current load to/clear calibration] ( ) g', params: ['ACTION', 'VALUE'], output: null, description: 'Zero: with the plate empty, makes the current weight 0 g. Calibrate: put something you know the weight of (for example 100 g) and set the current load to that weight — the sensor works out the scale itself. Both are saved on the board. Use them once (for example when a button is pressed).' },
         ]
       },
       {
@@ -479,112 +479,87 @@ var DOCS_DATA = {
       {
         label: 'Rotary Encoder',
         blocks: [
-          { id: 'rotary_setup', name: 'Rotary Init', params: ['DT_PIN', 'CLK_PIN'], output: null, description: 'Setup rotary encoder pins' },
-          { id: 'rotary_read', name: 'Rotary Encoder [Rotation value/Cumulative counter]', params: null, output: 'Number', description: 'Reads the rotation value or the cumulative counter of the rotary encoder.' },
-          { id: 'rotary_direction', name: 'Direction', params: null, output: 'Number', description: 'Rotation direction (CW/CCW)' },
-          { id: 'rotary_reset_counter', name: 'Reset Counter', params: null, output: null, description: 'Reset rotation count' }
+          { id: 'rotary_config', name: 'Rotary encoder pins CLK ( ) DT ( ) SW ( )', params: ['CLK_PIN', 'DT_PIN', 'SW_PIN'], output: null, description: 'Tells which pins the rotary encoder is on (CLK, DT, button SW). Needed once; it can go in setup or loop. If DT is an interrupt pin (Uno 2·3, ESP32·Pico almost any pin) no turn is missed even in a slow loop.' },
+          { id: 'rotary_get', name: 'Rotary [count/direction (1 / -1 / 0)/button pressed (1 / 0)]', params: ['WHAT'], output: 'Number', description: 'Count = clicks turned so far (one way +, the other way −). Direction = 1 or -1 if it was turned in the last 0.3 s, otherwise 0. Button = 1 while pressed. These blocks do not take turns from each other.' },
+          { id: 'rotary_reset', name: 'Rotary set count to 0', params: null, output: null, description: 'Sets the rotary encoder count back to 0.' }
         ]
       },
       {
         label: 'Thermistor (NTC)',
         blocks: [
-          { id: 'thermistor_setup', name: 'Thermistor Init', params: ['PIN'], output: null, description: 'Setup NTC thermistor pin' },
-          { id: 'thermistor_read', name: 'Thermistor Temperature Sensor [Temperature (°C)/Temperature (°F)/Raw value/Resistance value]', params: null, output: 'Number', description: 'Reads temperature, raw value or resistance from the thermistor.' },
+          { id: 'thermistor_config', name: 'Thermistor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the thermistor (NTC 10 kΩ module) is on. Needed once; it can go in setup or loop.' },
+          { id: 'thermistor_get', name: 'Thermistor [temperature (°C)/temperature (°F)/raw value]', params: ['WHAT'], output: 'Number', description: 'Temperature measured by the thermistor (one decimal place). If the wire is loose the last value stays. Raw value = the analog reading of the pin.' },
+          { id: 'thermistor_cal', name: 'Thermistor calibrate [current temperature = ( ) °C / reset]', params: ['ACTION', 'VALUE'], output: null, description: 'Put a trusted thermometer next to the sensor and set the current temperature to its reading. The correction is saved on the board and stays after power-off. Use it once (for example when a button is pressed) — left alone in loop it re-calibrates every time.' },
         ]
       },
       {
         label: 'Particulate Sensor (PMS)',
         blocks: [
-          { id: 'pms_setup', name: 'PMS Init', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: 'Setup PMS particulate sensor' },
-          { id: 'pms_control', name: 'PMS Fine Dust Sensor [Wake up/Sleep mode/Active mode/Passive mode/Request a reading (passive mode)]', params: null, output: null, description: 'Wakes or sleeps the PMS sensor, changes its mode, or requests a reading in passive mode.' },
-          { id: 'pms_read_data', name: 'Read Particulate', params: null, output: 'Number', description: 'PM1.0/PM2.5/PM10 concentration (μg/m³)' },
-          { id: 'pms_data_available', name: 'Data Available', params: null, output: 'Boolean', description: 'Check PMS data reception complete' }
+          { id: 'pms_config', name: 'Fine dust sensor pins TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: 'Write the board pin numbers where the sensor\'s TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop.' },
+          { id: 'pms_get', name: 'Fine dust [PM2.5 (µg/m³)/PM10 (µg/m³)/PM1.0 (µg/m³)]', params: ['WHAT'], output: 'Number', description: 'Fine dust (µg/m³, outdoor-air standard). The sensor sends a value every second and the block gives the latest one. If nothing arrives for 10 seconds it gives -1.' }
         ]
       },
       {
         label: 'CO2 Sensor (MH-Z19)',
         blocks: [
-          { id: 'mhz19_setup', name: 'MH-Z19 Init', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: 'Setup MH-Z19 CO2 sensor' },
-          { id: 'mhz19_set_range', name: 'Set Range', params: ['RANGE'], output: null, description: 'Set CO2 measurement range (ppm)' },
-          { id: 'mhz19_filter_mode', name: 'Filter Mode', params: null, output: null, description: 'Set MH-Z19 filter type' },
-          { id: 'mhz19_read_value', name: 'Read CO2', params: null, output: 'Number', description: 'Return CO2 concentration/temperature' },
-          { id: 'mhz19_calibration', name: 'Calibrate', params: null, output: null, description: 'MH-Z19 sensor calibration' },
-          { id: 'mhz19_get_status', name: 'Status Info', params: null, output: 'Number', description: 'Return MH-Z19 status info' }
+          { id: 'mhz19_config', name: 'CO2 sensor pins TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: 'Write the board pin numbers where the sensor\'s TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop. Automatic calibration is switched on, as before.' },
+          { id: 'mhz19_get', name: 'CO2 sensor [CO2 (ppm)/temperature (°C)]', params: ['WHAT'], output: 'Number', description: 'CO2 concentration (ppm) or the sensor\'s rough inside temperature (°C). Measured every 2 seconds; blocks in between share the value. After power-on the sensor needs a few minutes to settle. No answer 3 times in a row gives -1.' },
+          { id: 'mhz19_cal', name: 'CO2 [calibrate: zero in outdoor air (400 ppm)/automatic calibration on/automatic calibration off]', params: ['ACTION'], output: null, description: 'Zero: run the sensor outdoors (about 400 ppm) for more than 20 minutes, then use this once — the same as holding the module\'s «Zero 7s» button for 7 seconds. Automatic calibration sets the lowest value of each day to 400 ppm; turn it off in places that never get fresh air.' }
         ]
       },
       {
         label: 'TDS Water Quality',
         blocks: [
-          { id: 'gravity_tds_setup', name: 'TDS Init', params: ['PIN'], output: null, description: 'Setup TDS water quality sensor pin' },
-          { id: 'gravity_tds_set_temp', name: 'Temperature Compensation', params: ['TEMP'], output: null, description: 'Set TDS temperature compensation (°C)' },
-          { id: 'gravity_tds_update', name: 'TDS Update', params: null, output: null, description: 'Update TDS sensor value' },
-          { id: 'gravity_tds_read_value', name: 'Read TDS', params: null, output: 'Number', description: 'Return TDS/voltage/temperature' },
-          { id: 'gravity_tds_advanced_config', name: 'TDS Advanced Config', params: null, output: null, description: 'Set TDS advanced parameters' }
+          { id: 'gravity_tds_config', name: 'TDS sensor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the TDS (water quality) sensor is on. Needed once; it can go in setup or loop.' },
+          { id: 'gravity_tds_get', name: 'TDS [TDS (ppm)/EC (µS/cm)/raw value]', params: ['WHAT'], output: 'Number', description: 'Dissolved solids in the water (TDS, ppm) or electrical conductivity (EC, µS/cm). Calculated for 25 °C unless you give the water temperature with the calibration block.' },
+          { id: 'gravity_tds_cal', name: 'TDS calibrate [current value = ( ) ppm / water temperature ( ) °C / reset]', params: ['ACTION', 'VALUE'], output: null, description: 'Dip the probe in a standard solution (for example 707 ppm) and set the current value to it — saved on the board. \'The water temperature is\' (for example from the water temperature sensor) makes the value more exact.' }
         ]
       },
       {
         label: 'pH Sensor',
         blocks: [
-          { id: 'dfrobot_ph_setup', name: 'pH Init', params: ['PIN'], output: null, description: 'Setup pH sensor analog pin' },
-          { id: 'dfrobot_ph_read', name: 'Read pH', params: ['TEMPERATURE'], output: 'Number', description: 'Return temperature-compensated pH' },
-          { id: 'dfrobot_ph_voltage', name: 'Read pH Voltage', params: null, output: 'Number', description: 'Return pH sensor raw voltage' },
-          { id: 'dfrobot_ph_calibration', name: 'pH Calibrate', params: null, output: null, description: 'Send pH sensor calibration command' }
+          { id: 'dfrobot_ph_config', name: 'pH sensor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the pH sensor is on. Needed once; it can go in setup or loop.' },
+          { id: 'dfrobot_ph_get', name: 'pH [pH/voltage (mV)/raw value]', params: ['WHAT'], output: 'Number', description: 'pH of the liquid (0–14, two decimal places). Works with default values; for exact values calibrate with pH 7 and pH 4 solutions.' },
+          { id: 'dfrobot_ph_cal', name: 'pH calibrate [pH 7 solution / pH 4 solution / water temperature ( ) °C / reset]', params: ['ACTION', 'VALUE'], output: null, description: 'Put the probe in pH 7 solution, wait until the value is steady and run \'pH 7\'; rinse with water, then do the same with pH 4. Saved on the board. \'The water temperature is\' corrects for temperature.' }
         ]
       },
       {
         label: 'Fingerprint Sensor (AS608)',
         blocks: [
-          { id: 'fingerprint_setup', name: 'Fingerprint Init', params: ['RX', 'TX', 'BAUD'], output: null, description: 'Setup fingerprint sensor serial' },
-          { id: 'fingerprint_enroll_process', name: 'Enroll Fingerprint', params: ['ID'], output: null, description: 'Run fingerprint enrollment process' },
-          { id: 'fingerprint_search', name: 'Search Fingerprint', params: null, output: 'Boolean', description: 'Search for matching fingerprint' },
-          { id: 'fingerprint_get_result', name: 'Search Result', params: null, output: 'Number', description: 'Return match ID/confidence' },
-          { id: 'fingerprint_database', name: 'Database Manage', params: ['ID'], output: null, description: 'Delete/reset fingerprint database' },
-          { id: 'fingerprint_led_control', name: 'LED Control', params: null, output: null, description: 'Fingerprint sensor LED ON/OFF' }
+          { id: 'fingerprint_config', name: 'Fingerprint sensor pins TX ( ) RX ( )', params: ['TX_PIN', 'RX_PIN'], output: null, description: 'Write the board pin numbers where the sensor\'s TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop. If the sensor is missing the program does not stop (values become -1).' },
+          { id: 'fingerprint_get', name: 'Fingerprint [matched number (0 = none)/number of saved fingerprints]', params: ['WHAT'], output: 'Number', description: 'Matched number = the saved number of the finger on the sensor right now (0 if there is no finger or it is not saved). It does not wait. -1 = the sensor is not connected.' },
+          { id: 'fingerprint_do', name: 'Fingerprint [save as number/delete number/delete all] ( )', params: ['ACTION', 'VALUE'], output: null, description: 'Save: put a finger on the sensor, lift it, then put it on again (up to 10 seconds each — the program waits meanwhile). Delete: removes that number only. Delete all: removes every saved fingerprint.' }
         ]
       },
       {
         label: 'Turbidity Sensor',
         blocks: [
-          { id: 'turbidity_setup', name: 'Turbidity Init', params: ['PIN'], output: null, description: 'Setup turbidity sensor analog pin' },
-          { id: 'turbidity_calibrate', name: 'Turbidity Calibrate', params: null, output: null, description: 'Calibrate turbidity sensor' },
-          { id: 'turbidity_update', name: 'Turbidity Update', params: null, output: null, description: 'Update turbidity sensor value' },
-          { id: 'turbidity_read_value', name: 'Read Turbidity', params: null, output: 'Number', description: 'Return turbidity (NTU)/voltage' }
+          { id: 'turbidity_config', name: 'Turbidity sensor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the turbidity sensor is on. Needed once; it can go in setup or loop.' },
+          { id: 'turbidity_get', name: 'Turbidity [cloudiness (%)/NTU/raw value]', params: ['WHAT'], output: 'Number', description: 'How cloudy the water is: 0 % = clear water, 100 % = no light gets through. NTU is an estimate (0–3000). Calibrate once in clear water for better values.' },
+          { id: 'turbidity_cal', name: 'Turbidity calibrate [clear water / reset]', params: ['ACTION'], output: null, description: 'Put the sensor in clear (tap or bottled) water and run this once — that becomes 0 %. Saved on the board.' }
         ]
       },
       {
         label: 'UV Sensor',
         blocks: [
-          { id: 'uv_sensor_setup', name: 'UV Init', params: ['PIN'], output: null, description: 'Setup UV sensor analog pin' },
-          { id: 'uv_sensor_calibrate', name: 'UV Calibrate', params: null, output: null, description: 'Calibrate UV sensor' },
-          { id: 'uv_sensor_read_value', name: 'Read UV', params: null, output: 'Number', description: 'Return UV index/voltage' }
+          { id: 'uv_sensor_config', name: 'UV sensor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the UV sensor (GUVA-S12SD) is on. Needed once; it can go in setup or loop.' },
+          { id: 'uv_sensor_get', name: 'UV [UV index/voltage (mV)/raw value]', params: ['WHAT'], output: 'Number', description: 'UV index (0–11+, one decimal place) = sensor voltage (mV) ÷ 100. Indoors it is near 0; in sunlight it goes up.' },
+          { id: 'uv_sensor_cal', name: 'UV calibrate [covered = 0 / reset]', params: ['ACTION'], output: null, description: 'Cover the sensor with your hand or a lid so no light reaches it and run this once — that becomes UV 0. Saved on the board.' }
         ]
       },
       {
         label: 'Sound Sensor (MAX4466)',
         blocks: [
-          { id: 'max4466_read', name: 'Sound sensor (MAX4466) pin [ ] [loudness (dB)/level (0-100)/amplitude (raw)/dB calibration value]', params: ['PIN', 'WHAT'], output: 'Number', description: 'Listens for 0.05 s and tells how loud the sound is. dB is an RMS-based estimate (about 40-95 dB) — calibrate once with the calibration block. Level (0-100) and amplitude need no calibration.' },
-          { id: 'max4466_calibrate', name: 'Sound sensor pin [ ] [set current sound to this dB/set dB calibration value] [ ]', params: ['PIN', 'MODE', 'VALUE'], output: null, description: 'Next to a phone sound-meter app, play a steady sound and set it to the app\'s dB. Write down the "dB calibration value" and next time set it at the start.' }
+          { id: 'max4466_config', name: 'Sound sensor pin ( )', params: ['PIN'], output: null, description: 'Tells which analog pin the sound sensor (MAX4466) is on. Needed once; it can go in setup or loop.' },
+          { id: 'max4466_get', name: 'Sound [loudness (0–100)/loudness (dB)/amplitude/raw value]', params: ['WHAT'], output: 'Number', description: 'Listens for 0.05 s and tells how loud it is. Blocks used within 0.02 s share one measurement. dB is an estimate (about 40–95 dB) — calibrate it once next to a phone sound-meter app.' },
+          { id: 'max4466_cal', name: 'Sound calibrate [current sound = ( ) dB / reset]', params: ['ACTION', 'VALUE'], output: null, description: 'Put the sensor next to a phone sound-meter app, make a steady sound and set the current sound to the app\'s dB. Saved on the board.' }
         ]
       },
       {
         label: 'Underwater Ultrasonic Sensor (UART)',
         blocks: [
-          { id: 'uwsonar_setup', name: 'Underwater Ultrasonic Setup', params: ['RX_PIN', 'TX_PIN', 'BAUD'], output: null, description: 'Set RX pin, TX pin and baud rate (115200) of the waterproof UART ultrasonic sensor (DFRobot SEN0598)' },
-          { id: 'uwsonar_distance', name: 'Underwater Ultrasonic Distance', params: ['UNIT'], output: 'Number', description: 'Measure distance in water (cm/mm). -1 if no answer, 0 if the sensor is not in water' }
-        ]
-      },
-      {
-        label: 'Filter / Calibration Tools',
-        blocks: [
-          { id: 'util_filter_moving_avg', name: 'Moving Average Filter', params: ['VALUE', 'SAMPLES'], output: 'Number', description: 'Noise reduction moving average filter' },
-          { id: 'util_filter_ema', name: 'EMA Filter', params: ['VALUE', 'ALPHA'], output: 'Number', description: 'Exponential moving average noise filter' },
-          { id: 'util_filter_median', name: 'Median Filter', params: ['VALUE', 'WINDOW'], output: 'Number', description: 'Outlier removal median filter' },
-          { id: 'util_filter_range', name: 'Range Filter', params: ['VALUE', 'MIN', 'MAX'], output: 'Number', description: 'Out-of-range value removal filter' },
-          { id: 'util_cal_setup', name: '2-Point Calibration Setup', params: ['NAME', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: null, description: 'Set sensor 2-point calibration data' },
-          { id: 'util_cal_apply', name: 'Apply Calibration', params: ['NAME', 'VALUE'], output: 'Number', description: 'Correct value using calibration data' },
-          { id: 'util_cal_offset', name: 'Offset Correction', params: ['VALUE', 'OFFSET'], output: 'Number', description: 'Apply offset to value' },
-          { id: 'util_adc_stable', name: 'Stable Analog Read', params: ['PIN'], output: 'Number', description: 'Noise-reduced stable analog reading' },
-          { id: 'util_adc_oversample', name: 'Oversampled Read', params: ['PIN', 'SAMPLES'], output: 'Number', description: 'Oversampling analog reading' }
+          { id: 'uwsonar_config', name: 'Underwater ultrasonic pins RX ( ) TX ( ) unit [cm/mm]', params: ['RX_PIN', 'TX_PIN', 'UNIT'], output: null, description: 'Write the board pin numbers where the sensor\'s RX wire (yellow) and TX wire (white) are plugged in. The block crosses them for you. Needed once; it can go in setup or loop.' },
+          { id: 'uwsonar_get', name: 'Underwater ultrasonic distance', params: null, output: 'Number', description: 'Distance in the unit of the setup block. Out of water it gives 0; no answer gives -1.' }
         ]
       }
     ],
@@ -712,20 +687,6 @@ var DOCS_DATA = {
           { id: 'si7021_read', name: 'Si7021 Read Value: [Temperature(℃)/Humidity(%)/Serial number A/Serial number B]', params: null, output: 'Number', description: 'Reads temperature, humidity or the serial number from the Si7021.' },
           { id: 'si7021_reset', name: 'Sensor Reset', params: null, output: null, description: 'SI7021 soft reset' },
         ]
-      },
-      {
-        label: 'Filter / Calibration Tools',
-        blocks: [
-          { id: 'util_filter_moving_avg', name: 'Moving Average Filter', params: ['VALUE', 'SAMPLES'], output: 'Number', description: 'Noise reduction moving average filter' },
-          { id: 'util_filter_ema', name: 'EMA Filter', params: ['VALUE', 'ALPHA'], output: 'Number', description: 'Exponential moving average noise filter' },
-          { id: 'util_filter_median', name: 'Median Filter', params: ['VALUE', 'WINDOW'], output: 'Number', description: 'Outlier removal median filter' },
-          { id: 'util_filter_range', name: 'Range Filter', params: ['VALUE', 'MIN', 'MAX'], output: 'Number', description: 'Out-of-range value removal filter' },
-          { id: 'util_cal_setup', name: '2-Point Calibration Setup', params: ['NAME', 'RAW1', 'REF1', 'RAW2', 'REF2'], output: null, description: 'Set sensor 2-point calibration data' },
-          { id: 'util_cal_apply', name: 'Apply Calibration', params: ['NAME', 'VALUE'], output: 'Number', description: 'Correct value using calibration data' },
-          { id: 'util_cal_offset', name: 'Offset Correction', params: ['VALUE', 'OFFSET'], output: 'Number', description: 'Apply offset to value' },
-          { id: 'util_adc_stable', name: 'Stable Analog Read', params: ['PIN'], output: 'Number', description: 'Noise-reduced stable analog reading' },
-          { id: 'util_adc_oversample', name: 'Oversampled Read', params: ['PIN', 'SAMPLES'], output: 'Number', description: 'Oversampling analog reading' }
-        ]
       }
     ],
     tips: ['I2C sensors use SDA(A4), SCL(A5) pins', 'Watch for address conflicts when connecting multiple I2C sensors']
@@ -750,33 +711,23 @@ var DOCS_DATA = {
     ],
     subsections: [
       {
-        label: 'Servo Motor',
+        label: 'Servo Motor (0–180°)',
         blocks: [
-          { id: 'servo_connect', name: 'Servo Pin ( ) [Attach/Detach]', params: ['PIN'], output: null, description: 'Attaches the servo on the pin (it holds its angle) or detaches it (it goes limp).' },
-          { id: 'attach_servo_minmax', name: 'Attach Servo (Range)', params: ['PIN', 'MIN', 'MAX'], output: null, description: 'Attach servo with min/max pulse width' },
-          { id: 'set_servo_angle', name: 'Servo Angle', params: ['PIN', 'ANGLE'], output: null, description: 'Set angle 0~180 degrees' },
-          { id: 'set_servo_microseconds', name: 'Servo Microseconds', params: ['PIN', 'US'], output: null, description: 'Precise position control via pulse width (μs)' },
-          { id: 'servo_read', name: 'Read Servo Pin ( ) [Angle/Microseconds]', params: ['PIN'], output: 'Number', description: 'Reads the last angle (or pulse width in microseconds) sent to the servo on the pin.' },
-          { id: 'is_servo_attached', name: 'Is Servo Attached', params: ['PIN'], output: 'Boolean', description: 'Check if servo is attached to pin' }
+          { id: 'servo_set', name: 'Servo pin ( ) [angle/pulse/release (no force)] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: 'Turns a standard servo to an angle (0–180°) or sends a pulse width in µs (500–2500). Release = stop the signal so it can be turned by hand; the next move connects it again. Works in setup or loop — no setup block is needed.' },
+          { id: 'servo_get', name: 'Servo pin ( ) [angle (°)/pulse (µs)/connected (1 / 0)]', params: ['PIN', 'WHAT'], output: 'Number', description: 'The last angle or pulse sent to the servo on that pin, or 1 if it is connected (0 after release). It does not measure where the servo really is.' }
         ]
       },
       {
-        label: '5Kg Big GeekServo',
+        label: 'Geek Servo 360 (gray · orange · 5 kg blue-white)',
         blocks: [
-          { id: 'geekservo_setup', name: '5Kg GeekServo Init', params: ['PIN'], output: null, description: 'Setup 5Kg GeekServo pin (angle: 500-2500μs, wheel: 3000-5000μs)' },
-          { id: 'geekservo_angle_360', name: '5Kg GeekServo Angle', params: ['PIN', 'ANGLE'], output: null, description: '360-degree position control (0~360)' },
-          { id: 'geekservo_wheel', name: '5Kg GeekServo Wheel', params: ['PIN', 'SPEED', 'DIR'], output: null, description: 'Continuous rotation speed/direction (3000-5000μs)' },
-          { id: 'geekservo_wheel_timed', name: '5Kg GeekServo Wheel (Timed)', params: ['PIN', 'SPEED', 'DIR', 'DURATION'], output: null, description: 'Rotate wheel for specified duration (ms) then auto-stop' },
-          { id: 'geekservo_stop', name: '5Kg GeekServo Stop', params: ['PIN'], output: null, description: 'Stop 5Kg GeekServo motor' }
+          { id: 'geekservo_360_set', name: 'Geek Servo 360 pin ( ) [angle/release (no force)] ( )', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: 'Turns a Geek Servo 360 (gray, orange or the blue-and-white 5 kg one) to an angle from 0 to 360°. Release = stop the signal. Works in setup or loop — no setup block is needed.' },
+          { id: 'geekservo_5kg_wheel', name: '5kg Geek Servo pin ( ) wheel mode [clockwise/counterclockwise/stop] speed ( ) %', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: 'Only the blue-and-white 5 kg Geek Servo (gray and orange ones are angle only): spins it like a wheel, clockwise or counterclockwise at 0–100 %. Stop = speed 0. Using the angle block on the same pin switches it back to angle mode.' }
         ]
       },
       {
-        label: 'Green GeekServo (Continuous)',
+        label: 'Geek Servo DC (green · clockwise / counterclockwise)',
         blocks: [
-          { id: 'green_geekservo_setup', name: 'Green GeekServo Init', params: ['PIN'], output: null, description: 'Setup Green GeekServo pin (500-2500μs continuous rotation)' },
-          { id: 'green_geekservo_wheel', name: 'Green GeekServo Wheel', params: ['PIN', 'SPEED', 'DIR'], output: null, description: 'Continuous rotation speed/direction (500-2500μs)' },
-          { id: 'green_geekservo_wheel_timed', name: 'Green GeekServo Wheel (Timed)', params: ['PIN', 'SPEED', 'DIR', 'DURATION'], output: null, description: 'Rotate wheel for specified duration (ms) then auto-stop' },
-          { id: 'green_geekservo_stop', name: 'Green GeekServo Stop', params: ['PIN'], output: null, description: 'Stop Green GeekServo motor' }
+          { id: 'green_geekservo_dc', name: 'Geek Servo DC pin ( ) [clockwise/counterclockwise/stop] speed ( ) %', params: ['PIN', 'ACTION', 'VALUE'], output: null, description: 'Spins the green Geek Servo (continuous rotation) clockwise or counterclockwise at a speed of 0–100 %. Stop = speed 0. Other continuous-rotation servos (1500 µs = stop) work too.' }
         ]
       },
       {
@@ -815,16 +766,10 @@ var DOCS_DATA = {
         ]
       },
       {
-        label: 'PCA9685 PWM Servo Driver',
+        label: 'Servo Driver (PCA9685 · 16 channels)',
         blocks: [
-          { id: 'pwmservo_setup', name: 'PCA9685 Servo Init', params: ['NUM', 'ADDR', 'FREQ'], output: null, description: '16-channel I2C PWM servo driver setup' },
-          { id: 'pwmservo_servo_angle', name: 'Servo Angle', params: ['NUM', 'CHANNEL', 'ANGLE'], output: null, description: 'Per-channel servo angle (0~180 degrees)' },
-          { id: 'pwmservo_servo_microseconds', name: 'Servo Microseconds', params: ['NUM', 'CHANNEL', 'US'], output: null, description: 'Per-channel servo pulse width (500~2500μs)' },
-          { id: 'pwmservo_pwm_output', name: 'PWM Output', params: ['NUM', 'CHANNEL', 'VALUE'], output: null, description: 'PWM value output (0~4095)' },
-          { id: 'pwmservo_pwm_advanced', name: 'PWM Advanced Control', params: ['NUM', 'CHANNEL', 'ON', 'OFF'], output: null, description: 'Advanced PWM On/Off timing (0~4095)' },
-          { id: 'pwmservo_power', name: 'Power Management', params: null, output: null, description: 'Servo driver power management' },
-          { id: 'pwmservo_multi_servo', name: 'Multi Servo', params: ['NUM'], output: null, description: 'Control multiple servos simultaneously (up to 4 channels)' },
-          { id: 'pwmservo_led_brightness', name: 'LED Brightness', params: ['NUM', 'CHANNEL', 'BRIGHTNESS'], output: null, description: 'Control LED brightness via PWM (0~100%)' }
+          { id: 'pwmservo_config', name: 'Servo driver (PCA9685) address [0x40]', params: ['ADDR'], output: null, description: 'Only needed if the driver\'s I2C address is not 0x40. It can go in setup or loop.' },
+          { id: 'pwmservo_set', name: 'Servo driver channel ( ) [angle/pulse/release (no force)] ( )', params: ['CHANNEL', 'ACTION', 'VALUE'], output: null, description: 'Turns the servo on that channel (0–15, as printed on the board) to an angle (0–180°) or sends a pulse width in µs. Release = stop the signal on that channel. Starts the driver by itself (50 Hz).' }
         ]
       }
     ],

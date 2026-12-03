@@ -1,11 +1,11 @@
 {
-  "version": "3.17.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 665종 기준 — categories = AI 가 쓸 수 있는 블록(493)과 deprecated 표시 블록(137, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.23.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 725종 기준 — categories = AI 가 쓸 수 있는 블록(462)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-03",
   "editor_version": "1.4",
-  "totalBlocks": 665,
-  "totalUsableBlocks": 493,
-  "totalDeprecatedBlocks": 137,
+  "totalBlocks": 725,
+  "totalUsableBlocks": 462,
+  "totalDeprecatedBlocks": 228,
   "totalCategories": 27,
   "nav_structure": [
     {
@@ -353,6 +353,40 @@
               "servo_connect",
               "servo_read"
             ]
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_set 로 합침"
+        },
+        {
+          "id": "servo_set",
+          "label_ko": "서보 핀 %1 %2 %3 °",
+          "description": "일반 서보를 각도(0~180°)로 돌리거나 펄스를 µs 로 직접 보냅니다(500~2500). 힘 빼기 = 신호를 끊어 손으로 돌릴 수 있게 합니다 — 다음에 움직이면 저절로 다시 연결됩니다. setup·loop 어디서나 되고, 설정 블록은 필요 없습니다.",
+          "description_en": "Turns a standard servo to an angle (0–180°) or sends a pulse width in µs (500–2500). Release = stop the signal so it can be turned by hand; the next move connects it again. Works in setup or loop — no setup block is needed.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE",
+                "PULSE",
+                "RELEASE"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var s = Arduino._msServo(block, generator, 'BRX_SERVO_STD'), act = block.getFieldValue('ACTION');\r\n  if (act === 'RELEASE') return s + '.release();\\n';\r\n  if (act === 'PULSE') return s + '.pulse(' + A...",
+          "xmlExample": "<block type=\"servo_set\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "servo_setup",
+            "setup_description": "Initialize servo on specified pin."
           }
         },
         {
@@ -2459,7 +2493,8 @@
           "output": "Number",
           "codePattern": "const gen = generator || Arduino;\r\n  ensureMovingAvgClass(gen);\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_COMMA) || '0';\r\n  const samples = block.getFieldValue('SAMPLES') ||...",
           "xmlExample": "<block type=\"util_filter_moving_avg\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"SAMPLES\">5</field></block>",
-          "description_en": "Smooths sensor values using a moving average filter. More samples = smoother but slower response."
+          "description_en": "Smooths sensor values using a moving average filter. More samples = smoother but slower response.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_smooth 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_filter_ema",
@@ -2485,7 +2520,8 @@
           ],
           "output": "Number",
           "codePattern": "const gen = generator || Arduino;\r\n  ensureEMAFilterClass(gen);\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_COMMA) || '0';\r\n  const alpha = block.getFieldValue('ALPHA') || '0....",
-          "xmlExample": "<block type=\"util_filter_ema\"><field name=\"ALPHA\">0.2</field><value name=\"VALUE\"><block type=\"util_map\"></block></value></block>"
+          "xmlExample": "<block type=\"util_filter_ema\"><field name=\"ALPHA\">0.2</field><value name=\"VALUE\"><block type=\"util_map\"></block></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_smooth 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_filter_median",
@@ -2511,7 +2547,8 @@
           ],
           "output": "Number",
           "codePattern": "const gen = generator || Arduino;\r\n  ensureMedianFilterClass(gen);\r\n  gen.definitions_['include_string_h'] = '#include <string.h>';\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER...",
-          "xmlExample": "<block type=\"util_filter_median\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"WINDOW\">5</field></block>"
+          "xmlExample": "<block type=\"util_filter_median\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"WINDOW\">5</field></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_smooth 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_filter_range",
@@ -2537,7 +2574,8 @@
           ],
           "output": "Number",
           "codePattern": "const gen = generator || Arduino;\r\n  ensureRangeFilterClass(gen);\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_COMMA) || '0';\r\n  const minVal = generator.valueToCode(block, 'MI...",
-          "xmlExample": "<block type=\"util_filter_range\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"util_filter_range\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_smooth 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_cal_setup",
@@ -2572,7 +2610,8 @@
             }
           ],
           "codePattern": "let calName = block.getFieldValue('CAL_NAME') || 'temp';\r\n  if (window.IDEUtils && window.IDEUtils.romanizeKorean) {\r\n    calName = window.IDEUtils.romanizeKorean(calName);\r\n  }\r\n  const rawLow = gene...",
-          "xmlExample": "<block type=\"util_cal_setup\"><field name=\"CAL_NAME\"></field><value name=\"RAW_LOW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"REF_LOW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"RAW_HIGH\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"REF_HIGH\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"util_cal_setup\"><field name=\"CAL_NAME\"></field><value name=\"RAW_LOW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"REF_LOW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"RAW_HIGH\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"REF_HIGH\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_calibrate2 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_cal_apply",
@@ -2593,7 +2632,8 @@
           ],
           "output": "Number",
           "codePattern": "let calName = block.getFieldValue('CAL_NAME') || 'temp';\r\n  if (window.IDEUtils && window.IDEUtils.romanizeKorean) {\r\n    calName = window.IDEUtils.romanizeKorean(calName);\r\n  }\r\n  const value = gener...",
-          "xmlExample": "<block type=\"util_cal_apply\"><field name=\"CAL_NAME\"></field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"util_cal_apply\"><field name=\"CAL_NAME\"></field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_calibrate2 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_cal_offset",
@@ -2614,7 +2654,8 @@
           ],
           "output": "Number",
           "codePattern": "const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_ADDITION) || '0';\r\n  const offset = generator.valueToCode(block, 'OFFSET', Arduino.ORDER_ADDITION) || '0';\r\n  return ['((' + value + '...",
-          "xmlExample": "<block type=\"util_cal_offset\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"OFFSET\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"util_cal_offset\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"OFFSET\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_calibrate2 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_adc_stable",
@@ -2630,7 +2671,8 @@
           ],
           "output": "Number",
           "codePattern": "const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  const funcName = '_stableAnalogRead';\r\n  generator.definitions_['func_' + funcName] =\r\n    'int ' + funcName + '(int p...",
-          "xmlExample": "<block type=\"util_adc_stable\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"util_adc_stable\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_adc_read 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_adc_oversample",
@@ -2657,7 +2699,8 @@
           ],
           "output": "Number",
           "codePattern": "const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  const samples = block.getFieldValue('SAMPLES') || '64';\r\n  const funcName = '_oversampleAnalogRead';\r\n  generator.defi...",
-          "xmlExample": "<block type=\"util_adc_oversample\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"SAMPLES\">16</field></block>"
+          "xmlExample": "<block type=\"util_adc_oversample\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"SAMPLES\">16</field></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 유틸리티의 새 블록 util_adc_read 를 쓸 것(센서 값 다듬기 3블록)"
         },
         {
           "id": "util_flag",
@@ -2847,6 +2890,115 @@
           "description_en": "Returns the timestamp when recording ended. Double-click to print to console.",
           "output": "String",
           "xmlExample": "<block type=\"util_record_end_time\"></block>"
+        },
+        {
+          "id": "util_smooth",
+          "label_ko": "📊 %1 %2 세기 %3 최소 %4 최대 %5",
+          "description": "들쭉날쭉한 센서 값을 고르게 합니다. 부드럽게 = 잔떨림을 평균으로 · 튀는 값 없애기 = 갑자기 튀는 값을 버림 · 천천히 따라가기 = 값이 천천히 바뀜 · 범위 밖 값 무시 = 최소~최대 밖의 값이 오면 바로 전 좋은 값을 그대로. 세기가 강할수록 고르지만 반응이 느립니다. 블록마다 따로 기억합니다.",
+          "description_en": "Makes a jumpy sensor value steady. Smooth = averages out small jitter · remove spikes = throws away sudden jumps · follow slowly = the value changes gently · ignore out of range = keeps the last good value when a value is outside min~max. Stronger = steadier but slower to react. Each block remembers its own values.",
+          "inputs": [
+            {
+              "name": "METHOD",
+              "type": "field_dropdown",
+              "options": [
+                "MAVG",
+                "MEDIAN",
+                "EMA",
+                "RANGE"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "STRENGTH",
+              "type": "field_dropdown",
+              "options": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "name": "MIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "MAX",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const method = block.getFieldValue('METHOD') || 'MAVG';\r\n  const strength = block.getFieldValue('STRENGTH') || '2';\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_COMMA) || '0';\r...",
+          "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>"
+        },
+        {
+          "id": "util_calibrate2",
+          "label_ko": "🎯 교정 %1 센서 %2 이면 실제 %3 , 센서 %4 이면 실제 %5",
+          "label_en": "🎯 calibrate %1 sensor %2 → real %3 , sensor %4 → real %5",
+          "description": "두 점 교정: 센서가 첫 번째 값을 보였을 때 실제는 두 번째 값이었다 — 이렇게 두 쌍을 넣으면 그 사이 값을 직선으로 바꿉니다(소수까지). 두 센서 값이 같으면 차이만 더합니다(오프셋).",
+          "description_en": "Two-point calibration: when the sensor showed the first number, the real value was the second. Give two such pairs and values in between are worked out on a straight line (with decimals). If both sensor numbers are the same, only the difference is added (offset).",
+          "inputs": [
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RAW1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "REF1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RAW2",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "REF2",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "output": "Number",
+          "codePattern": "generator.definitions_['func_brxCal2'] =\r\n    'float brxCal2(float v, float r1, float f1, float r2, float f2) {\\n' +\r\n    '  if (r2 == r1) return v + (f1 - r1);\\n' +\r\n    '  return f1 + (v - r1) * (f2...",
+          "xmlExample": "<block type=\"util_calibrate2\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"RAW1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"REF1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"RAW2\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value><value name=\"REF2\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>"
+        },
+        {
+          "id": "util_adc_read",
+          "label_ko": "📏 아날로그 핀 %1 읽기 %2",
+          "label_en": "📏 analog read pin %1 %2",
+          "description": "아날로그 핀을 더 정밀하게 읽습니다. 평균 = 여러 번 읽어 평균(정밀하지만 조금 느림 — 256번은 약 0.03초). 안정 = 첫 번째 읽은 값을 버림(다른 핀을 읽은 바로 뒤에 쓸모).",
+          "description_en": "Reads an analog pin more precisely. Average = reads many times and returns the average (more precise, a little slower — 256 takes about 0.03 s). Steady = throws away the first reading (useful right after reading another pin).",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "MODE",
+              "type": "field_dropdown",
+              "options": [
+                "16",
+                "64",
+                "256",
+                "STABLE"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const mode = block.getFieldValue('MODE') || '16';\r\n  if (mode === 'STABLE') return Arduino.forBlock['util_adc_stable'](block, generator);\r\n  return Arduino.forBlock['util_adc_oversample'](Arduino._asO...",
+          "xmlExample": "<block type=\"util_adc_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
         }
       ]
     },
@@ -3457,8 +3609,8 @@
         },
         {
           "id": "tm1637_pins",
-          "label_ko": "🔢 FND 핀 CLK %1 DIO %2",
-          "label_en": "🔢 FND pins CLK %1 DIO %2",
+          "label_ko": "🔢 FND 핀 DIO %1 CLK %2",
+          "label_en": "🔢 FND pins DIO %1 CLK %2",
           "description": "FND(4자리 7세그먼트, TM1637)를 꽂은 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
           "description_en": "Tells which pins the FND (4-digit 7-segment, TM1637) is connected to. Needed once; it can go in setup or loop.",
           "inputs": [
@@ -6720,9 +6872,12 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "ultrasonic_distance"
+              "ultrasonic_distance",
+              "ultrasonic_config",
+              "ultrasonic_get"
             ]
-          }
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 ultrasonic_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "ultrasonic_distance",
@@ -6746,6 +6901,54 @@
           "dependency": {
             "requires_setup": "ultrasonic_setup",
             "setup_description": "초음파 센서 핀 설정"
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 ultrasonic_get 를 쓸 것(BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "ultrasonic_config",
+          "label_ko": "📏 초음파 센서 핀 ECHO %1 TRIG %2 단위 %3",
+          "label_en": "📏 Ultrasonic pins ECHO %1 TRIG %2 unit %3",
+          "description": "초음파 센서를 꽂은 핀(ECHO · TRIG)과 거리 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which pins the ultrasonic sensor is on (ECHO, TRIG) and the unit of the distance. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "ECHO_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TRIG_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "CM",
+                "MM"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._sdSet(generator, 'ultra', [Arduino._sdPin(generator, block, 'ECHO_PIN', '7'), Arduino._sdPin(generator, block, 'TRIG_PIN', '8'),\r\n    block.getFieldValue('UNIT') === 'MM' ? 'true' : 'false'])...",
+          "xmlExample": "<block type=\"ultrasonic_config\"><value name=\"ECHO_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"TRIG_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "ultrasonic_setup",
+            "setup_description": "초음파 센서를 설정합니다."
+          }
+        },
+        {
+          "id": "ultrasonic_get",
+          "label_ko": "📏 초음파 거리",
+          "label_en": "📏 Ultrasonic distance",
+          "description": "설정 블록의 단위로 잰 거리(cm 는 소수 첫째 자리, mm 는 정수). 에코가 돌아오지 않으면(앞에 아무것도 없거나 약 4 m 보다 멀면) -1. 0.05초 안에 쓴 블록들은 같은 측정값을 나눠 씁니다.",
+          "description_en": "Distance in the unit of the setup block (cm with one decimal place, or mm). If no echo comes back (nothing in front, or more than about 4 m) it gives -1. Blocks used within 0.05 s share one measurement.",
+          "output": "Number",
+          "codePattern": "return [Arduino._sdObj(generator, 'ultra') + '.distance()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"ultrasonic_get\"/>",
+          "dependency": {
+            "requires_setup": "ultrasonic_setup",
+            "setup_description": "초음파 센서를 설정합니다."
           }
         },
         {
@@ -6779,10 +6982,13 @@
               "dht_read_temperature",
               "dht_read_humidity",
               "dht_convert_temperature",
-              "dht_read"
+              "dht_read",
+              "dht_config",
+              "dht_get"
             ]
           },
-          "description_en": "Sets up DHT temperature humidity sensor."
+          "description_en": "Sets up DHT temperature humidity sensor.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dht_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dht_read_temperature",
@@ -6871,7 +7077,8 @@
             "requires_setup": "dht_setup",
             "setup_description": "DHT 온습도 센서 초기화"
           },
-          "description_en": "Converts temperature between Celsius and Fahrenheit."
+          "description_en": "Converts temperature between Celsius and Fahrenheit.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dht_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dht_heat_index",
@@ -6901,7 +7108,8 @@
           "output": "Number",
           "codePattern": "let temperature = generator.valueToCode(block, 'TEMPERATURE', Arduino.ORDER_ATOMIC) || '25';\r\n  let humidity = generator.valueToCode(block, 'HUMIDITY', Arduino.ORDER_ATOMIC) || '50';\r\n  let unit = blo...",
           "xmlExample": "<block type=\"dht_heat_index\"><value name=\"TEMPERATURE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"HUMIDITY\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"UNIT\">false</field></block>",
-          "description_en": "Calculates perceived temperature (heat index) using temperature and humidity."
+          "description_en": "Calculates perceived temperature (heat index) using temperature and humidity.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dht_get 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dht_read",
@@ -6928,6 +7136,69 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"dht_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "dht_setup",
+            "setup_description": "Setup DHT temperature and humidity sensor."
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dht_get 를 쓸 것(BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "dht_config",
+          "label_ko": "🌡️ 온습도 센서 핀 %1 종류 %2 온도 단위 %3",
+          "label_en": "🌡️ DHT pin %1 type %2 temperature unit %3",
+          "description": "온습도 센서를 꽂은 핀, 종류(파란색 DHT11 / 흰색 DHT22), 온도 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which pin the temperature-humidity sensor is on, its type (blue DHT11 / white DHT22) and the temperature unit. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TYPE",
+              "type": "field_dropdown",
+              "options": [
+                "DHT11",
+                "DHT22",
+                "DHT21"
+              ]
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "C",
+                "F"
+              ]
+            }
+          ],
+          "codePattern": "const type = { DHT11: 'DHT11', DHT22: 'DHT22', DHT21: 'DHT21' }[block.getFieldValue('TYPE')] || 'DHT11';\r\n  Arduino._sdSet(generator, 'dht', [Arduino._sdPin(generator, block, 'PIN', '7'), type, block....",
+          "xmlExample": "<block type=\"dht_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "dht_setup",
+            "setup_description": "Setup DHT temperature and humidity sensor."
+          }
+        },
+        {
+          "id": "dht_get",
+          "label_ko": "🌡️ 온습도 센서 %1",
+          "label_en": "🌡️ DHT %1",
+          "description": "온도(설정 블록의 단위) · 습도(%) · 체감온도. 센서는 2초마다 재고, 그 사이에는 같은 값을 나눠 씁니다. 읽기에 실패하면 온도는 바로 전 값, 습도는 -1.",
+          "description_en": "Temperature (in the unit of the setup block), humidity (%) or feels-like temperature. The sensor measures every 2 seconds; blocks in between share the value. If reading fails, temperature keeps the last value and humidity gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "T",
+                "H",
+                "HI"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const m = { T: 'temperature()', H: 'humidity()', HI: 'heatIndex()' }[block.getFieldValue('WHAT')] || 'temperature()';\r\n  return [Arduino._sdObj(generator, 'dht') + '.' + m, Arduino.ORDER_FUNCTION_CALL...",
+          "xmlExample": "<block type=\"dht_get\"/>",
           "dependency": {
             "requires_setup": "dht_setup",
             "setup_description": "Setup DHT temperature and humidity sensor."
@@ -6976,7 +7247,8 @@
               "dallas_temp_count"
             ],
             "usage_pattern": "dallas_temp_request → dallas_temp_read 순서 필수"
-          }
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dallas_temp_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dallas_temp_read",
@@ -7008,7 +7280,8 @@
             "requires_setup": "dallas_temp_setup",
             "setup_description": "수온 센서(Dallas) 초기화",
             "usage_pattern": "dallas_temp_request → dallas_temp_read 순서 필수"
-          }
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dallas_temp_get 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dallas_temp_count",
@@ -7035,7 +7308,8 @@
             "requires_setup": "dallas_temp_setup",
             "setup_description": "수온 센서(Dallas) 초기화",
             "usage_pattern": "dallas_temp_request → dallas_temp_read 순서 필수"
-          }
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dallas_temp_get 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "dallas_temp_request",
@@ -7049,7 +7323,68 @@
             "setup_description": "수온 센서(Dallas) 초기화",
             "usage_pattern": "dallas_temp_request → dallas_temp_read 순서 필수"
           },
-          "xmlExample": "<block type=\"dallas_temp_request\"></block>"
+          "xmlExample": "<block type=\"dallas_temp_request\"></block>",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 dallas_temp_get 를 쓸 것(BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "dallas_temp_config",
+          "label_ko": "💧 물온도 센서 핀 %1 단위 %2",
+          "label_en": "💧 Water temperature sensor pin %1 unit %2",
+          "description": "방수 물온도 센서(DS18B20)를 꽂은 핀과 단위를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which pin the waterproof temperature sensor (DS18B20) is on and the unit. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "field_dropdown",
+              "options": [
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13"
+              ]
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "C",
+                "F"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._sdSet(generator, 'water', [block.getFieldValue('PIN') || 'A0', block.getFieldValue('UNIT') === 'F' ? 'true' : 'false']);\r\n  return '';",
+          "xmlExample": "<block type=\"dallas_temp_config\"><field name=\"PIN\">A0</field></block>"
+        },
+        {
+          "id": "dallas_temp_get",
+          "label_ko": "💧 물온도",
+          "label_en": "💧 Water temperature",
+          "description": "물온도(소수 첫째 자리). «측정 요청» 블록이 필요 없습니다 — 처음 한 번만 0.75초 기다리고, 그 뒤로는 프로그램을 멈추지 않습니다. 선이 빠지면 바로 전 값.",
+          "description_en": "Water temperature (one decimal place). No 'request' block is needed: only the first reading waits 0.75 s, after that it never stops the program. If the wire comes off, the last value stays.",
+          "output": "Number",
+          "codePattern": "const idx = generator.valueToCode(block, 'INDEX', Arduino.ORDER_NONE) || '0';   // 한 핀에 여럿 = 0, 1, 2 …\n  return [Arduino._sdObj(generator, 'water') + '.temperature(' + idx + ')', Arduino.ORDER_FUNCTIO...",
+          "xmlExample": "<block type=\"dallas_temp_get\"/>",
+          "inputs": [
+            {
+              "name": "INDEX",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ]
         },
         {
           "id": "hx711_setup",
@@ -7086,10 +7421,14 @@
               "hx711_get_weight",
               "hx711_tare",
               "hx711_is_ready",
-              "hx711_read"
+              "hx711_read",
+              "hx711_config",
+              "hx711_get",
+              "hx711_cal"
             ]
           },
-          "description_en": "Sets up HX711 weight sensor."
+          "description_en": "Sets up HX711 weight sensor.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "hx711_get_weight",
@@ -7131,7 +7470,8 @@
             "requires_setup": "hx711_setup",
             "setup_description": "HX711 무게 센서 초기화"
           },
-          "description_en": "Sets current weight to 0."
+          "description_en": "Sets current weight to 0.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_cal 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "hx711_set_scale",
@@ -7147,7 +7487,8 @@
           ],
           "codePattern": "let scale = generator.valueToCode(block, 'SCALE', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  let code = `hx711Scale.set_scale(${scale});\\n`;\r\n  return code;",
           "xmlExample": "<block type=\"hx711_set_scale\"><value name=\"SCALE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Sets scale value for weight calculation."
+          "description_en": "Sets scale value for weight calculation.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_cal 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "hx711_is_ready",
@@ -7161,7 +7502,8 @@
             "setup_description": "HX711 무게 센서 초기화"
           },
           "description_en": "Checks if sensor is ready to read data.",
-          "xmlExample": "<block type=\"hx711_is_ready\"></block>"
+          "xmlExample": "<block type=\"hx711_is_ready\"></block>",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_get 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "hx711_power_control",
@@ -7180,7 +7522,8 @@
           ],
           "codePattern": "let power = block.getFieldValue('POWER');\r\n\r\n  let code;\r\n  if (power === 'UP') {\r\n    code = `hx711Scale.power_up();\\n`;\r\n  } else {\r\n    code = `hx711Scale.power_down();\\n`;\r\n  }\r\n  return code;",
           "xmlExample": "<block type=\"hx711_power_control\"><field name=\"POWER\">UP</field></block>",
-          "description_en": "Controls sensor power."
+          "description_en": "Controls sensor power.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "hx711_read_data",
@@ -7225,6 +7568,84 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"hx711_read\"></block>",
+          "dependency": {
+            "requires_setup": "hx711_setup",
+            "setup_description": "Setup HX711 load cell amplifier."
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 hx711_get 를 쓸 것(BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "hx711_config",
+          "label_ko": "⚖️ 무게 센서(HX711) 핀 DOUT %1 CLK %2",
+          "label_en": "⚖️ Weight sensor (HX711) pins DOUT %1 CLK %2",
+          "description": "HX711 무게 센서를 꽂은 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 프로그램이 시작될 때 판을 비워 두세요(영점을 저장하기 전에는 시작할 때마다 스스로 0 을 맞춥니다).",
+          "description_en": "Tells which pins the HX711 weight sensor is on. Needed once; it can go in setup or loop. Keep the plate empty when the program starts (until you save a zero it zeroes itself at every start).",
+          "inputs": [
+            {
+              "name": "DOUT_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "CLK_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._sdSet(generator, 'scale', [Arduino._sdPin(generator, block, 'DOUT_PIN', '2'), Arduino._sdPin(generator, block, 'CLK_PIN', '3')]);\r\n  return '';",
+          "xmlExample": "<block type=\"hx711_config\"><value name=\"DOUT_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"CLK_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "hx711_setup",
+            "setup_description": "Setup HX711 load cell amplifier."
+          }
+        },
+        {
+          "id": "hx711_get",
+          "label_ko": "⚖️ 무게 %1",
+          "label_en": "⚖️ Weight %1",
+          "description": "무게(g, 소수 첫째 자리). 아는 무게로 보정하기 전에는 그램이 아니라 원시값 차이가 나옵니다. 원시값 = HX711 이 읽은 값.",
+          "description_en": "Weight in grams (one decimal place). Until you calibrate with a known weight it is not grams yet but a raw difference. Raw value = the HX711 reading.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "G",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "return [Arduino._sdObj(generator, 'scale') + (block.getFieldValue('WHAT') === 'RAW' ? '.raw()' : '.weight()'), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"hx711_get\"/>",
+          "dependency": {
+            "requires_setup": "hx711_setup",
+            "setup_description": "Setup HX711 load cell amplifier."
+          }
+        },
+        {
+          "id": "hx711_cal",
+          "label_ko": "무게 %1 %2",
+          "description": "영점 = 판을 비운 채로 지금 무게를 0 g 으로. 보정 = 무게를 아는 물건(예: 100 g)을 올리고 지금 무게를 그 값으로 — 배율은 센서가 알아서 계산합니다. 둘 다 보드에 저장됩니다. 버튼을 눌렀을 때처럼 한 번만 쓰세요.",
+          "description_en": "Zero: with the plate empty, makes the current weight 0 g. Calibrate: put something you know the weight of (for example 100 g) and set the current load to that weight — the sensor works out the scale itself. Both are saved on the board. Use them once (for example when a button is pressed).",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ZERO",
+                "SET",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sdObj(generator, 'scale');\r\n  const act = block.getFieldValue('ACTION');\r\n  if (act === 'SET') return obj + '.calibrate(' + (generator.valueToCode(block, 'VALUE', Arduino.ORDER_NO...",
+          "xmlExample": "<block type=\"hx711_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "hx711_setup",
             "setup_description": "Setup HX711 load cell amplifier."
@@ -7290,6 +7711,14 @@
           "deprecated": "2026-10-10 메뉴 블록 `i2c_weight_value` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `i2c_weight_value` 의 드롭다운으로 같은 기능을 쓴다."
         },
         {
+          "id": "i2c_weight_get",
+          "label_ko": "I2C weight (g)",
+          "description": "Weight in grams from the I2C weight module (address 0x63). No setup block needed. Gives -1 if the module does not answer. To zero it, empty the plate and switch the module off and on, or press its zero button.",
+          "output": "Number",
+          "codePattern": "Arduino._i2cWeightDeclare(generator, null);           // 주소 0x63(설정 블록이 있으면 그 주소)\r\n  return ['readI2CWeight()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"i2c_weight_get\"/>"
+        },
+        {
           "id": "rotary_setup",
           "label_ko": "🔄 로터리 엔코더: DT 핀 %1, CLK 핀 %2 설정",
           "label_en": "🔄 Rotary Encoder: DT Pin %1 CLK Pin %2 Setup",
@@ -7316,10 +7745,14 @@
               "rotary_direction",
               "rotary_counter",
               "rotary_reset_counter",
-              "rotary_read"
+              "rotary_read",
+              "rotary_config",
+              "rotary_get",
+              "rotary_reset"
             ]
           },
-          "description_en": "Sets up rotary encoder."
+          "description_en": "Sets up rotary encoder.",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 rotary_config 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "rotary_get_value",
@@ -7370,7 +7803,8 @@
             "setup_description": "로터리 엔코더 초기화"
           },
           "description_en": "Returns rotation direction of rotary encoder as string.",
-          "xmlExample": "<block type=\"rotary_direction\"></block>"
+          "xmlExample": "<block type=\"rotary_direction\"></block>",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 rotary_get 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "rotary_counter",
@@ -7398,7 +7832,8 @@
             "setup_description": "로터리 엔코더 초기화"
           },
           "description_en": "Resets cumulative counter of rotary encoder to 0.",
-          "xmlExample": "<block type=\"rotary_reset_counter\"></block>"
+          "xmlExample": "<block type=\"rotary_reset_counter\"></block>",
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 rotary_reset 를 쓸 것(BrixelSensors 라이브러리)"
         },
         {
           "id": "rotary_read",
@@ -7419,6 +7854,75 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"rotary_read\"></block>",
+          "dependency": {
+            "requires_setup": "rotary_setup",
+            "setup_description": "Setup rotary encoder."
+          },
+          "deprecated": "센서A 단순화 2단계(2026-12-03) — 툴박스에서 뺌. 새 블록 rotary_get 를 쓸 것(BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "rotary_config",
+          "label_ko": "🔄 로터리 엔코더 핀 CLK %1 DT %2 SW %3",
+          "label_en": "🔄 Rotary encoder pins CLK %1 DT %2 SW %3",
+          "description": "로터리 엔코더를 꽂은 핀(CLK · DT · 버튼 SW)을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. DT 가 인터럽트 핀이면(우노 2·3, ESP32·피코는 거의 모든 핀) loop 가 느려도 회전을 놓치지 않습니다.",
+          "description_en": "Tells which pins the rotary encoder is on (CLK, DT, button SW). Needed once; it can go in setup or loop. If DT is an interrupt pin (Uno 2·3, ESP32·Pico almost any pin) no turn is missed even in a slow loop.",
+          "inputs": [
+            {
+              "name": "CLK_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "DT_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SW_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._sdSet(generator, 'rotary', [Arduino._sdPin(generator, block, 'CLK_PIN', '2'), Arduino._sdPin(generator, block, 'DT_PIN', '3'), Arduino._sdPin(generator, block, 'SW_PIN', '4')]);\r\n  return '';",
+          "xmlExample": "<block type=\"rotary_config\"><value name=\"CLK_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"DT_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"SW_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "rotary_setup",
+            "setup_description": "Setup rotary encoder."
+          }
+        },
+        {
+          "id": "rotary_get",
+          "label_ko": "🔄 로터리 %1",
+          "label_en": "🔄 Rotary %1",
+          "description": "누적 값 = 지금까지 돌린 칸 수(한쪽 방향 +, 반대 −). 방향 = 최근 0.3초 안에 돌렸으면 1 또는 -1, 아니면 0. 버튼 = 누르고 있으면 1. 이 블록들은 서로 회전을 빼앗지 않습니다.",
+          "description_en": "Count = clicks turned so far (one way +, the other way −). Direction = 1 or -1 if it was turned in the last 0.3 s, otherwise 0. Button = 1 while pressed. These blocks do not take turns from each other.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "VALUE",
+                "DIR",
+                "BTN"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const m = { VALUE: 'value()', DIR: 'direction()', BTN: 'pressed()' }[block.getFieldValue('WHAT')] || 'value()';\r\n  return [Arduino._sdObj(generator, 'rotary') + '.' + m, Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"rotary_get\"/>",
+          "dependency": {
+            "requires_setup": "rotary_setup",
+            "setup_description": "Setup rotary encoder."
+          }
+        },
+        {
+          "id": "rotary_reset",
+          "label_ko": "🔄 로터리 누적 값을 0으로",
+          "label_en": "🔄 Rotary set count to 0",
+          "description": "로터리 엔코더의 누적 값을 0 으로 되돌립니다.",
+          "description_en": "Sets the rotary encoder count back to 0.",
+          "codePattern": "return Arduino._sdObj(generator, 'rotary') + '.reset();\\n';",
+          "xmlExample": "<block type=\"rotary_reset\"/>",
           "dependency": {
             "requires_setup": "rotary_setup",
             "setup_description": "Setup rotary encoder."
@@ -7451,17 +7955,21 @@
               "check": "Number"
             }
           ],
-          "codePattern": "let analogPin = generator.valueToCode(block, 'ANALOG_PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  let nominalRes = generator.valueToCode(block, 'NOMINAL_RES', Arduino.ORDER_ATOMIC) || '10000';\r\n  let betaC...",
+          "codePattern": "let analogPin = generator.valueToCode(block, 'ANALOG_PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  // 2026-12-03 기본값 = 브릭셀 NTC 모듈 우노 실측(25℃ 9620Ω · B 3750 — 물온도 센서와 ±0.2℃ · 브릭셀AI DSL 우노)\r\n  let nominalRes =...",
           "xmlExample": "<block type=\"thermistor_setup\"><value name=\"ANALOG_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"NOMINAL_RES\"><shadow type=\"math_number\"><field name=\"NUM\">10000</field></shadow></value><value name=\"BETA_COEF\"><shadow type=\"math_number\"><field name=\"NUM\">3950</field></shadow></value><value name=\"SERIAL_RES\"><shadow type=\"math_number\"><field name=\"NUM\">10000</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
               "thermistor_read_temperature",
-              "thermistor_read"
+              "thermistor_read",
+              "thermistor_config",
+              "thermistor_get",
+              "thermistor_cal"
             ]
           },
-          "description_en": "Sets up thermistor temperature sensor."
+          "description_en": "Sets up thermistor temperature sensor.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 thermistor_config 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "thermistor_read_temperature",
@@ -7505,7 +8013,7 @@
           "label_en": "🌡️ Thermistor Temperature Sensor Resistance Value",
           "description": "Get thermistor resistance value.",
           "output": "Number",
-          "codePattern": "// 저항값 계산 함수 정의\r\n  generator.definitions_ = generator.definitions_ || {};\r\n  let funcName = 'getThermistorResistance';\r\n  let functionCode = `float ${funcName}() {\r\n  int adcValue = analogRead(thermis...",
+          "codePattern": "// 저항값 계산 함수 정의\r\n  generator.definitions_ = generator.definitions_ || {};\r\n  let funcName = 'getThermistorResistance';\r\n  let functionCode = `float ${funcName}() {\r\n  // 2026-12-03 브릭셀 NTC 모듈 회로 = VCC...",
           "description_en": "Calculates and returns current resistance value of thermistor.",
           "xmlExample": "<block type=\"thermistor_get_resistance\"></block>",
           "deprecated": "2026-10-10 메뉴 블록 `thermistor_read` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `thermistor_read` 의 드롭다운으로 같은 기능을 쓴다."
@@ -7531,6 +8039,79 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"thermistor_read\"></block>",
+          "dependency": {
+            "requires_setup": "thermistor_setup",
+            "setup_description": "Setup thermistor temperature sensor."
+          },
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 thermistor_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "thermistor_config",
+          "label_ko": "🌡️ 서미스터 핀 %1",
+          "label_en": "🌡️ Thermistor pin %1",
+          "description": "서미스터(NTC 10 kΩ 모듈)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the thermistor (NTC 10 kΩ module) is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"thermistor_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "thermistor_setup",
+            "setup_description": "Setup thermistor temperature sensor."
+          }
+        },
+        {
+          "id": "thermistor_get",
+          "label_ko": "🌡️ 서미스터 %1",
+          "label_en": "🌡️ Thermistor %1",
+          "description": "서미스터로 잰 온도(소수 첫째 자리). 선이 빠지면 바로 전 값을 그대로 줍니다. 원시값 = 핀의 아날로그 읽은 값.",
+          "description_en": "Temperature measured by the thermistor (one decimal place). If the wire is loose the last value stays. Raw value = the analog reading of the pin.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "C",
+                "F",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"thermistor_get\"/>",
+          "dependency": {
+            "requires_setup": "thermistor_setup",
+            "setup_description": "Setup thermistor temperature sensor."
+          }
+        },
+        {
+          "id": "thermistor_cal",
+          "label_ko": "서미스터 %1 %2 °C 로 맞추기",
+          "description": "믿을 만한 온도계를 센서 옆에 두고, 지금 온도를 그 온도계 값으로 맞춥니다. 맞춘 값은 보드에 저장돼 전원을 껐다 켜도 남습니다. 버튼을 눌렀을 때처럼 한 번만 쓰세요(loop 에 그냥 두면 매번 다시 맞춥니다).",
+          "description_en": "Put a trusted thermometer next to the sensor and set the current temperature to its reading. The correction is saved on the board and stays after power-off. Use it once (for example when a button is pressed) — left alone in loop it re-calibrates every time.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "SET",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"thermistor_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "thermistor_setup",
             "setup_description": "Setup thermistor temperature sensor."
@@ -7576,10 +8157,13 @@
             "required_in": "SETUP",
             "enables": [
               "pms_request_read",
-              "pms_control"
+              "pms_control",
+              "pms_config",
+              "pms_get"
             ]
           },
-          "description_en": "Sets up PMS fine dust sensor. (Pin settings ignored when using hardware serial)"
+          "description_en": "Sets up PMS fine dust sensor. (Pin settings ignored when using hardware serial)",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 pms_config 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "pms_power_control",
@@ -7643,7 +8227,8 @@
           "output": "Number",
           "codePattern": "let dataType = block.getFieldValue('DATA_TYPE');\r\n\r\n  // 데이터 읽기 및 파싱 함수 정의\r\n  generator.definitions_ = generator.definitions_ || {};\r\n  let funcName = 'getPmsData';\r\n  let functionCode = `int ${funcNa...",
           "xmlExample": "<block type=\"pms_read_data\"><field name=\"DATA_TYPE\">PM_SP_1_0</field></block>",
-          "description_en": "Measures fine dust concentration. (μg/m³)"
+          "description_en": "Measures fine dust concentration. (μg/m³)",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 pms_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "pms_request_read",
@@ -7667,7 +8252,8 @@
           "output": "Boolean",
           "codePattern": "let code = `pmsSensor.read(pmsData)`;\r\n  return [code, Arduino.ORDER_FUNCTION_CALL];",
           "description_en": "Checks if new data is ready.",
-          "xmlExample": "<block type=\"pms_data_available\"></block>"
+          "xmlExample": "<block type=\"pms_data_available\"></block>",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 pms_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "pms_control",
@@ -7690,6 +8276,56 @@
           ],
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"pms_control\"></block>",
+          "dependency": {
+            "requires_setup": "pms_setup",
+            "setup_description": "Setup PMS particulate matter sensor."
+          },
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 pms_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
+        },
+        {
+          "id": "pms_config",
+          "label_ko": "🌫️ 미세먼지 센서 핀 TX %1 RX %2",
+          "label_en": "🌫️ Fine dust sensor pins TX %1 RX %2",
+          "description": "센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Write the board pin numbers where the sensor's TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, dev);\r\n    Arduino._serConfig(generator, block, dev, Arduino._serPin(generator, block, 'TX_PIN', dp[0]), Arduino._serPin(generator, block, '...",
+          "xmlExample": "<block type=\"pms_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "pms_setup",
+            "setup_description": "Setup PMS particulate matter sensor."
+          }
+        },
+        {
+          "id": "pms_get",
+          "label_ko": "미세먼지 %1 (µg/m³)",
+          "description": "미세먼지 농도(µg/m³, 대기 기준). 센서가 1초마다 보내는 값 가운데 마지막 값을 줍니다. 10초 동안 받지 못하면 -1.",
+          "description_en": "Fine dust (µg/m³, outdoor-air standard). The sensor sends a value every second and the block gives the latest one. If nothing arrives for 10 seconds it gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "PM25",
+                "PM10",
+                "PM1"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const m = { PM1: 'pm1()', PM25: 'pm25()', PM10: 'pm10()' }[block.getFieldValue('WHAT')] || 'pm25()';\r\n  return [Arduino._serObj(generator, 'dust') + '.' + m, Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"pms_get\"/>",
           "dependency": {
             "requires_setup": "pms_setup",
             "setup_description": "Setup PMS particulate matter sensor."
@@ -7729,7 +8365,17 @@
           ],
           "codePattern": "const serialType = block.getFieldValue('SERIAL_TYPE');\r\n  const rxPin = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '2';\r\n  const txPin = generator.valueToCode(block, 'TX_PIN', Ard...",
           "xmlExample": "<block type=\"mhz19_setup\"><field name=\"SERIAL_TYPE\">SOFT</field><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"BAUD\"><shadow type=\"math_number\"><field name=\"NUM\">9600</field></shadow></value></block>",
-          "description_en": "Initializes MHZ19 CO2 sensor."
+          "description_en": "Initializes MHZ19 CO2 sensor.",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "mhz19_config",
+              "mhz19_get",
+              "mhz19_cal"
+            ]
+          },
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_config 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "mhz19_set_range",
@@ -7745,7 +8391,8 @@
           ],
           "codePattern": "const range = generator.valueToCode(block, 'RANGE', Arduino.ORDER_ATOMIC) || '2000';\r\n  return `mhz19.setRange(${range});\\n`;",
           "xmlExample": "<block type=\"mhz19_set_range\"><value name=\"RANGE\"><shadow type=\"math_number\"><field name=\"NUM\">2000</field></shadow></value></block>",
-          "description_en": "Sets CO2 measurement range. (Default: 2000ppm)"
+          "description_en": "Sets CO2 measurement range. (Default: 2000ppm)",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_config 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "mhz19_filter_mode",
@@ -7772,7 +8419,8 @@
           ],
           "codePattern": "const mode = block.getFieldValue('MODE');\r\n  const type = block.getFieldValue('TYPE');\r\n  const isOn = mode === 'ON' ? 'true' : 'false';\r\n  const isCleared = type === 'CLEAR' ? 'true' : 'false';\r\n\r\n  ...",
           "xmlExample": "<block type=\"mhz19_filter_mode\"><field name=\"MODE\">ON</field><field name=\"TYPE\">CLEAR</field></block>",
-          "description_en": "Sets sensor filter mode."
+          "description_en": "Sets sensor filter mode.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "mhz19_read_value",
@@ -7796,7 +8444,8 @@
           "output": "Number",
           "codePattern": "const valueType = block.getFieldValue('VALUE_TYPE');\r\n\r\n  switch (valueType) {\r\n    case 'CO2':\r\n      return ['mhz19.getCO2(false)', Arduino.ORDER_ATOMIC];\r\n    case 'CO2_UNLIM':\r\n      return ['mhz1...",
           "xmlExample": "<block type=\"mhz19_read_value\"><field name=\"VALUE_TYPE\">CO2</field></block>",
-          "description_en": "Reads selected value from MHZ19 sensor."
+          "description_en": "Reads selected value from MHZ19 sensor.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "mhz19_calibration",
@@ -7822,7 +8471,8 @@
           ],
           "codePattern": "const calType = block.getFieldValue('CAL_TYPE');\r\n  const period = generator.valueToCode(block, 'PERIOD', Arduino.ORDER_ATOMIC) || '24';\r\n\r\n  switch (calType) {\r\n    case 'AUTO_ON':\r\n      return `mhz...",
           "xmlExample": "<block type=\"mhz19_calibration\"><field name=\"CAL_TYPE\">AUTO_ON</field><value name=\"PERIOD\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Performs MHZ19 sensor calibration."
+          "description_en": "Performs MHZ19 sensor calibration.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_cal 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "mhz19_get_status",
@@ -7844,7 +8494,85 @@
           "codePattern": "const statusType = block.getFieldValue('STATUS_TYPE');\r\n\r\n  switch (statusType) {\r\n    case 'RANGE':\r\n      return ['mhz19.getRange()', Arduino.ORDER_ATOMIC];\r\n    case 'ABC':\r\n      return ['mhz19.ge...",
           "xmlExample": "<block type=\"mhz19_get_status\"><field name=\"STATUS_TYPE\">RANGE</field></block>",
           "description_en": "Reads status information from MHZ19 sensor.",
-          "output": "Any"
+          "output": "Any",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 mhz19_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
+        },
+        {
+          "id": "mhz19_config",
+          "label_ko": "💨 CO2 센서 핀 TX %1 RX %2",
+          "label_en": "💨 CO2 sensor pins TX %1 RX %2",
+          "description": "센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 자동 보정은 예전처럼 켜집니다.",
+          "description_en": "Write the board pin numbers where the sensor's TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop. Automatic calibration is switched on, as before.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, dev);\r\n    Arduino._serConfig(generator, block, dev, Arduino._serPin(generator, block, 'TX_PIN', dp[0]), Arduino._serPin(generator, block, '...",
+          "xmlExample": "<block type=\"mhz19_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "mhz19_setup",
+            "setup_description": "Setup MHZ19 CO2 sensor."
+          }
+        },
+        {
+          "id": "mhz19_get",
+          "label_ko": "💨 CO2 센서 %1",
+          "label_en": "💨 CO2 sensor %1",
+          "description": "CO2 농도(ppm) 또는 센서 안의 대략적인 온도(°C). 2초마다 재고, 그 사이에는 같은 값을 나눠 씁니다. 전원을 켠 뒤 몇 분은 값이 안정되지 않습니다. 세 번 잇달아 응답이 없으면 -1.",
+          "description_en": "CO2 concentration (ppm) or the sensor's rough inside temperature (°C). Measured every 2 seconds; blocks in between share the value. After power-on the sensor needs a few minutes to settle. No answer 3 times in a row gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "CO2",
+                "TEMP"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "return [Arduino._serObj(generator, 'co2') + (block.getFieldValue('WHAT') === 'TEMP' ? '.temperature()' : '.ppm()'), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"mhz19_get\"/>",
+          "dependency": {
+            "requires_setup": "mhz19_setup",
+            "setup_description": "Setup MHZ19 CO2 sensor."
+          }
+        },
+        {
+          "id": "mhz19_cal",
+          "label_ko": "CO2 %1 %2",
+          "description": "영점 = 센서를 바깥(약 400 ppm)에서 20분 넘게 켠 뒤 한 번 실행 — 모듈의 «Zero 7s» 버튼을 7초 누르는 것과 같습니다. 자동 보정은 하루 중 가장 낮은 값을 400 ppm 으로 맞춥니다. 환기가 안 되는 곳에서는 끄세요.",
+          "description_en": "Zero: run the sensor outdoors (about 400 ppm) for more than 20 minutes, then use this once — the same as holding the module's «Zero 7s» button for 7 seconds. Automatic calibration sets the lowest value of each day to 400 ppm; turn it off in places that never get fresh air.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ZERO",
+                "ABC_ON",
+                "ABC_OFF"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._serObj(generator, 'co2');\r\n  const a = block.getFieldValue('ACTION');\r\n  if (a === 'ABC_ON') return obj + '.autoCalibration(true);\\n';\r\n  if (a === 'ABC_OFF') return obj + '.autoC...",
+          "xmlExample": "<block type=\"mhz19_cal\"/>",
+          "dependency": {
+            "requires_setup": "mhz19_setup",
+            "setup_description": "Setup MHZ19 CO2 sensor."
+          }
         },
         {
           "id": "gravity_tds_setup",
@@ -7868,7 +8596,8 @@
               "gravity_tds_set_temp"
             ]
           },
-          "description_en": "Initializes DFRobot GravityTDS sensor."
+          "description_en": "Initializes DFRobot GravityTDS sensor.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 gravity_tds_config 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "gravity_tds_set_temp",
@@ -7888,7 +8617,8 @@
             "requires_setup": "gravity_tds_setup",
             "setup_description": "TDS 수질 센서 초기화"
           },
-          "description_en": "Sets temperature compensation value to improve measurement accuracy."
+          "description_en": "Sets temperature compensation value to improve measurement accuracy.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 gravity_tds_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "gravity_tds_update",
@@ -7901,7 +8631,8 @@
             "setup_description": "TDS 수질 센서 초기화"
           },
           "description_en": "Reads new values from sensor and performs calculations.",
-          "xmlExample": "<block type=\"gravity_tds_update\"></block>"
+          "xmlExample": "<block type=\"gravity_tds_update\"></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 gravity_tds_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "gravity_tds_read_value",
@@ -7922,7 +8653,8 @@
           "output": "Number",
           "codePattern": "const valueType = block.getFieldValue('VALUE_TYPE');\r\n\r\n  switch (valueType) {\r\n    case 'TDS':\r\n      return ['gravityTds.getTdsValue()', Arduino.ORDER_ATOMIC];\r\n    case 'EC':\r\n      return ['gravit...",
           "xmlExample": "<block type=\"gravity_tds_read_value\"><field name=\"VALUE_TYPE\">TDS</field></block>",
-          "description_en": "Reads TDS, EC or K value."
+          "description_en": "Reads TDS, EC or K value.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 gravity_tds_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "gravity_tds_advanced_config",
@@ -7947,7 +8679,69 @@
           ],
           "codePattern": "const configType = block.getFieldValue('CONFIG_TYPE');\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_ATOMIC) || '0';\r\n\r\n  switch (configType) {\r\n    case 'AREF':\r\n      return `...",
           "xmlExample": "<block type=\"gravity_tds_advanced_config\"><field name=\"CONFIG_TYPE\">AREF</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Changes advanced settings of sensor."
+          "description_en": "Changes advanced settings of sensor.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 gravity_tds_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "gravity_tds_config",
+          "label_ko": "💧 TDS 센서 핀 %1",
+          "label_en": "💧 TDS sensor pin %1",
+          "description": "TDS(수질) 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the TDS (water quality) sensor is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"gravity_tds_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+        },
+        {
+          "id": "gravity_tds_get",
+          "label_ko": "💧 TDS %1",
+          "label_en": "💧 TDS %1",
+          "description": "물에 녹아 있는 물질의 양(TDS, ppm) 또는 전기전도도(EC, µS/cm). 보정 블록으로 물온도를 알려 주지 않으면 25 °C 로 계산합니다.",
+          "description_en": "Dissolved solids in the water (TDS, ppm) or electrical conductivity (EC, µS/cm). Calculated for 25 °C unless you give the water temperature with the calibration block.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "TDS",
+                "EC",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"gravity_tds_get\"/>"
+        },
+        {
+          "id": "gravity_tds_cal",
+          "label_ko": "TDS %1 %2 ppm 으로 맞추기",
+          "description": "표준 용액(예: 707 ppm)에 담그고 지금 값을 그 값으로 맞춥니다 — 보드에 저장됩니다. «물온도는» 에 물온도(물온도 센서 값 등)를 넣으면 더 정확해집니다.",
+          "description_en": "Dip the probe in a standard solution (for example 707 ppm) and set the current value to it — saved on the board. 'The water temperature is' (for example from the water temperature sensor) makes the value more exact.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "SET",
+                "TEMP",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"gravity_tds_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">707</field></shadow></value></block>"
         },
         {
           "id": "dfrobot_ph_setup",
@@ -7963,7 +8757,8 @@
             }
           ],
           "codePattern": "const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n\r\n  // 설정 블록에서만 include와 객체 정의 생성\r\n  generator.definitions_['include_dfrobot_ph'] = '#include \"DFRobot_PH.h\"';\r\n  genera...",
-          "xmlExample": "<block type=\"dfrobot_ph_setup\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"dfrobot_ph_setup\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 dfrobot_ph_config 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "dfrobot_ph_read",
@@ -7980,7 +8775,8 @@
           ],
           "output": "Number",
           "codePattern": "const temperature = generator.valueToCode(block, 'TEMPERATURE', Arduino.ORDER_ATOMIC) || '25.0';\r\n\r\n  const code = `readPhValue(${temperature})`;\r\n  return [code, Arduino.ORDER_ATOMIC];",
-          "xmlExample": "<block type=\"dfrobot_ph_read\"><value name=\"TEMPERATURE\"><shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow></value></block>"
+          "xmlExample": "<block type=\"dfrobot_ph_read\"><value name=\"TEMPERATURE\"><shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 dfrobot_ph_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "dfrobot_ph_voltage",
@@ -7990,7 +8786,8 @@
           "description_en": "Read raw voltage from pH sensor.",
           "output": "Number",
           "codePattern": "const code = 'readPhVoltage()';\r\n  return [code, Arduino.ORDER_ATOMIC];",
-          "xmlExample": "<block type=\"dfrobot_ph_voltage\" gap=\"10\"></block>"
+          "xmlExample": "<block type=\"dfrobot_ph_voltage\" gap=\"10\"></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 dfrobot_ph_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "dfrobot_ph_calibration",
@@ -8010,7 +8807,70 @@
             }
           ],
           "codePattern": "const command = block.getFieldValue('COMMAND') || 'ENTERPH';\r\n\r\n  return `sendPhCommand(\"${command}\");\\n`;",
-          "xmlExample": "<block type=\"dfrobot_ph_calibration\"><field name=\"COMMAND\">ENTERPH</field></block>"
+          "xmlExample": "<block type=\"dfrobot_ph_calibration\"><field name=\"COMMAND\">ENTERPH</field></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 dfrobot_ph_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "dfrobot_ph_config",
+          "label_ko": "🧪 pH 센서 핀 %1",
+          "label_en": "🧪 pH sensor pin %1",
+          "description": "pH 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the pH sensor is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"dfrobot_ph_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "dfrobot_ph_get",
+          "label_ko": "🧪 pH %1",
+          "label_en": "🧪 pH %1",
+          "description": "액체의 pH(0~14, 소수 둘째 자리). 기본값으로도 재지만, 정확하게 재려면 pH 7 · pH 4 용액으로 보정하세요.",
+          "description_en": "pH of the liquid (0–14, two decimal places). Works with default values; for exact values calibrate with pH 7 and pH 4 solutions.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "PH",
+                "MV",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"dfrobot_ph_get\"/>"
+        },
+        {
+          "id": "dfrobot_ph_cal",
+          "label_ko": "pH %1 %2",
+          "description": "센서를 pH 7 용액에 담그고 값이 멈추면 «pH 7» 을 실행 → 물로 헹군 뒤 pH 4 용액으로 같은 일을 합니다. 보드에 저장됩니다. «물온도는» 은 온도에 따른 차이를 고칩니다.",
+          "description_en": "Put the probe in pH 7 solution, wait until the value is steady and run 'pH 7'; rinse with water, then do the same with pH 4. Saved on the board. 'The water temperature is' corrects for temperature.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CAL7",
+                "CAL4",
+                "TEMP",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"dfrobot_ph_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow></value></block>"
         },
         {
           "id": "fingerprint_setup",
@@ -8046,7 +8906,17 @@
           ],
           "codePattern": "const serialType = block.getFieldValue('SERIAL_TYPE');\r\n  const rxPin = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC) || '2';\r\n  const txPin = generator.valueToCode(block, 'TX_PIN', Ard...",
           "xmlExample": "<block type=\"fingerprint_setup\"><field name=\"SERIAL_TYPE\">SOFT</field><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"BAUD\"><shadow type=\"math_number\"><field name=\"NUM\">57600</field></shadow></value></block>",
-          "description_en": "Initializes Adafruit fingerprint sensor."
+          "description_en": "Initializes Adafruit fingerprint sensor.",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "fingerprint_config",
+              "fingerprint_get",
+              "fingerprint_do"
+            ]
+          },
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_config 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "fingerprint_enroll_process",
@@ -8073,7 +8943,8 @@
           "output": "Number",
           "codePattern": "const processType = block.getFieldValue('PROCESS_TYPE');\r\n  const id = generator.valueToCode(block, 'ID', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  switch (processType) {\r\n    case 'GET_IMAGE':\r\n      return...",
           "xmlExample": "<block type=\"fingerprint_enroll_process\"><field name=\"PROCESS_TYPE\">GET_IMAGE</field><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Performs fingerprint enrollment process step by step."
+          "description_en": "Performs fingerprint enrollment process step by step.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_do 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "fingerprint_search",
@@ -8093,7 +8964,8 @@
           "output": "Number",
           "codePattern": "const searchMode = block.getFieldValue('SEARCH_MODE');\r\n\r\n  // 먼저 이미지를 캡처하고 변환하는 코드 추가\r\n  generator.definitions_['fingerprint_search_func'] = `uint8_t getFingerprintID() {\r\n  uint8_t p = finger.getIma...",
           "xmlExample": "<block type=\"fingerprint_search\"><field name=\"SEARCH_MODE\">FAST</field></block>",
-          "description_en": "Attempts to match with registered fingerprints."
+          "description_en": "Attempts to match with registered fingerprints.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "fingerprint_get_result",
@@ -8114,7 +8986,8 @@
           "output": "Number",
           "codePattern": "const resultType = block.getFieldValue('RESULT_TYPE');\r\n\r\n  switch (resultType) {\r\n    case 'FINGER_ID':\r\n      return ['finger.fingerID', Arduino.ORDER_ATOMIC];\r\n    case 'CONFIDENCE':\r\n      return ...",
           "xmlExample": "<block type=\"fingerprint_get_result\"><field name=\"RESULT_TYPE\">FINGER_ID</field></block>",
-          "description_en": "Gets fingerprint recognition result information."
+          "description_en": "Gets fingerprint recognition result information.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "fingerprint_database",
@@ -8140,7 +9013,8 @@
           "output": "Number",
           "codePattern": "const dbAction = block.getFieldValue('DB_ACTION');\r\n  const id = generator.valueToCode(block, 'ID', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  switch (dbAction) {\r\n    case 'DELETE':\r\n      return [`finger.de...",
           "xmlExample": "<block type=\"fingerprint_database\"><field name=\"DB_ACTION\">DELETE</field><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Manages fingerprint database."
+          "description_en": "Manages fingerprint database.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_do 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "fingerprint_led_control",
@@ -8161,7 +9035,85 @@
           ],
           "codePattern": "const ledAction = block.getFieldValue('LED_ACTION');\r\n\r\n  switch (ledAction) {\r\n    case 'ON':\r\n      return 'finger.LEDcontrol(true);\\n';\r\n    case 'OFF':\r\n      return 'finger.LEDcontrol(false);\\n';...",
           "xmlExample": "<block type=\"fingerprint_led_control\"><field name=\"LED_ACTION\">ON</field></block>",
-          "description_en": "Controls LED of fingerprint sensor."
+          "description_en": "Controls LED of fingerprint sensor.",
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 fingerprint_do 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
+        },
+        {
+          "id": "fingerprint_config",
+          "label_ko": "👆 지문 센서 핀 TX %1 RX %2",
+          "label_en": "👆 Fingerprint sensor pins TX %1 RX %2",
+          "description": "센서의 TX·RX 핀(모듈에 적힌 이름)이 꽂힌 보드 핀 번호를 그대로 적으세요. TX·RX 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 센서가 없어도 프로그램이 멈추지 않습니다(값은 -1).",
+          "description_en": "Write the board pin numbers where the sensor's TX and RX pins (the names printed on the module) are plugged in. The block crosses TX/RX for you. Needed once; it can go in setup or loop. If the sensor is missing the program does not stop (values become -1).",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, dev);\r\n    Arduino._serConfig(generator, block, dev, Arduino._serPin(generator, block, 'TX_PIN', dp[0]), Arduino._serPin(generator, block, '...",
+          "xmlExample": "<block type=\"fingerprint_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "fingerprint_setup",
+            "setup_description": "Setup fingerprint sensor."
+          }
+        },
+        {
+          "id": "fingerprint_get",
+          "label_ko": "👆 지문 %1",
+          "label_en": "👆 Fingerprint %1",
+          "description": "확인한 번호 = 지금 센서에 올린 손가락의 저장 번호(손가락이 없거나 저장되지 않은 지문이면 0). 기다리지 않습니다. -1 = 센서가 연결되지 않음.",
+          "description_en": "Matched number = the saved number of the finger on the sensor right now (0 if there is no finger or it is not saved). It does not wait. -1 = the sensor is not connected.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "MATCH",
+                "COUNT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "return [Arduino._serObj(generator, 'finger') + (block.getFieldValue('WHAT') === 'COUNT' ? '.count()' : '.match()'), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"fingerprint_get\"/>",
+          "dependency": {
+            "requires_setup": "fingerprint_setup",
+            "setup_description": "Setup fingerprint sensor."
+          }
+        },
+        {
+          "id": "fingerprint_do",
+          "label_ko": "지문 %1 %2 번",
+          "description": "등록 = 손가락을 올리고 → 떼고 → 다시 올립니다(각각 10초까지 기다리며 그동안 프로그램이 멈춥니다). 지우기 = 그 번호만 지웁니다. 모두 지우기 = 저장된 지문을 모두 지웁니다.",
+          "description_en": "Save: put a finger on the sensor, lift it, then put it on again (up to 10 seconds each — the program waits meanwhile). Delete: removes that number only. Delete all: removes every saved fingerprint.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ENROLL",
+                "DELETE",
+                "CLEAR"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._serObj(generator, 'finger');\r\n  const a = block.getFieldValue('ACTION');\r\n  if (a === 'CLEAR') return obj + '.clear();\\n';\r\n  const id = generator.valueToCode(block, 'VALUE', Ardu...",
+          "xmlExample": "<block type=\"fingerprint_do\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "fingerprint_setup",
+            "setup_description": "Setup fingerprint sensor."
+          }
         },
         {
           "id": "turbidity_setup",
@@ -8181,10 +9133,14 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "turbidity_calibrate"
+              "turbidity_calibrate",
+              "turbidity_config",
+              "turbidity_get",
+              "turbidity_cal"
             ]
           },
-          "description_en": "Initializes turbidity sensor and sets sampling array."
+          "description_en": "Initializes turbidity sensor and sets sampling array.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 turbidity_config 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "turbidity_calibrate",
@@ -8197,7 +9153,8 @@
             "setup_description": "탁도 센서 초기화"
           },
           "description_en": "Measures reference voltage in clear water to calibrate zero point.",
-          "xmlExample": "<block type=\"turbidity_calibrate\"></block>"
+          "xmlExample": "<block type=\"turbidity_calibrate\"></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 turbidity_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "turbidity_read_value",
@@ -8218,7 +9175,8 @@
           "output": "Number",
           "codePattern": "const valueType = block.getFieldValue('VALUE_TYPE');\r\n\r\n  switch (valueType) {\r\n    case 'VOLTAGE':\r\n      return ['(getTurbidityMedian(turbidityBuffer, SCOUNT) * 5.0 / 1024.0)', Arduino.ORDER_ATOMIC]...",
           "xmlExample": "<block type=\"turbidity_read_value\"><field name=\"VALUE_TYPE\">NTU</field></block>",
-          "description_en": "Reads NTU, voltage or raw value from turbidity sensor."
+          "description_en": "Reads NTU, voltage or raw value from turbidity sensor.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 turbidity_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "turbidity_update",
@@ -8234,7 +9192,80 @@
             }
           ],
           "xmlExample": "<block type=\"turbidity_update\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Samples sensor values and updates array. Call in loop()."
+          "description_en": "Samples sensor values and updates array. Call in loop().",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 turbidity_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "turbidity_config",
+          "label_ko": "💧 탁도 센서 핀 %1",
+          "label_en": "💧 Turbidity sensor pin %1",
+          "description": "탁도 센서를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the turbidity sensor is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"turbidity_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "turbidity_setup",
+            "setup_description": "Setup turbidity sensor."
+          }
+        },
+        {
+          "id": "turbidity_get",
+          "label_ko": "💧 탁도 %1",
+          "label_en": "💧 Turbidity %1",
+          "description": "물이 얼마나 흐린지: 0 % = 맑은 물, 100 % = 빛이 전혀 지나가지 못함. NTU 는 추정값(0~3000). 맑은 물에서 한 번 보정하면 더 정확합니다.",
+          "description_en": "How cloudy the water is: 0 % = clear water, 100 % = no light gets through. NTU is an estimate (0–3000). Calibrate once in clear water for better values.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "PCT",
+                "NTU",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"turbidity_get\"/>",
+          "dependency": {
+            "requires_setup": "turbidity_setup",
+            "setup_description": "Setup turbidity sensor."
+          }
+        },
+        {
+          "id": "turbidity_cal",
+          "label_ko": "탁도 %1 %2",
+          "description": "센서를 맑은 물(수돗물·생수)에 담그고 한 번 실행하면 그때가 0 % 가 됩니다. 보드에 저장됩니다.",
+          "description_en": "Put the sensor in clear (tap or bottled) water and run this once — that becomes 0 %. Saved on the board.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CLEAR",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"turbidity_cal\"/>",
+          "dependency": {
+            "requires_setup": "turbidity_setup",
+            "setup_description": "Setup turbidity sensor."
+          }
         },
         {
           "id": "uv_sensor_setup",
@@ -8250,7 +9281,8 @@
           ],
           "codePattern": "const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n\r\n  generator.definitions_['uv_pin'] = `#define UV_SENSOR_PIN ${pin}`;\r\n  generator.definitions_['uv_variables'] = `floa...",
           "xmlExample": "<block type=\"uv_sensor_setup\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Initializes UV sensor and sets measurement variables."
+          "description_en": "Initializes UV sensor and sets measurement variables.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 uv_sensor_config 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "uv_sensor_calibrate",
@@ -8275,7 +9307,8 @@
           ],
           "codePattern": "const calType = block.getFieldValue('CAL_TYPE');\r\n  const voltage = generator.valueToCode(block, 'VOLTAGE', Arduino.ORDER_ATOMIC) || '990';\r\n\r\n  switch (calType) {\r\n    case 'INDOOR':\r\n      return `{...",
           "xmlExample": "<block type=\"uv_sensor_calibrate\"><field name=\"CAL_TYPE\">INDOOR</field><value name=\"VOLTAGE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Calibrates UV sensor with indoor/outdoor reference."
+          "description_en": "Calibrates UV sensor with indoor/outdoor reference.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 uv_sensor_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "uv_sensor_read_value",
@@ -8297,7 +9330,68 @@
           "output": "Number",
           "codePattern": "const valueType = block.getFieldValue('VALUE_TYPE');\r\n\r\n  switch (valueType) {\r\n    case 'VOLTAGE':\r\n      return ['(getUVAverage() * 5.0 / 1024.0)', Arduino.ORDER_ATOMIC];\r\n\r\n    case 'VOLTAGE_MV':\r\n...",
           "xmlExample": "<block type=\"uv_sensor_read_value\"><field name=\"VALUE_TYPE\">UV_INDEX</field></block>",
-          "description_en": "Reads UV index, voltage or raw value from UV sensor."
+          "description_en": "Reads UV index, voltage or raw value from UV sensor.",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 uv_sensor_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "uv_sensor_config",
+          "label_ko": "☀️ 자외선 센서 핀 %1",
+          "label_en": "☀️ UV sensor pin %1",
+          "description": "자외선 센서(GUVA-S12SD)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the UV sensor (GUVA-S12SD) is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"uv_sensor_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "uv_sensor_get",
+          "label_ko": "☀️ 자외선 %1",
+          "label_en": "☀️ UV %1",
+          "description": "자외선 지수(0~11 이상, 소수 첫째 자리) = 센서 전압(mV) ÷ 100. 실내에서는 0 근처, 햇빛 아래에서 올라갑니다.",
+          "description_en": "UV index (0–11+, one decimal place) = sensor voltage (mV) ÷ 100. Indoors it is near 0; in sunlight it goes up.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "INDEX",
+                "MV",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"uv_sensor_get\"/>"
+        },
+        {
+          "id": "uv_sensor_cal",
+          "label_ko": "자외선 %1 %2",
+          "description": "센서를 손이나 뚜껑으로 덮어 빛이 들지 않게 하고 한 번 실행하면 그때가 자외선 0 이 됩니다. 보드에 저장됩니다.",
+          "description_en": "Cover the sensor with your hand or a lid so no light reaches it and run this once — that becomes UV 0. Saved on the board.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "DARK",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"uv_sensor_cal\"/>"
         },
         {
           "id": "sensor01_flag",
@@ -8337,9 +9431,12 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "uwsonar_distance"
+              "uwsonar_distance",
+              "uwsonar_config",
+              "uwsonar_get"
             ]
-          }
+          },
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 uwsonar_config 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
         },
         {
           "id": "uwsonar_distance",
@@ -8360,6 +9457,54 @@
           "output": "Number",
           "codePattern": "const d = Arduino.uwsonarDefaultPins(Arduino.selectedBoard);\r\n  _uwsonarEnsure(generator, String(d.rx), String(d.tx), '115200', false);\r\n  generator.definitions_['uwsonar_func'] = `float _uwSonarRead(...",
           "xmlExample": "<block type=\"uwsonar_distance\"></block>",
+          "dependency": {
+            "requires_setup": "uwsonar_setup",
+            "setup_description": "방수(IP68) UART 초음파 센서(DFRobot SEN0598)를 설정합니다."
+          },
+          "deprecated": "센서A 단순화 3단계(2026-12-03) — 툴박스에서 뺌. 새 블록 uwsonar_get 를 쓸 것(BrixelSensors · 공용 시리얼 배정)"
+        },
+        {
+          "id": "uwsonar_config",
+          "label_ko": "🌊 수중 초음파 센서 핀 RX %1 TX %2 단위 %3",
+          "label_en": "🌊 Underwater ultrasonic pins RX %1 TX %2 unit %3",
+          "description": "센서의 RX 선(노랑)과 TX 선(하양)이 꽂힌 보드 핀 번호를 적으세요. 엇갈림은 블록이 알아서 처리합니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Write the board pin numbers where the sensor's RX wire (yellow) and TX wire (white) are plugged in. The block crosses them for you. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "CM",
+                "MM"
+              ]
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, 'uwater');\r\n  const sensorRx = Arduino._serPin(generator, block, 'RX_PIN', dp[0]), sensorTx = Arduino._serPin(generator, block, 'TX_PIN', dp...",
+          "xmlExample": "<block type=\"uwsonar_config\"><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "uwsonar_setup",
+            "setup_description": "방수(IP68) UART 초음파 센서(DFRobot SEN0598)를 설정합니다."
+          }
+        },
+        {
+          "id": "uwsonar_get",
+          "label_ko": "🌊 수중 초음파 거리",
+          "label_en": "🌊 Underwater ultrasonic distance",
+          "description": "설정 블록의 단위로 잰 거리. 물 밖이면 0, 응답이 없으면 -1.",
+          "description_en": "Distance in the unit of the setup block. Out of water it gives 0; no answer gives -1.",
+          "output": "Number",
+          "codePattern": "return [Arduino._serObj(generator, 'uwater') + '.distance()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"uwsonar_get\"/>",
           "dependency": {
             "requires_setup": "uwsonar_setup",
             "setup_description": "방수(IP68) UART 초음파 센서(DFRobot SEN0598)를 설정합니다."
@@ -8390,7 +9535,8 @@
           ],
           "output": "Number",
           "codePattern": "Arduino._max4466Defs(generator);\r\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  switch (block.getFieldValue('WHAT')) {\r\n    case 'LEVEL':  return ['brxMicLevel(' ...",
-          "xmlExample": "<block type=\"max4466_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"max4466_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 max4466_get 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
         },
         {
           "id": "max4466_calibrate",
@@ -8419,7 +9565,284 @@
             }
           ],
           "codePattern": "Arduino._max4466Defs(generator);\r\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || 'A0';\r\n  const value = generator.valueToCode(block, 'VALUE', Arduino.ORDER_ATOMIC) || '70';...",
-          "xmlExample": "<block type=\"max4466_calibrate\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">70</field></shadow></value></block>"
+          "xmlExample": "<block type=\"max4466_calibrate\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">70</field></shadow></value></block>",
+          "deprecated": "센서A 단순화(2026-12-03) — 툴박스에서 뺌. 새 블록 max4466_cal 를 쓸 것(설정·값·보정 3블록 · BrixelSensors 라이브러리)"
+        },
+        {
+          "id": "max4466_config",
+          "label_ko": "🎤 소리 센서 핀 %1",
+          "label_en": "🎤 Sound sensor pin %1",
+          "description": "소리 센서(MAX4466)를 꽂은 아날로그 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which analog pin the sound sensor (MAX4466) is on. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const d = Arduino._SA_DEVICES[dev];\r\n    Arduino._saObj(generator, dev);\r\n    const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '0';\r\n    generator.definitions_['sa_obj_' + dev]...",
+          "xmlExample": "<block type=\"max4466_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "max4466_get",
+          "label_ko": "🎤 소리 %1",
+          "label_en": "🎤 Sound %1",
+          "description": "0.05초 동안 소리를 듣고 크기를 알려 줍니다. 0.02초 안에 쓴 블록들은 같은 측정값을 나눠 씁니다. dB 는 추정값(약 40~95 dB) — 휴대폰 소음계 앱 옆에서 한 번 보정하면 정확해집니다.",
+          "description_en": "Listens for 0.05 s and tells how loud it is. Blocks used within 0.02 s share one measurement. dB is an estimate (about 40–95 dB) — calibrate it once next to a phone sound-meter app.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "LEVEL",
+                "DB",
+                "AMP",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const what = block.getFieldValue('WHAT');\r\n    return [obj + '.' + (table[what] || table[Object.keys(table)[0]]), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"max4466_get\"/>"
+        },
+        {
+          "id": "max4466_cal",
+          "label_ko": "🎤 소리 %1 %2 dB 로 맞추기",
+          "description": "센서를 휴대폰 소음계 앱 옆에 두고 일정한 소리를 내면서, 지금 소리를 앱의 dB 값으로 맞춥니다. 보드에 저장됩니다.",
+          "description_en": "Put the sensor next to a phone sound-meter app, make a steady sound and set the current sound to the app's dB. Saved on the board.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "SET",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._saObj(generator, dev);\r\n    const act = block.getFieldValue('ACTION');\r\n    const m = table[act] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueT...",
+          "xmlExample": "<block type=\"max4466_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">70</field></shadow></value></block>"
+        },
+        {
+          "id": "sht31_get",
+          "label_ko": "🌡️ SHT31 %1",
+          "label_en": "🌡️ SHT31 %1",
+          "description": "Temperature or humidity from the SHT31. No setup block needed: the sensor is found (address 0x44 or 0x45) the first time it is read, and it measures once per second. Without a sensor, temperature keeps its last value and humidity gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "TEMP_C",
+                "TEMP_F",
+                "HUM"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"sht31_get\"/>",
+          "dependency": {
+            "requires_setup": "sht31_setup",
+            "setup_description": "SHT31 온습도 센서를 초기화합니다."
+          }
+        },
+        {
+          "id": "si7021_get",
+          "label_ko": "🌡️ SI7021 %1",
+          "label_en": "🌡️ SI7021 %1",
+          "description": "Temperature or humidity from the SI7021. No setup block needed: it starts the first time it is read and measures once per second. Without a sensor, temperature keeps its last value and humidity gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "TEMP_C",
+                "TEMP_F",
+                "HUM"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"si7021_get\"/>",
+          "dependency": {
+            "requires_setup": "si7021_setup",
+            "setup_description": "Setup SI7021 temperature and humidity sensor."
+          }
+        },
+        {
+          "id": "bmp280_get",
+          "label_ko": "🌡️ BMP280 %1",
+          "label_en": "🌡️ BMP280 %1",
+          "description": "Pressure, temperature or height from the BMP280. No setup block needed (address 0x76 or 0x77 is found automatically). Altitude is from sea level (1013.25 hPa); height change is 0 m where it was first measured. Without a sensor, pressure gives -1 and the others keep their last value.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "HPA",
+                "TEMP_C",
+                "ALT",
+                "REL_ALT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bmp280_get\"/>",
+          "dependency": {
+            "requires_setup": "bmp280_setup",
+            "setup_description": "Setup BMP280 pressure and altitude sensor."
+          }
+        },
+        {
+          "id": "mlx90614_get",
+          "label_ko": "🌡️ MLX90614 %1",
+          "label_en": "🌡️ MLX90614 %1",
+          "description": "Temperature of the object the MLX90614 points at, or of the air around it, without touching. No setup block needed. Without a sensor it keeps its last value.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "OBJ_C",
+                "OBJ_F",
+                "AMB_C",
+                "AMB_F"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"mlx90614_get\"/>",
+          "dependency": {
+            "requires_setup": "mlx90614_setup",
+            "setup_description": "I2C 주소로 MLX90614 비접촉 온도센서를 초기화합니다."
+          }
+        },
+        {
+          "id": "vl53l0x_get",
+          "label_ko": "VL53L0X distance %1",
+          "description": "Distance to the object in front, measured by laser (about 30 to 2000 mm). No setup block needed. Gives 2000 mm when nothing is in range and -1 when the sensor does not answer. It shares address 0x29 with the TCS34725 color sensor, so the two cannot be used together.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "MM",
+                "CM"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"vl53l0x_get\"/>",
+          "dependency": {
+            "requires_setup": "vl53l0x_setup",
+            "setup_description": "Wire.begin(); vl53.begin(address); (예: 0x29)"
+          }
+        },
+        {
+          "id": "ds1307_get",
+          "label_ko": "clock %1",
+          "description": "Date and time from the DS1307 clock. No setup block needed: it is set once to this computer's time when you upload, then keeps running on its battery (switching off and on does not reset it; it can be a few tens of seconds behind because of compiling and uploading). Text items are padded like 09:05:07. Without a clock, numbers give -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "YEAR",
+                "MONTH",
+                "DAY",
+                "WEEKDAY",
+                "HOUR",
+                "MINUTE",
+                "SECOND",
+                "DATETIME",
+                "TIME",
+                "DATE"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const n = new Date();\r\n  const t = [n.getFullYear(), n.getMonth() + 1, n.getDate(), n.getHours(), n.getMinutes(), n.getSeconds()];\r\n  generator.definitions_['include_sb_rtc'] = '#include <BrixelRTC.h>...",
+          "xmlExample": "<block type=\"ds1307_get\"/>",
+          "dependency": {
+            "requires_setup": "ds1307_setup",
+            "setup_description": "DS1307 실시간 시계 모듈을 초기화합니다."
+          }
+        },
+        {
+          "id": "color_sensor_get",
+          "label_ko": "color sensor %1",
+          "description": "Color seen by the TCS34725. No setup block needed (it starts the first time it is read and measures every 0.15 s). Red, green and blue are each color's share of the light (0–255, not brightness); hue is the color angle (0–360) and saturation how strong the color is. Without a sensor it gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "RED",
+                "GREEN",
+                "BLUE",
+                "HUE",
+                "SAT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"color_sensor_get\"/>"
+        },
+        {
+          "id": "color_sensor_is",
+          "label_ko": "color sensor sees %1 ?",
+          "description": "True when the hue is in that color's range: red 315–45°, yellow 45–75°, green 75–165°, cyan 165–195°, blue 195–285°, magenta 285–315°. Pure white or gray (saturation 0) is no color. False without a sensor.",
+          "inputs": [
+            {
+              "name": "COLOR",
+              "type": "field_dropdown",
+              "options": [
+                "RED",
+                "YELLOW",
+                "GREEN",
+                "CYAN",
+                "BLUE",
+                "MAGENTA"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "const obj = Arduino._sbObj(generator, 'color');\r\n  const c = { RED: 'RED', YELLOW: 'YELLOW', GREEN: 'GREEN', CYAN: 'CYAN', BLUE: 'BLUE', MAGENTA: 'MAGENTA' }[block.getFieldValue('COLOR')] || 'RED';\r\n ...",
+          "xmlExample": "<block type=\"color_sensor_is\"/>"
+        },
+        {
+          "id": "sgp30_get",
+          "label_ko": "SGP30 air quality %1",
+          "description": "eCO2 or TVOC from the SGP30. No setup block needed: it measures once per second by itself. For about 15 seconds after power-on it gives 400 ppm and 0 ppb (warming up). Its baseline is saved on the board after 12 hours of running and used again next time. Without a sensor it gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "ECO2",
+                "TVOC"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"sgp30_get\"/>",
+          "dependency": {
+            "requires_setup": "sgp30_setup",
+            "setup_description": "Setup SGP30 air quality sensor."
+          }
         }
       ]
     },
@@ -8440,7 +9863,14 @@
             }
           ],
           "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n\r\n  // 라이브러리 포함 및 객체 생성 (설정 블록에서만)\r\n  // 🔥 [NEW] 보드 분기 처리\r\n  var isEsp32 = Arduino.selectedBoard && Arduino.selectedBoar...",
-          "xmlExample": "<block type=\"ds1307_setup\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+          "xmlExample": "<block type=\"ds1307_setup\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "ds1307_get"
+            ]
+          }
         },
         {
           "id": "ds1307_set_time",
@@ -8610,7 +10040,14 @@
             }
           ],
           "xmlExample": "<block type=\"bmp280_setup\"><value name=\"PRESSURE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Initializes DFRobot BMP280 pressure temperature sensor."
+          "description_en": "Initializes DFRobot BMP280 pressure temperature sensor.",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "bmp280_get"
+            ]
+          }
         },
         {
           "id": "bmp280_set_sea_pressure",
@@ -8802,7 +10239,8 @@
               "sgp30_eeprom_load_baseline_fixed",
               "sgp30_read",
               "sgp30_baseline_fixed",
-              "sgp30_baseline_addr"
+              "sgp30_baseline_addr",
+              "sgp30_get"
             ]
           },
           "description_en": "Wire.begin(); sgp.begin(); (optional) setIAQBaseline(eCO2_base, TVOC_base)"
@@ -9068,7 +10506,14 @@
             }
           ],
           "codePattern": "const addr = generator.valueToCode(block, 'ADDR', Arduino.ORDER_ATOMIC) || '0x29';\r\n\r\n  // includes \r\n  // 🔥 [NEW] 보드 분기 처리\r\n  var isEsp32 = Arduino.selectedBoard && Arduino.selectedBoard.startsWith(...",
-          "xmlExample": "<block type=\"vl53l0x_setup\"><value name=\"ADDR\"><shadow type=\"math_number\"><field name=\"NUM\">41</field></shadow></value></block>"
+          "xmlExample": "<block type=\"vl53l0x_setup\"><value name=\"ADDR\"><shadow type=\"math_number\"><field name=\"NUM\">41</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "SETUP",
+            "enables": [
+              "vl53l0x_get"
+            ]
+          }
         },
         {
           "id": "vl53l0x_set_mode",
@@ -9158,7 +10603,8 @@
             "required_in": "SETUP",
             "enables": [
               "sht31_value",
-              "sht31_control"
+              "sht31_control",
+              "sht31_get"
             ]
           }
         },
@@ -9441,7 +10887,8 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "mlx90614_read_temp"
+              "mlx90614_read_temp",
+              "mlx90614_get"
             ]
           }
         },
@@ -9829,7 +11276,8 @@
               "si7021_read_value",
               "si7021_reset",
               "si7021_get_serial",
-              "si7021_read"
+              "si7021_read",
+              "si7021_get"
             ]
           },
           "description_en": "Initializes Adafruit Si7021 temperature humidity sensor with I2C.",
@@ -10011,7 +11459,8 @@
             "requires_setup": "attach_servo",
             "setup_description": "서보모터 핀 연결"
           },
-          "description_en": "Sets servo motor angle to 0-180 degrees. This block automatically includes servo library."
+          "description_en": "Sets servo motor angle to 0-180 degrees. This block automatically includes servo library.",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_set 로 합침"
         },
         {
           "id": "attach_servo",
@@ -10061,7 +11510,8 @@
           ],
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  var min = generator.valueToCode(block, 'MIN', Arduino.ORDER_ATOMIC) || '500';\r\n  va...",
           "xmlExample": "<block type=\"attach_servo_minmax\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">500</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">2500</field></shadow></value></block>",
-          "description_en": "Attach servo to pin with custom min/max pulse width in microseconds."
+          "description_en": "Attach servo to pin with custom min/max pulse width in microseconds.",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_set 로 합침"
         },
         {
           "id": "detach_servo",
@@ -10099,7 +11549,8 @@
           ],
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  var microseconds = generator.valueToCode(block, 'MICROSECONDS', Arduino.ORDER_ATOMI...",
           "xmlExample": "<block type=\"set_servo_microseconds\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"MICROSECONDS\"><shadow type=\"math_number\"><field name=\"NUM\">500</field></shadow></value></block>",
-          "description_en": "Precisely control servo with pulse width (544-2400μs)."
+          "description_en": "Precisely control servo with pulse width (544-2400μs).",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_set 로 합침"
         },
         {
           "id": "read_servo_angle",
@@ -10152,7 +11603,8 @@
           "output": "Boolean",
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  var isEsp32 = Arduino.selectedBoard && Arduino.selectedBoard.startsWith('esp32');\r\n...",
           "xmlExample": "<block type=\"is_servo_attached\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "description_en": "Check if servo is attached to pin (returns true/false)."
+          "description_en": "Check if servo is attached to pin (returns true/false).",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_get 로 합침"
         },
         {
           "id": "geekservo_setup",
@@ -10176,7 +11628,8 @@
               "geekservo_wheel",
               "geekservo_stop"
             ]
-          }
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_360_set 로 합침"
         },
         {
           "id": "geekservo_angle_360",
@@ -10200,7 +11653,8 @@
           "dependency": {
             "requires_setup": "geekservo_setup",
             "setup_description": "긱서보 모터 초기화"
-          }
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_360_set 로 합침"
         },
         {
           "id": "geekservo_wheel",
@@ -10232,7 +11686,8 @@
           "dependency": {
             "requires_setup": "geekservo_setup",
             "setup_description": "긱서보 모터 초기화"
-          }
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_5kg_wheel(파랑·흰색 5kg 긱서보 바퀴 모드) 로 합침"
         },
         {
           "id": "geekservo_wheel_timed",
@@ -10266,7 +11721,8 @@
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '100';\r\n  var dir = block.getFieldValue('DIR')...",
           "xmlExample": "<block type=\"geekservo_wheel_timed\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DIR\">TRUE</field><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description": "긱서보 5KG 바퀴모드: 설정한 속도와 방향으로 지정 시간(ms) 동안 회전 후 자동 정지",
-          "description_en": "GeekServo 5KG Wheel mode: Runs at speed/direction for given ms, then auto-stops."
+          "description_en": "GeekServo 5KG Wheel mode: Runs at speed/direction for given ms, then auto-stops.",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_5kg_wheel(파랑·흰색 5kg 긱서보 바퀴 모드) 로 합침"
         },
         {
           "id": "geekservo_stop",
@@ -10285,6 +11741,72 @@
           "dependency": {
             "requires_setup": "geekservo_setup",
             "setup_description": "긱서보 모터 초기화"
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_5kg_wheel(파랑·흰색 5kg 긱서보 바퀴 모드) 로 합침"
+        },
+        {
+          "id": "geekservo_360_set",
+          "label_ko": "긱서보 360 핀 %1 %2 %3 °",
+          "description": "회색·주황 긱서보 360 을 각도 0~360° 로 돌립니다. 힘 빼기 = 신호를 끊습니다. setup·loop 어디서나 되고, 설정 블록은 필요 없습니다.",
+          "description_en": "Turns the gray or orange Geek Servo 360 to an angle from 0 to 360°. Release = stop the signal. Works in setup or loop — no setup block is needed.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE",
+                "RELEASE"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var s = Arduino._msServo(block, generator, 'BRX_SERVO_GEEK360');\r\n  if (block.getFieldValue('ACTION') === 'RELEASE') return s + '.release();\\n';\r\n  return s + '.angle(' + Arduino._msValue(block, gener...",
+          "xmlExample": "<block type=\"geekservo_360_set\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "geekservo_setup",
+            "setup_description": "Initialize GeekServo on pin (angle: 500-2500μs, motor: 3000-5000μs)"
+          }
+        },
+        {
+          "id": "geekservo_5kg_wheel",
+          "label_ko": "5kg 긱서보 핀 %1 바퀴 모드 %2 속도 %3 %",
+          "description": "파랑·흰색 5kg 긱서보만 됩니다(회색·주황은 각도 전용). 바퀴처럼 시계 방향 또는 반시계 방향으로 속도 0~100 % 로 돌립니다. 멈춤 = 속도 0. 같은 핀에 각도 블록을 쓰면 다시 각도 모드가 됩니다.",
+          "description_en": "Only the blue-and-white 5 kg Geek Servo (gray and orange ones are angle only): spins it like a wheel, clockwise or counterclockwise at 0–100 %. Stop = speed 0. Using the angle block on the same pin switches it back to angle mode.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CW",
+                "CCW",
+                "STOP"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var s = Arduino._msServo(block, generator, 'BRX_SERVO_GEEK360'), act = block.getFieldValue('ACTION');\r\n  if (act === 'STOP') return s + '.wheel(0, 0);\\n';\r\n  return s + '.wheel(' + (act === 'CCW' ? 1 ...",
+          "xmlExample": "<block type=\"geekservo_5kg_wheel\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">CW</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "geekservo_setup",
+            "setup_description": "Initialize GeekServo on pin (angle: 500-2500μs, motor: 3000-5000μs)"
           }
         },
         {
@@ -10301,7 +11823,8 @@
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  var isEsp32 = Arduino.selectedBoard && Arduino.selectedBoard.startsWith('esp32');\r\n...",
           "xmlExample": "<block type=\"green_geekservo_setup\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description": "그린긱서보를 핀에 초기화합니다 (연속회전, 500-2500μs)",
-          "description_en": "Initialize Green GeekServo on pin (continuous rotation, 500-2500μs)"
+          "description_en": "Initialize Green GeekServo on pin (continuous rotation, 500-2500μs)",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 green_geekservo_dc 로 합침"
         },
         {
           "id": "green_geekservo_wheel",
@@ -10330,7 +11853,8 @@
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '100';\r\n  var dir = block.getFieldValue('DIR')...",
           "xmlExample": "<block type=\"green_geekservo_wheel\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DIR\">TRUE</field></block>",
           "description": "그린긱서보 연속회전: 속도 0~100, 방향 CW/CCW. (500-2500μs)",
-          "description_en": "Green GeekServo Continuous Rotation: Speed 0~100, Direction CW/CCW. (500-2500μs)"
+          "description_en": "Green GeekServo Continuous Rotation: Speed 0~100, Direction CW/CCW. (500-2500μs)",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 green_geekservo_dc 로 합침"
         },
         {
           "id": "green_geekservo_wheel_timed",
@@ -10364,7 +11888,8 @@
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '100';\r\n  var dir = block.getFieldValue('DIR')...",
           "xmlExample": "<block type=\"green_geekservo_wheel_timed\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DIR\">TRUE</field><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description": "그린긱서보 연속회전: 설정한 속도와 방향으로 지정 시간(ms) 동안 회전 후 자동 정지",
-          "description_en": "Green GeekServo Continuous Rotation: Runs at speed/direction for given ms, then auto-stops."
+          "description_en": "Green GeekServo Continuous Rotation: Runs at speed/direction for given ms, then auto-stops.",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 green_geekservo_dc 로 합침"
         },
         {
           "id": "green_geekservo_stop",
@@ -10380,7 +11905,37 @@
           "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  Arduino._geekServoDefs(generator);\r\n  return 'brxGreenWheel(servo_' + pinVar + ', 0...",
           "xmlExample": "<block type=\"green_geekservo_stop\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description": "그린긱서보 모터 정지 (1500μs 중립). 연결은 유지됩니다.",
-          "description_en": "Stop Green GeekServo motor (1500μs neutral). Connection maintained."
+          "description_en": "Stop Green GeekServo motor (1500μs neutral). Connection maintained.",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 green_geekservo_dc 로 합침"
+        },
+        {
+          "id": "green_geekservo_dc",
+          "label_ko": "긱서보 DC 핀 %1 %2 속도 %3 %",
+          "description": "초록 긱서보(연속 회전)를 시계 방향 또는 반시계 방향으로 속도 0~100 % 로 돌립니다. 멈춤 = 속도 0. 다른 연속 회전 서보(1500 µs = 멈춤)도 돌릴 수 있습니다.",
+          "description_en": "Spins the green Geek Servo (continuous rotation) clockwise or counterclockwise at a speed of 0–100 %. Stop = speed 0. Other continuous-rotation servos (1500 µs = stop) work too.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CW",
+                "CCW",
+                "STOP"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var s = Arduino._msServo(block, generator, 'BRX_SERVO_WHEEL'), act = block.getFieldValue('ACTION');\r\n  if (act === 'STOP') return s + '.wheel(0, 0);\\n';\r\n  return s + '.wheel(' + (act === 'CCW' ? 1 : ...",
+          "xmlExample": "<block type=\"green_geekservo_dc\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">CW</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
         },
         {
           "id": "dcmotor_setup",
@@ -11059,7 +12614,8 @@
             }
           ],
           "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const addr = block.getFieldValue('ADDR') || '0x40';\r\n  const freq = generator.valueToCode(block, 'FREQ', Arduino.ORDER_...",
-          "xmlExample": "<block type=\"pwmservo_setup\"><field name=\"ADDR\">0x40</field><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"FREQ\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_setup\"><field name=\"ADDR\">0x40</field><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"FREQ\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 pwmservo_config 로 합침"
         },
         {
           "id": "pwmservo_servo_angle",
@@ -11085,7 +12641,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const channel = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_ATOMIC) || '0';\r\n  const angle = generator.valueToC...",
-          "xmlExample": "<block type=\"pwmservo_servo_angle\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_servo_angle\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 pwmservo_set 로 합침"
         },
         {
           "id": "pwmservo_servo_microseconds",
@@ -11111,7 +12668,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const channel = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_ATOMIC) || '0';\r\n  const microseconds = generator.v...",
-          "xmlExample": "<block type=\"pwmservo_servo_microseconds\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MICROSECONDS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_servo_microseconds\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MICROSECONDS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 pwmservo_set 로 합침"
         },
         {
           "id": "pwmservo_pwm_output",
@@ -11137,7 +12695,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const channel = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_ATOMIC) || '0';\r\n  const value = generator.valueToC...",
-          "xmlExample": "<block type=\"pwmservo_pwm_output\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_pwm_output\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 서보 드라이버를 서보 전용으로(LED·PWM 숫자 블록은 숨김)"
         },
         {
           "id": "pwmservo_pwm_advanced",
@@ -11168,7 +12727,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const channel = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_ATOMIC) || '0';\r\n  const on = generator.valueToCode...",
-          "xmlExample": "<block type=\"pwmservo_pwm_advanced\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ON\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"OFF\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_pwm_advanced\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ON\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"OFF\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 서보 드라이버를 서보 전용으로(LED·PWM 숫자 블록은 숨김)"
         },
         {
           "id": "pwmservo_power",
@@ -11193,7 +12753,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const action = block.getFieldValue('ACTION') || 'WAKEUP';\r\n  let code = '';\r\n\r\n  switch (action) {\r\n    case 'WAKEUP':\r\n ...",
-          "xmlExample": "<block type=\"pwmservo_power\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"ACTION\">WAKEUP</field></block>"
+          "xmlExample": "<block type=\"pwmservo_power\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"ACTION\">WAKEUP</field></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 pwmservo_set 로 합침"
         },
         {
           "id": "pwmservo_multi_servo",
@@ -11229,7 +12790,8 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const angle1 = generator.valueToCode(block, 'ANGLE1', Arduino.ORDER_ATOMIC) || '90';\r\n  const angle2 = generator.valueToC...",
-          "xmlExample": "<block type=\"pwmservo_multi_servo\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE3\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE4\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_multi_servo\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE3\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ANGLE4\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 pwmservo_set 로 합침"
         },
         {
           "id": "pwmservo_led_brightness",
@@ -11255,7 +12817,70 @@
             }
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const channel = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_ATOMIC) || '0';\r\n  const brightness = generator.val...",
-          "xmlExample": "<block type=\"pwmservo_led_brightness\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"pwmservo_led_brightness\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "모터 단순화(2026-12-03) — 서보 드라이버를 서보 전용으로(LED·PWM 숫자 블록은 숨김)"
+        },
+        {
+          "id": "pwmservo_config",
+          "label_ko": "🎛️ 서보 드라이버(PCA9685) 주소 %1",
+          "label_en": "🎛️ Servo driver (PCA9685) address %1",
+          "description": "드라이버의 I2C 주소가 0x40 이 아닐 때만 필요합니다. setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Only needed if the driver's I2C address is not 0x40. It can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "ADDR",
+              "type": "field_dropdown",
+              "options": [
+                "0x40",
+                "0x41",
+                "0x42",
+                "0x43",
+                "0x44",
+                "0x45",
+                "0x46",
+                "0x47"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._msServoDriver(block, generator);\r\n  return '';",
+          "xmlExample": "<block type=\"pwmservo_config\"><field name=\"ADDR\">0x40</field></block>",
+          "dependency": {
+            "requires_setup": "pwmservo_setup",
+            "setup_description": "I2C 연결로 16채널 PWM 서보 드라이버를 설정합니다."
+          }
+        },
+        {
+          "id": "pwmservo_set",
+          "label_ko": "서보 드라이버 채널 %1 %2 %3 °",
+          "description": "그 채널(보드에 적힌 0~15)의 서보를 각도(0~180°)로 돌리거나 펄스를 µs 로 보냅니다. 힘 빼기 = 그 채널의 신호를 끕니다. 드라이버는 스스로 시작합니다(50 Hz).",
+          "description_en": "Turns the servo on that channel (0–15, as printed on the board) to an angle (0–180°) or sends a pulse width in µs. Release = stop the signal on that channel. Starts the driver by itself (50 Hz).",
+          "inputs": [
+            {
+              "name": "CHANNEL",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE",
+                "PULSE",
+                "RELEASE"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var d = Arduino._msServoDriver(block, generator), act = block.getFieldValue('ACTION');\r\n  var ch = generator.valueToCode(block, 'CHANNEL', Arduino.ORDER_NONE) || '0';\r\n  if (act === 'RELEASE') return ...",
+          "xmlExample": "<block type=\"pwmservo_set\"><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "pwmservo_setup",
+            "setup_description": "I2C 연결로 16채널 PWM 서보 드라이버를 설정합니다."
+          }
         },
         {
           "id": "motor_flag",
@@ -11735,7 +13360,8 @@
           "dependency": {
             "requires_setup": "servo_setup",
             "setup_description": "Initialize servo on specified pin."
-          }
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_set 로 합침"
         },
         {
           "id": "servo_read",
@@ -11761,6 +13387,37 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"servo_read\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "servo_setup",
+            "setup_description": "Initialize servo on specified pin."
+          },
+          "deprecated": "모터 단순화(2026-12-03) — 새 블록 servo_get 로 합침"
+        },
+        {
+          "id": "servo_get",
+          "label_ko": "🔄 서보 핀 %1 %2",
+          "label_en": "🔄 Servo pin %1 %2",
+          "description": "그 핀의 서보에 마지막으로 보낸 각도·펄스, 또는 연결돼 있으면 1(힘을 빼면 0). 서보의 실제 위치를 재는 것은 아닙니다.",
+          "description_en": "The last angle or pulse sent to the servo on that pin, or 1 if it is connected (0 after release). It does not measure where the servo really is.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE",
+                "PULSE",
+                "ATTACHED"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var s = Arduino._msServo(block, generator);\r\n  var w = { ANGLE: 0, PULSE: 1, ATTACHED: 2 }[block.getFieldValue('WHAT')] || 0;\r\n  return [s + '.value(' + w + ')', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"servo_get\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"WHAT\">ANGLE</field></block>",
           "dependency": {
             "requires_setup": "servo_setup",
             "setup_description": "Initialize servo on specified pin."
