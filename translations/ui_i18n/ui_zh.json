@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "随机单灯闪烁",
   "BKY_NEO_EFFECT_TIP": "播放灯光效果：依次点亮或熄灭、单个灯移动（→ ← 往返）、随机逐个点亮或熄灭、随机闪烁。速度是每一步等待的时间（毫秒），次数是重复次数。会等到效果结束。",
   "BKY_NEOX_PINS": "💡 NeoPixel 引脚 %1 LED %2 个 类型 %3",
-  "BKY_NEOX_PINS_TIP": "告诉电路 NeoPixel 接在哪个引脚以及有几个 LED。只需要一次，放在 setup 或 loop 里都可以。大多数灯环和灯带是 RGB 类型（如果颜色不对，就换一种类型）。",
+  "BKY_NEOX_PINS_TIP": "告诉电路 NeoPixel 接在哪个引脚以及有几个 LED。只需要一次，放在 setup 或 loop 里都可以。大多数灯环和灯带是 GRB 类型（如果颜色不对，就换一种类型）。",
   "BKY_NEOX_LED": "💡 NeoPixel 第 %1 个 LED 颜色 %2",
   "BKY_NEOX_LED_TIP": "用选好的颜色点亮一个 LED（1 = 第一个 LED）。马上就会显示。选黑色就只关掉这个 LED。",
   "BKY_NEOX_ALL": "💡 NeoPixel 所有 LED %1",

@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Một đèn ngẫu nhiên nhấp nháy",
   "BKY_NEO_EFFECT_TIP": "Phát hiệu ứng ánh sáng: bật hoặc tắt từng đèn một, một đèn di chuyển (→ ← đi lại), bật hoặc tắt ngẫu nhiên, hoặc nhấp nháy ngẫu nhiên. Tốc độ là thời gian chờ mỗi bước (ms), Số lần là số lần lặp lại. Chờ đến khi hiệu ứng kết thúc.",
   "BKY_NEOX_PINS": "💡 NeoPixel chân %1 LED %2 loại %3",
-  "BKY_NEOX_PINS_TIP": "Cho biết chân và số LED. Chỉ cần một lần, đặt trong setup hoặc loop đều được. Hầu hết vòng và dải là loại RGB (nếu màu ra sai, hãy chọn loại khác).",
+  "BKY_NEOX_PINS_TIP": "Cho biết chân và số LED. Chỉ cần một lần, đặt trong setup hoặc loop đều được. Hầu hết vòng và dải là loại GRB (nếu màu ra sai, hãy chọn loại khác).",
   "BKY_NEOX_LED": "💡 NeoPixel LED số %1 màu %2",
   "BKY_NEOX_LED_TIP": "Bật một LED (1 = LED đầu tiên) bằng một màu. Hiện ra ngay. Chọn màu đen để tắt riêng LED đó.",
   "BKY_NEOX_ALL": "💡 NeoPixel tất cả LED %1",

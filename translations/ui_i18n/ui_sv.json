@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Slumpmässig lysdiod blinkar",
   "BKY_NEO_EFFECT_TIP": "Spelar en ljuseffekt: tänd eller släck en i taget, ett rörligt ljus (→ ← fram och tillbaka), slumpmässig tändning eller släckning, eller slumpmässig blinkning. Hastighet är väntetiden per steg (ms), Gånger är antal upprepningar. Väntar tills effekten är klar.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 typ %3",
-  "BKY_NEOX_PINS_TIP": "Anger vilken pin och hur många LED som finns. Behövs bara en gång och kan ligga i setup eller loop. De flesta ringar och list är typ RGB (blir färgerna fel, välj en annan typ).",
+  "BKY_NEOX_PINS_TIP": "Anger vilken pin och hur många LED som finns. Behövs bara en gång och kan ligga i setup eller loop. De flesta ringar och list är typ GRB (blir färgerna fel, välj en annan typ).",
   "BKY_NEOX_LED": "💡 NeoPixel LED %1 färg %2",
   "BKY_NEOX_LED_TIP": "Tänder en LED (1 = första LED) i en färg. Syns direkt. Välj svart för att släcka just den LED.",
   "BKY_NEOX_ALL": "💡 NeoPixel alla LED %1",

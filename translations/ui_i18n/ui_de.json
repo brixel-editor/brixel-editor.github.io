@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Zufällige LED blinkt",
   "BKY_NEO_EFFECT_TIP": "Spielt einen Lichteffekt ab: nacheinander ein- oder ausschalten, ein wanderndes Licht (→ ← hin und her), zufällig ein- oder ausschalten oder zufälliges Funkeln. Tempo ist die Wartezeit pro Schritt (ms), Mal ist die Anzahl der Wiederholungen. Wartet, bis der Effekt beendet ist.",
   "BKY_NEOX_PINS": "💡 NeoPixel Pin %1 LED-Anzahl %2 Typ %3",
-  "BKY_NEOX_PINS_TIP": "Sagt, an welchem Pin die NeoPixel stecken und wie viele LED es sind. Wird nur einmal gebraucht und kann in setup oder loop stehen. Die meisten Ringe und Streifen haben den Typ RGB (kommen die Farben falsch heraus, wähle einen anderen Typ).",
+  "BKY_NEOX_PINS_TIP": "Sagt, an welchem Pin die NeoPixel stecken und wie viele LED es sind. Wird nur einmal gebraucht und kann in setup oder loop stehen. Die meisten Ringe und Streifen haben den Typ GRB (kommen die Farben falsch heraus, wähle einen anderen Typ).",
   "BKY_NEOX_LED": "💡 NeoPixel LED Nr. %1 Farbe %2",
   "BKY_NEOX_LED_TIP": "Schaltet eine LED in einer Farbe an (1 = erste LED). Zeigt sich sofort. Wähle Schwarz, um nur diese LED auszuschalten.",
   "BKY_NEOX_ALL": "💡 NeoPixel alle LED %1",

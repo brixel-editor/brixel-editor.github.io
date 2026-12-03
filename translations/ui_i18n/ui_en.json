@@ -2319,7 +2319,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Random one blinks",
   "BKY_NEO_EFFECT_TIP": "Plays a light effect: light up or turn off one by one, one light moving (→ ← back and forth), random on/off, or a random sparkle. Speed is the wait per step (ms); Times is how many times to repeat. Waits until the effect finishes.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LEDs %2 type %3",
-  "BKY_NEOX_PINS_TIP": "Tells the pin and the number of LEDs. Needed once; it can go in setup or loop. The type is RGB by default (if the colors come out wrong, pick another type).",
+  "BKY_NEOX_PINS_TIP": "Tells the pin and the number of LEDs. Needed once; it can go in setup or loop. Most rings and strips are type GRB (if the colors come out wrong, pick another type).",
   "BKY_NEOX_LED": "💡 NeoPixel LED %1 color %2",
   "BKY_NEOX_LED_TIP": "Lights one LED (1 = first LED) in a color. Shows right away. Pick black to turn just that LED off.",
   "BKY_NEOX_ALL": "💡 NeoPixel all LEDs %1",

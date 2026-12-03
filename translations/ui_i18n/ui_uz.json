@@ -2109,7 +2109,7 @@
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Tasodifiy bitta LED miltillaydi",
   "BKY_NEO_EFFECT_TIP": "Yorug'lik effektini ijro etadi: birma-bir yoqish yoki o'chirish, harakatlanuvchi bitta chiroq (→ ← borib-kelish), tasodifiy yoqish yoki o'chirish yoki tasodifiy miltillash. Tezlik — har bir qadam uchun kutish vaqti (ms), Marta — takrorlash soni. Effekt tugaguncha kutadi.",
   "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 turi %3",
-  "BKY_NEOX_PINS_TIP": "Pin va LED sonini aytadi. Bir marta kerak, setup yoki loop ichida bo'lishi mumkin. Ko'pchilik halqa va lentalar RGB turida (ranglar noto'g'ri chiqsa, boshqa turni tanlang).",
+  "BKY_NEOX_PINS_TIP": "Pin va LED sonini aytadi. Bir marta kerak, setup yoki loop ichida bo'lishi mumkin. Ko'pchilik halqa va lentalar GRB turida (ranglar noto'g'ri chiqsa, boshqa turni tanlang).",
   "BKY_NEOX_LED": "💡 NeoPixel %1-LED rang %2",
   "BKY_NEOX_LED_TIP": "Bitta LED'ni (1 = birinchi LED) tanlangan rangda yoqadi. Darrov ko'rinadi. Faqat shu LED'ni o'chirish uchun qora rangni tanlang.",
   "BKY_NEOX_ALL": "💡 NeoPixel barcha LED %1",
