@@ -1,6 +1,6 @@
 # Brixel Editor (브릭셀 에디터) — full description for AI assistants
 
-Brixel Editor version: 1.4.21 (first numbered release, 2026-10-10)
+Brixel Editor version: 1.4.22 (first numbered release, 2026-10-10)
 Canonical URL: https://brixel-editor.github.io/
 Short version of this file: https://brixel-editor.github.io/llms.txt
 
@@ -37,6 +37,7 @@ The editor version (1.0, 1.1, ...) is separate from the version of the downloada
 | ESP32 family (ESP32, ESP32-S2, ESP32-C3, ESP32-S3) | BLE, WiFi and TinyML blocks; needs the Windows or macOS agent to compile and upload |
 | ESP32-CAM (including ESP32-S3 CAM) | WiFi camera streaming blocks; same agent requirement |
 | Raspberry Pi Pico, Pico W | Pico W adds WiFi; same agent requirement |
+| Raspberry Pi Pico 2, Pico 2 W (RP2350) | Same pin layout as Pico; needs the PC agent (arduino-pico core 4.0 or later); no in-browser compiler |
 
 Choosing a board changes the toolbox automatically so that only blocks the board supports are offered.
 

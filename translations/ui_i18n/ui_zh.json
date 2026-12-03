@@ -1925,6 +1925,8 @@
   "boardNano": "Arduino Nano",
   "boardPico": "Raspberry Pi Pico",
   "boardPicow": "Raspberry Pi Pico W",
+  "boardPico2": "Raspberry Pi Pico 2",
+  "boardPico2w": "Raspberry Pi Pico 2 W",
   "boardGroupMicrobit_label": "🟦 BBC micro:bit",
   "boardMicrobitV2": "BBC micro:bit V2",
   "boardUno": "Arduino Uno",

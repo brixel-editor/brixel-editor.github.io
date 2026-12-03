@@ -199,6 +199,25 @@
       "wifi": true,
       "bluetooth": true,
       "note": "Pico와 동일 핀배열. WiFi/BLE 추가. 내장 LED는 GPIO25 대신 CYW43439의 GPIO를 사용."
+    },
+    "pico2": {
+      "name": "Raspberry Pi Pico 2",
+      "mcu": "RP2350",
+      "voltage": "3.3V",
+      "clock": "150MHz (듀얼코어 Cortex-M33)",
+      "flash": "4MB",
+      "sram": "520KB",
+      "digital_pins": 26,
+      "analog_pins": 3,
+      "note": "Pico와 동일 핀배열(GP26~28 = ADC). 플래시 4MB·SRAM 520KB. arduino-pico 4.0 이상 필요."
+    },
+    "pico2w": {
+      "name": "Raspberry Pi Pico 2 W",
+      "mcu": "RP2350 + CYW43439",
+      "voltage": "3.3V",
+      "wifi": true,
+      "bluetooth": true,
+      "note": "Pico 2와 동일 핀배열. WiFi/BLE 추가. 내장 LED는 CYW43439의 GPIO를 사용."
     }
   }
 }

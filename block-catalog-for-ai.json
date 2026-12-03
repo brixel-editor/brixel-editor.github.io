@@ -1,12 +1,12 @@
 {
-  "version": "3.24.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 754종 기준 — categories = AI 가 쓸 수 있는 블록(491)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
-  "generated_at": "2026-12-03",
+  "version": "3.25.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-04 재생성(웹 에디터 1.4): 등록 블록 774종 기준 — categories = AI 가 쓸 수 있는 블록(511)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "generated_at": "2026-12-04",
   "editor_version": "1.4",
-  "totalBlocks": 754,
-  "totalUsableBlocks": 491,
+  "totalBlocks": 774,
+  "totalUsableBlocks": 511,
   "totalDeprecatedBlocks": 228,
-  "totalCategories": 27,
+  "totalCategories": 28,
   "nav_structure": [
     {
       "group": "software",
@@ -7716,7 +7716,8 @@
           "description": "Weight in grams from the I2C weight module (address 0x63). No setup block needed. Gives -1 if the module does not answer. To zero it, empty the plate and switch the module off and on, or press its zero button.",
           "output": "Number",
           "codePattern": "Arduino._i2cWeightDeclare(generator, null);           // 주소 0x63(설정 블록이 있으면 그 주소)\r\n  return ['readI2CWeight()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"i2c_weight_get\"/>"
+          "xmlExample": "<block type=\"i2c_weight_get\"/>",
+          "label_en": "I2C weight (g)"
         },
         {
           "id": "rotary_setup",
@@ -9700,7 +9701,8 @@
           "dependency": {
             "requires_setup": "bmp280_setup",
             "setup_description": "Setup BMP280 pressure and altitude sensor."
-          }
+          },
+          "description_en": "Pressure, temperature or height from the BMP280. No setup block needed (address 0x76 or 0x77 is found automatically). Altitude is from sea level (1013.25 hPa) until you calibrate it with the block below; height change is 0 m where it was first measured. Without a sensor, pressure gives -1 and the others keep their last value."
         },
         {
           "id": "bmp280_cal",
@@ -9756,7 +9758,7 @@
         },
         {
           "id": "vl53l0x_get",
-          "label_ko": "VL53L0X distance %1",
+          "label_ko": "📏 VL53L0X 거리 %1",
           "description": "Distance to the object in front, measured by laser (about 30 to 2000 mm). No setup block needed. Gives 2000 mm when nothing is in range and -1 when the sensor does not answer. It shares address 0x29 with the TCS34725 color sensor, so the two cannot be used together.",
           "inputs": [
             {
@@ -9774,7 +9776,8 @@
           "dependency": {
             "requires_setup": "vl53l0x_setup",
             "setup_description": "Wire.begin(); vl53.begin(address); (예: 0x29)"
-          }
+          },
+          "label_en": "📏 VL53L0X distance %1"
         },
         {
           "id": "vl53l0x_cal",
@@ -9804,7 +9807,7 @@
         },
         {
           "id": "ds1307_get",
-          "label_ko": "clock %1",
+          "label_ko": "🕐 시계 %1",
           "description": "Date and time from the DS1307 clock. No setup block needed: it is set once to this computer's time when you upload, then keeps running on its battery (switching off and on does not reset it; it can be a few tens of seconds behind because of compiling and uploading). Text items are padded like 09:05:07. Without a clock, numbers give -1.",
           "inputs": [
             {
@@ -9830,11 +9833,12 @@
           "dependency": {
             "requires_setup": "ds1307_setup",
             "setup_description": "DS1307 실시간 시계 모듈을 초기화합니다."
-          }
+          },
+          "label_en": "🕐 clock %1"
         },
         {
           "id": "color_sensor_get",
-          "label_ko": "color sensor %1",
+          "label_ko": "🎨 컬러 센서 %1",
           "description": "Color seen by the TCS34725. No setup block needed (it starts the first time it is read and measures every 0.15 s). Red, green and blue are each color's share of the light (0–255, not brightness); hue is the color angle (0–360) and saturation how strong the color is. Without a sensor it gives -1.",
           "inputs": [
             {
@@ -9851,11 +9855,12 @@
           ],
           "output": "Number",
           "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"color_sensor_get\"/>"
+          "xmlExample": "<block type=\"color_sensor_get\"/>",
+          "label_en": "🎨 color sensor %1"
         },
         {
           "id": "color_sensor_is",
-          "label_ko": "color sensor sees %1 ?",
+          "label_ko": "🎨 컬러 센서 색이 %1 인가?",
           "description": "True when the hue is in that color's range: red 315–45°, yellow 45–75°, green 75–165°, cyan 165–195°, blue 195–285°, magenta 285–315°. Pure white or gray (saturation 0) is no color. False without a sensor.",
           "inputs": [
             {
@@ -9873,7 +9878,8 @@
           ],
           "output": "Boolean",
           "codePattern": "const obj = Arduino._sbObj(generator, 'color');\r\n  const c = { RED: 'RED', YELLOW: 'YELLOW', GREEN: 'GREEN', CYAN: 'CYAN', BLUE: 'BLUE', MAGENTA: 'MAGENTA' }[block.getFieldValue('COLOR')] || 'RED';\r\n ...",
-          "xmlExample": "<block type=\"color_sensor_is\"/>"
+          "xmlExample": "<block type=\"color_sensor_is\"/>",
+          "label_en": "🎨 color sensor sees %1?"
         },
         {
           "id": "color_sensor_cal",
@@ -9899,7 +9905,7 @@
         },
         {
           "id": "sgp30_get",
-          "label_ko": "SGP30 air quality %1",
+          "label_ko": "🌬️ SGP30 공기질 %1",
           "description": "eCO2 or TVOC from the SGP30. No setup block needed: it measures once per second by itself. For about 15 seconds after power-on it gives 400 ppm and 0 ppb (warming up). Its baseline is saved on the board after 12 hours of running and used again next time. Without a sensor it gives -1.",
           "inputs": [
             {
@@ -9917,11 +9923,12 @@
           "dependency": {
             "requires_setup": "sgp30_setup",
             "setup_description": "Setup SGP30 air quality sensor."
-          }
+          },
+          "label_en": "🌬️ SGP30 air quality %1"
         },
         {
           "id": "bx_mpu_get",
-          "label_ko": "gyro sensor %1",
+          "label_ko": "🎯 자이로 센서 %1",
           "description": "Tilt, acceleration or rotation from the MPU6050. No setup or update block needed: it measures every time it is read. The first read zeroes the gyro for about 0.5 s — keep the sensor still. Turn angle Z slowly drifts over time. Address 0x68 or 0x69 is found automatically. Without a sensor it keeps its last value.",
           "inputs": [
             {
@@ -9943,7 +9950,8 @@
           ],
           "output": "Number",
           "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"bx_mpu_get\"/>"
+          "xmlExample": "<block type=\"bx_mpu_get\"/>",
+          "label_en": "🎯 gyro sensor %1"
         },
         {
           "id": "bx_mpu_cal",
@@ -9969,7 +9977,7 @@
         },
         {
           "id": "bx_buzzer_config",
-          "label_ko": "Buzzer pin %1 tempo %2 BPM",
+          "label_ko": "🔔 부저 핀 %1 빠르기 %2 BPM",
           "description": "Write the board pin the buzzer's S pin is plugged into, and the tempo (beats per minute — 120 is normal; bigger = faster). Needed once; it can go in setup or loop.",
           "inputs": [
             {
@@ -9984,11 +9992,12 @@
             }
           ],
           "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || String(Arduino.outputDefaultPins(board).buzzer);\n  const bpm = generato...",
-          "xmlExample": "<block type=\"bx_buzzer_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"BPM\"><shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_buzzer_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"BPM\"><shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow></value></block>",
+          "label_en": "🔔 Buzzer pin %1 tempo %2 BPM"
         },
         {
           "id": "bx_buzzer_play",
-          "label_ko": "Buzzer play %1 for %2",
+          "label_ko": "🔔 부저 %1 %2 연주",
           "description": "Plays one note (from C4 to C6, two octaves) and waits until it ends. A quarter note = one beat at the tempo of the buzzer pin block. Rest = silence for that long. Use a passive buzzer (one that can play different notes).",
           "inputs": [
             {
@@ -10038,11 +10047,13 @@
             }
           ],
           "codePattern": "const obj = Arduino._buzzerObj(generator);\n  const note = /^\\d+$/.test(block.getFieldValue('NOTE')) ? block.getFieldValue('NOTE') : '262';\n  const beat = /^[\\d.]+$/.test(block.getFieldValue('BEAT')) ?...",
-          "xmlExample": "<block type=\"bx_buzzer_play\"><field name=\"NOTE\">262</field><field name=\"BEAT\">1</field></block>"
+          "xmlExample": "<block type=\"bx_buzzer_play\"><field name=\"NOTE\">262</field><field name=\"BEAT\">1</field></block>",
+          "label_en": "🔔 Buzzer play %1 for %2",
+          "description_en": "Plays one note (from C4 to C6, two octaves) and waits until it ends. A quarter note = one beat at the tempo of the buzzer pin block. Rest = silence for that long. The same note twice in a row sounds as two notes. Use a passive buzzer (one that can play different notes)."
         },
         {
           "id": "bx_sd_config",
-          "label_ko": "SD card pins SI %1 SO %2 SCK %3 CS %4",
+          "label_ko": "💾 SD 카드 핀 SI %1 SO %2 SCK %3 CS %4",
           "description": "Write the board pins where the module's SI, SO, SCK and CS pins are plugged in (the names printed on the module). The board's SPI header has the same order, so one 6-pin cable fits. On Uno/Nano (SI 11, SO 12, SCK 13), Mega (51, 50, 52) and micro:bit (15, 14, 13) only CS can be another pin. Needed once; it can go in setup or loop. Without a card the program does not stop.",
           "inputs": [
             {
@@ -10067,11 +10078,12 @@
             }
           ],
           "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const dp = Arduino.outputDefaultPins(board).sd;\n  const v = ['SI', 'SO', 'SCK', 'CS'].map(function (n, i) { return generator.valueToCode(block, ...",
-          "xmlExample": "<block type=\"bx_sd_config\"><value name=\"SI\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"SO\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"SCK\"><shadow type=\"math_number\"><field name=\"NUM\">13</field></shadow></value><value name=\"CS\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_sd_config\"><value name=\"SI\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"SO\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"SCK\"><shadow type=\"math_number\"><field name=\"NUM\">13</field></shadow></value><value name=\"CS\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value></block>",
+          "label_en": "💾 SD card pins SI %1 SO %2 SCK %3 CS %4"
         },
         {
           "id": "bx_sd_write",
-          "label_ko": "SD file %1 add line %2",
+          "label_ko": "💾 SD 파일 %1 에 %2 한 줄 쓰기",
           "description": "Adds one line at the end of the file (the file is made if it does not exist). The block opens and closes the file by itself, so the lines stay on the card even if the power is cut. Tip: join values with a comma (temperature,humidity) to open the file in a spreadsheet. Without a card nothing is written; the card is looked for again every 10 seconds.",
           "inputs": [
             {
@@ -10088,11 +10100,12 @@
             }
           ],
           "codePattern": "const obj = Arduino._sdObj(generator);\n  const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_NONE) || '\"\"';\n  return obj + '.writeLine(' + Arduino._sdFile(block, generator) + ', String(' +...",
-          "xmlExample": "<block type=\"bx_sd_write\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">hello</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_sd_write\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">hello</field></shadow></value></block>",
+          "label_en": "💾 SD file %1 add line %2"
         },
         {
           "id": "bx_sd_get",
-          "label_ko": "SD file %1 %2",
+          "label_ko": "💾 SD 파일 %1 의 %2",
           "description": "Reads from the file. Content = the first 200 letters; last line = the newest line written (handy for logs). If the file does not exist: text is empty and numbers are 0. Without a card: numbers are -1.",
           "inputs": [
             {
@@ -10116,11 +10129,12 @@
           ],
           "output": "String",
           "codePattern": "const obj = Arduino._sdObj(generator);\n  const m = { CONTENT: 'content', LAST: 'lastLine', LINES: 'lines', SIZE: 'size' }[block.getFieldValue('WHAT')] || 'content';\n  return [obj + '.' + m + '(' + Ard...",
-          "xmlExample": "<block type=\"bx_sd_get\"><field name=\"WHAT\">LAST</field><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_sd_get\"><field name=\"WHAT\">LAST</field><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>",
+          "label_en": "💾 SD file %1 %2"
         },
         {
           "id": "bx_sd_exists",
-          "label_ko": "SD file %1 exists?",
+          "label_ko": "💾 SD 파일 %1 이 있는가?",
           "description": "True if the file (or folder) is on the card. False if it is not there or there is no card.",
           "inputs": [
             {
@@ -10134,7 +10148,8 @@
           ],
           "output": "Boolean",
           "codePattern": "const obj = Arduino._sdObj(generator);\n  return [obj + '.exists(' + Arduino._sdFile(block, generator) + ')', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"bx_sd_exists\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_sd_exists\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>",
+          "label_en": "💾 SD file %1 exists?"
         },
         {
           "id": "bx_sd_do",
@@ -10164,7 +10179,7 @@
         },
         {
           "id": "bx_mp3_config",
-          "label_ko": "MP3 pins TX %1 RX %2",
+          "label_ko": "🎵 MP3 핀 TX %1 RX %2",
           "description": "Write the board pin numbers where the module's TX and RX pins are plugged in (the names printed on the module). The block crosses TX/RX for you. Needed once; it can go in setup or loop. It does not change the serial monitor speed.",
           "inputs": [
             {
@@ -10179,11 +10194,12 @@
             }
           ],
           "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, 'mp3');\n  Arduino._mp3Obj(generator);\n  // 칸 = 모듈 글자(TX · RX) — 모듈 TX 가 꽂힌 핀 = 보드가 받는 핀(rx)\n  Arduino._serConfig(generator, block, 'mp3', Ar...",
-          "xmlExample": "<block type=\"bx_mp3_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_mp3_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "label_en": "🎵 MP3 pins TX %1 RX %2"
         },
         {
           "id": "bx_mp3_play",
-          "label_ko": "MP3 play track %1",
+          "label_ko": "🎵 MP3 %1 번 곡 재생",
           "description": "Plays a song on the microSD card. Track number = the order the files were copied to the card (name them 0001.mp3, 0002.mp3 … and copy them in order). It does not wait for the song to end.",
           "inputs": [
             {
@@ -10193,7 +10209,8 @@
             }
           ],
           "codePattern": "const obj = Arduino._mp3Obj(generator);\n  const track = generator.valueToCode(block, 'TRACK', Arduino.ORDER_NONE) || '1';\n  return obj + '.play(' + track + ');\\n';",
-          "xmlExample": "<block type=\"bx_mp3_play\"><value name=\"TRACK\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+          "xmlExample": "<block type=\"bx_mp3_play\"><value name=\"TRACK\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "label_en": "🎵 MP3 play track %1"
         },
         {
           "id": "bx_mp3_do",
@@ -10223,7 +10240,7 @@
         },
         {
           "id": "apds9960_get",
-          "label_ko": "gesture sensor %1",
+          "label_ko": "👋 제스처 센서 %1",
           "description": "Closeness of a hand (0 far – 255 very close), brightness or color light from the APDS9960. No setup block needed: the needed functions turn on by themselves. Without a sensor it gives -1.",
           "inputs": [
             {
@@ -10244,11 +10261,12 @@
           "dependency": {
             "requires_setup": "apds9960_setup",
             "setup_description": "APDS9960 제스처/근접/조도 센서를 초기화합니다."
-          }
+          },
+          "label_en": "👋 gesture sensor %1"
         },
         {
           "id": "apds9960_gesture",
-          "label_ko": "gesture sensor: swiped %1 ?",
+          "label_ko": "👋 제스처 센서 %1 손짓을 했는가?",
           "description": "True once when a hand swipe in that direction was seen. A swipe is remembered for 1 s and only the block for its direction takes it, so you can check up, down, left and right one after another. Reading a swipe waits while the hand passes. False without a sensor.",
           "inputs": [
             {
@@ -10270,11 +10288,12 @@
           "dependency": {
             "requires_setup": "apds9960_setup",
             "setup_description": "APDS9960 제스처/근접/조도 센서를 초기화합니다."
-          }
+          },
+          "label_en": "👋 gesture sensor: swiped %1?"
         },
         {
           "id": "max30105_get",
-          "label_ko": "heart sensor %1",
+          "label_ko": "❤️ 심박 센서 %1",
           "description": "Heart rate or SpO2 from the MAX30102/MAX30105 with a finger on it. No setup block needed. It processes every sample the sensor stored, so keep waits in the loop under 0.5 s. SpO2 is calculated from the pulse (needs 4 s, then updates every second) and does not fit on UNO or Nano. 0 without a finger, -1 without a sensor. Not a medical device.",
           "inputs": [
             {
@@ -10291,11 +10310,12 @@
           ],
           "output": "Number",
           "codePattern": "const what = block.getFieldValue('WHAT');\r\n  Arduino._sbHeart(generator, what === 'SPO2');\r\n  const fn = { BPM: 'bpm', SPO2: 'spo2', TEMP_C: 'celsius', RED: 'red', IR: 'ir' }[what] || 'bpm';\r\n  return...",
-          "xmlExample": "<block type=\"max30105_get\"/>"
+          "xmlExample": "<block type=\"max30105_get\"/>",
+          "label_en": "❤️ heart sensor %1"
         },
         {
           "id": "max30105_sense",
-          "label_ko": "heart sensor %1",
+          "label_ko": "❤️ 심박 센서 %1",
           "description": "Finger on sensor: true while a finger covers it. Beat just now: true once for each heartbeat. False without a sensor.",
           "inputs": [
             {
@@ -10309,11 +10329,12 @@
           ],
           "output": "Boolean",
           "codePattern": "Arduino._sbHeart(generator, false);\r\n  return ['heartSensor.' + (block.getFieldValue('WHAT') === 'BEAT' ? 'beat' : 'finger') + '()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"max30105_sense\"/>"
+          "xmlExample": "<block type=\"max30105_sense\"/>",
+          "label_en": "❤️ heart sensor %1"
         },
         {
           "id": "geekservo_drive",
-          "label_ko": "Geek Servo two wheels %1 %2 left pin %3 speed %4 % right pin %5 speed %6 %",
+          "label_ko": "🚗 긱서보 두 바퀴 %1 %2 왼쪽 핀 %3 속도 %4 % 오른쪽 핀 %5 속도 %6 %",
           "description": "Drives a two-wheel car with two Geek Servos at once (green Geek Servo DC, or the blue-and-white 5 kg Geek Servo in wheel mode). Give the left and right wheels different speeds to drive straight or in a curve. It keeps moving until you choose stop.",
           "inputs": [
             {
@@ -10361,11 +10382,12 @@
           "dependency": {
             "requires_setup": "geekservo_setup",
             "setup_description": "Initialize GeekServo on pin (angle: 500-2500μs, motor: 3000-5000μs)"
-          }
+          },
+          "label_en": "🚗 Geek Servo two wheels %1 %2 left pin %3 speed %4 % right pin %5 speed %6 %"
         },
         {
           "id": "dcmotor_config",
-          "label_ko": "DC fan motor %1 pins INA %2 INB %3",
+          "label_ko": "⚡ DC 팬 모터 %1 번 핀 INA %2 INB %3",
           "description": "Tells which pins DC fan motor number 1, 2 … (L9110 module) is on — INA and INB as printed on the module. Needed once for each motor; it can go in setup or loop.",
           "inputs": [
             {
@@ -10389,7 +10411,8 @@
           "dependency": {
             "requires_setup": "dcmotor_setup",
             "setup_description": "Setup DC motor with L9110 driver."
-          }
+          },
+          "label_en": "⚡ DC fan motor %1 pins INA %2 INB %3"
         },
         {
           "id": "dcmotor_set",
@@ -10426,7 +10449,7 @@
         },
         {
           "id": "pca9685_dcmotor_config",
-          "label_ko": "DC motor driver (I2C) address %1",
+          "label_ko": "🚗 DC 모터 드라이버(I2C) 주소 %1",
           "description": "Only needed if the driver's I2C address is not 0x40. It can go in setup or loop.",
           "inputs": [
             {
@@ -10445,7 +10468,8 @@
             }
           ],
           "codePattern": "Arduino._mdDriver(block, generator);\r\n  return '';",
-          "xmlExample": "<block type=\"pca9685_dcmotor_config\"><field name=\"ADDR\">0x40</field></block>"
+          "xmlExample": "<block type=\"pca9685_dcmotor_config\"><field name=\"ADDR\">0x40</field></block>",
+          "label_en": "🚗 DC motor driver (I2C) address %1"
         },
         {
           "id": "pca9685_dcmotor_set",
@@ -10693,6 +10717,166 @@
             "requires_setup": "n20_setup",
             "setup_description": "N20 엔코더 모터를 설정합니다."
           }
+        },
+        {
+          "id": "stepper_config",
+          "label_ko": "🔩 스텝 모터 %1 번 %2 DIR %3 STEP %4 1회전 %5 스텝 IN1 %6 IN2 %7 IN3 %8 IN4 %9",
+          "description": "스텝 모터 1, 2 … 번이 어느 핀에 꽂혔는지 알려 줘요. A4988 드라이버 = 모듈에 적힌 DIR · STEP 핀과 모터 1회전 스텝 수(보통 200 — 마이크로스텝을 켰으면 400·800 …). 28BYJ-48 = ULN2003 보드의 IN1~IN4 를 글자 순서대로 꽂으면 돼요(코일 순서는 저절로 맞춰요 · 1회전 2048 스텝). 모터마다 한 번만 있으면 되고 setup·loop 어디에 둬도 돼요.",
+          "description_en": "Tells which pins stepper motor 1, 2 … is on. A4988 driver = the DIR and STEP pins printed on the module and the steps in one turn of the motor (usually 200 — 400, 800 … with microstepping). 28BYJ-48 = plug IN1–IN4 of the ULN2003 board in letter order (the coil order is fixed for you · 2048 steps per turn). Needed once for each motor; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "KIND",
+              "type": "field_dropdown",
+              "options": [
+                "A4988",
+                "28BYJ"
+              ]
+            },
+            {
+              "name": "DIR",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "STEP",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPR",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "IN1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "IN2",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "IN3",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "IN4",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var num = Arduino._stepNum(block), board = Arduino.selectedBoard || 'uno', dp = Arduino.stepperDefaultPins(board);\r\n  var byj = block.getFieldValue('KIND') === '28BYJ';\r\n  var v = function (n, d) { re...",
+          "xmlExample": "<block type=\"stepper_config\"><field name=\"NUM\">1</field><field name=\"KIND\">A4988</field><value name=\"DIR\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"STEP\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"SPR\"><shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow></value><value name=\"IN1\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"IN2\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"IN3\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"IN4\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>"
+        },
+        {
+          "id": "stepper_go",
+          "label_ko": "🔩 스텝 모터 %1 번 %2 %3 %4 속도 %5 rpm %6",
+          "label_en": "🔩 Stepper %1 %2 %3 %4 speed %5 rpm %6",
+          "description": "모터를 정한 만큼(도·회전·스텝) 돌리거나, 0 위치에서 센 자리로 보내요(마이너스 = 반대쪽). 부드럽게 출발하고 서요. 기다리기 = 도착할 때까지 이 블록에서 기다려요. 함께 움직이기 = 출발만 시키고 다음 블록으로 — 모터 여러 대를 같이 돌릴 때 써요(기다리기 블록 동안에도 계속 돌아요). 28BYJ-48 은 15 rpm 쯤까지만 돌아요.",
+          "description_en": "Turns the motor by an amount (degrees, turns or steps) or sends it to a position counted from 0 (minus = the other way). It starts and stops smoothly. And wait = this block waits until it arrives. Move together = it only starts the motor and goes on to the next block — use it to turn several motors at once (they keep turning during wait blocks too). A 28BYJ-48 only goes up to about 15 rpm.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "AMOUNT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "DEG",
+                "REV",
+                "STEP"
+              ]
+            },
+            {
+              "name": "MODE",
+              "type": "field_dropdown",
+              "options": [
+                "BY",
+                "TO"
+              ]
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "WAIT",
+              "type": "field_dropdown",
+              "options": [
+                "WAIT",
+                "TOGETHER"
+              ]
+            }
+          ],
+          "codePattern": "var s = Arduino._stepObj(block, generator);\r\n  var amt = generator.valueToCode(block, 'AMOUNT', Arduino.ORDER_NONE) || '90';\r\n  var rpm = generator.valueToCode(block, 'SPEED', Arduino.ORDER_NONE) || '...",
+          "xmlExample": "<block type=\"stepper_go\"><field name=\"NUM\">1</field><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value><field name=\"UNIT\">DEG</field><field name=\"MODE\">BY</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><field name=\"WAIT\">WAIT</field></block>"
+        },
+        {
+          "id": "stepper_do",
+          "label_ko": "🔩 스텝 모터 %1 번 %2",
+          "label_en": "🔩 Stepper %1 %2",
+          "description": "멈추기 = 그 자리에 바로 서요. 힘 빼기 = 코일 전기를 꺼서 손으로 돌릴 수 있고 28BYJ-48 이 데워지지 않아요(다음에 돌리면 다시 켜져요 · A4988 모듈은 EN 핀이 없어 힘이 빠지지 않아요). 지금 위치를 0 으로 = 여기부터 위치를 세요.",
+          "description_en": "Stop = stops right where it is. Release = turns the coils off so you can turn it by hand and a 28BYJ-48 does not get warm (the next move turns them on again · an A4988 module has no EN pin, so it keeps holding). Set position to 0 = positions are counted from here.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "STOP",
+                "RELEASE",
+                "ZERO"
+              ]
+            }
+          ],
+          "codePattern": "var s = Arduino._stepObj(block, generator);\r\n  return s + '.' + ({ STOP: 'stop', RELEASE: 'release', ZERO: 'zero' }[block.getFieldValue('ACTION')] || 'stop') + '();\\n';",
+          "xmlExample": "<block type=\"stepper_do\"><field name=\"NUM\">1</field><field name=\"ACTION\">STOP</field></block>"
+        },
+        {
+          "id": "stepper_get",
+          "label_ko": "🔩 스텝 모터 %1 번 %2",
+          "label_en": "🔩 Stepper %1 %2",
+          "description": "현재 위치 = 0 위치부터 돈 각도. 남은 거리 = 목표까지 남은 각도. 움직이는 중 = 돌고 있으면 1 — «함께 움직이기» 로 보낸 모터가 도착했는지 볼 때 써요.",
+          "description_en": "Position = the angle turned from position 0. Distance to go = the angle left to the target. Moving = 1 while it is turning — use it to see whether a motor started with «move together» has arrived.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "POS",
+                "LEFT",
+                "MOVING"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var s = Arduino._stepObj(block, generator);\r\n  return [s + '.' + ({ POS: 'positionDeg', LEFT: 'remainingDeg', MOVING: 'moving' }[block.getFieldValue('WHAT')] || 'positionDeg') + '()', Arduino.ORDER_FU...",
+          "xmlExample": "<block type=\"stepper_get\"><field name=\"NUM\">1</field><field name=\"WHAT\">POS</field></block>"
         }
       ]
     },
@@ -14198,8 +14382,8 @@
         },
         {
           "id": "servo_connect",
-          "label_ko": "⚙️서보 핀 %1 %2",
-          "label_en": "⚙️Servo Pin %1 %2",
+          "label_ko": "🔄 서보 핀 %1 %2",
+          "label_en": "🔄 Servo pin %1 %2",
           "description": "그 핀의 서보를 연결(각도를 붙잡음)하거나 분리(힘을 뺌)합니다.",
           "description_en": "Attaches the servo on the pin (it holds its angle) or detaches it (it goes limp).",
           "inputs": [
@@ -17866,6 +18050,472 @@
           "output": "String",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::deviceName()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"mbit_device_name\"/>"
+        }
+      ]
+    },
+    "TB_시리얼_서보_STS3215": {
+      "name": "시리얼 서보 (STS3215)",
+      "blocks": [
+        {
+          "id": "sts_bus",
+          "label_ko": "🔗 시리얼 서보 버스 TX %1 RX %2",
+          "label_en": "🔗 serial servo bus TX %1 RX %2",
+          "description": "없어도 돼요. 서보 보드의 TX·RX 에 꽂은 보드 핀을 적어요(1 Mbps). 우노·나노는 늘 1번(TX)·0번(RX), 메가는 18·19번(Serial1)이라 여기 핀은 무시돼요 — 우노·나노는 시리얼 모니터를 함께 쓸 수 없어요. 이 블록이 없으면 ESP32 TX 17 RX 16 · 피코 GP0 GP1 · 마이크로비트 P16 P15.",
+          "description_en": "Optional. Write the board pins wired to the servo board's TX and RX (1 Mbps). Uno/Nano always use pins 1 (TX) and 0 (RX) and Mega uses Serial1 (18, 19) — the pins here are ignored there, and the serial monitor cannot be used at the same time. Without this block: ESP32 TX 17 RX 16 · Pico GP0 GP1 · micro:bit P16 P15.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var tx = generator.valueToCode(block, 'TX_PIN', Arduino.ORDER_ATOMIC);\n  var rx = generator.valueToCode(block, 'RX_PIN', Arduino.ORDER_ATOMIC);\n  Arduino._stsBusDef(generator, block, tx, rx, true);\n  ...",
+          "xmlExample": "<block type=\"sts_bus\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_servo_set",
+          "label_ko": "🔗 서보 ID %1 %2 %3 ° 속도 %4 %",
+          "description": "STS3215 시리얼 서보 하나를 0~360° 각도(180 = 가운데)로 1~100 % 속도로 돌려요. 기다리지 않아요. 힘 빼기 = 서보가 풀려서 손으로 돌릴 수 있어요. 바퀴 모드였던 서보는 스스로 각도 모드로 바뀌어요.",
+          "description_en": "Turns one STS3215 serial servo to an angle 0–360° (180 = middle) at 1–100 % speed. It does not wait. Power off = the servo goes limp and can be turned by hand. If the servo was in wheel mode it is switched to angle mode by itself.",
+          "inputs": [
+            {
+              "name": "ID",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "GO",
+                "FREE"
+              ]
+            },
+            {
+              "name": "DEG",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var bus = Arduino._stsBus(generator, block);\n  var id = generator.valueToCode(block, 'ID', Arduino.ORDER_NONE) || '1';\n  if (block.getFieldValue('ACTION') === 'FREE') return bus + '.servoFree(' + id +...",
+          "xmlExample": "<block type=\"sts_servo_set\"><field name=\"ACTION\">GO</field><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"DEG\"><shadow type=\"math_number\"><field name=\"NUM\">180</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_servo_get",
+          "label_ko": "🔗 서보 ID %1 의 %2",
+          "label_en": "🔗 servo ID %1 %2",
+          "description": "시리얼 서보 하나의 값을 읽어요. -1 = 서보가 대답하지 않음(ID·전원·선을 확인하세요).",
+          "description_en": "Reads a value from one serial servo. -1 = the servo did not answer (check the ID, power and wires).",
+          "inputs": [
+            {
+              "name": "ID",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE",
+                "RPM",
+                "LOAD",
+                "VOLT",
+                "TEMP",
+                "MOVE"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var bus = Arduino._stsBus(generator, block);\n  var id = generator.valueToCode(block, 'ID', Arduino.ORDER_NONE) || '1';\n  return [bus + '.servoValue(' + id + ', ' + (Arduino._STS_VAL[block.getFieldValu...",
+          "xmlExample": "<block type=\"sts_servo_get\"><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><field name=\"WHAT\">ANGLE</field></block>"
+        },
+        {
+          "id": "sts_car_config",
+          "label_ko": "🚙 자동차 왼쪽 ID %1 %2 오른쪽 ID %3 %4 바퀴 %5 mm 간격 %6 mm",
+          "label_en": "🚙 car left ID %1 %2 right ID %3 %4 wheel %5 mm track %6 mm",
+          "description": "없어도 돼요. 이 블록이 없으면 브릭셀카 값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 지름 66.1 mm · 두 바퀴 사이 98.3 mm)을 써요. 전진인데 뒤로 가는 바퀴가 있으면 그 바퀴를 «반전» 으로 바꾸세요.",
+          "description_en": "Optional. Without this block the car uses the BrixelCar values: left ID 5, right ID 6, wheel 66.1 mm, track (distance between the wheels) 98.3 mm. If the car goes backward when told to go forward, set that wheel to 'reversed'.",
+          "inputs": [
+            {
+              "name": "ID_L",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "INV_L",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "INV"
+              ]
+            },
+            {
+              "name": "ID_R",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "INV_R",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "INV"
+              ]
+            },
+            {
+              "name": "DIA",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TRACK",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._stsBus(generator, block);\n  var v = function (n, d) { return generator.valueToCode(block, n, Arduino.ORDER_NONE) || d; };\n  var inv = function (n) { return block.getFieldValue(n) === 'INV' ? ...",
+          "xmlExample": "<block type=\"sts_car_config\"><value name=\"ID_L\"><shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow></value><value name=\"ID_R\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">66.1</field></shadow></value><value name=\"TRACK\"><shadow type=\"math_number\"><field name=\"NUM\">98.3</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_car_run",
+          "label_ko": "🚙 자동차 %1 속도 %2 %",
+          "label_en": "🚙 car %1 speed %2 %",
+          "description": "달리기 시작하고 바로 다음 블록으로 가요. 멈추기 블록이나 다른 달리기 블록이 올 때까지 계속 달려요. 돌기 = 제자리에서 돌아요.",
+          "description_en": "Starts driving and goes on to the next block at once. The car keeps going until a stop block or another driving block. Turn = spins in place.",
+          "inputs": [
+            {
+              "name": "MOVE",
+              "type": "field_dropdown",
+              "options": [
+                "F",
+                "B",
+                "L",
+                "R"
+              ]
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  var spd = generator.valueToCode(block, 'SPEED', Arduino.ORDER_NONE) || '50';\n  return car + '.run(' + (Arduino._STS_DIR[block.getFieldValue('MOVE')] || '...",
+          "xmlExample": "<block type=\"sts_car_run\"><field name=\"MOVE\">F</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_car_wheels",
+          "label_ko": "🚙 자동차 바퀴 왼쪽 %1 % 오른쪽 %2 %",
+          "label_en": "🚙 car wheels left %1 % right %2 %",
+          "description": "바퀴마다 속도를 -100~100 % 로 정해요(마이너스 = 뒤로). 곡선 주행·라인 따라가기에 써요. 기다리지 않아요.",
+          "description_en": "Sets each wheel's speed -100 to 100 % (minus = backward). Use it for curves and line following. It does not wait.",
+          "inputs": [
+            {
+              "name": "LEFT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RIGHT",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  var l = generator.valueToCode(block, 'LEFT', Arduino.ORDER_NONE) || '50';\n  var r = generator.valueToCode(block, 'RIGHT', Arduino.ORDER_NONE) || '50';\n  ...",
+          "xmlExample": "<block type=\"sts_car_wheels\"><value name=\"LEFT\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value><value name=\"RIGHT\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_car_move",
+          "label_ko": "🚙 자동차 %1 %2 %3 속도 %4 % 로 가기",
+          "label_en": "🚙 car %1 %2 %3 speed %4 %",
+          "description": "정해진 거리만큼 가거나 정해진 각도만큼 돌고 서요 — 도착할 때까지 기다려요. 왼쪽·오른쪽 돌기 + 도 = 자동차가 도는 각도(I2C 에 MPU6050 자이로가 있으면 자이로로, 없으면 바퀴로 재요). 결과는 «마지막 결과» 로 봐요(0 = 도착 · 1 = 막힘·너무 오래 · 2 = 서보가 대답 없음).",
+          "description_en": "Drives an exact distance or turns an exact angle, then stops — it waits until the car arrives. Degrees with turn left/right = how far the car turns (uses an MPU6050 gyro if one is on the I2C pins, otherwise the wheels). Result: see 'last result' (0 = arrived, 1 = blocked or too long, 2 = a servo did not answer).",
+          "inputs": [
+            {
+              "name": "MOVE",
+              "type": "field_dropdown",
+              "options": [
+                "F",
+                "B",
+                "L",
+                "R"
+              ]
+            },
+            {
+              "name": "AMOUNT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "CM",
+                "ROT",
+                "DEG",
+                "SEC"
+              ]
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  var amt = generator.valueToCode(block, 'AMOUNT', Arduino.ORDER_NONE) || '20';\n  var spd = generator.valueToCode(block, 'SPEED', Arduino.ORDER_NONE) || '5...",
+          "xmlExample": "<block type=\"sts_car_move\"><field name=\"MOVE\">F</field><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow></value><field name=\"UNIT\">CM</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_car_stop",
+          "label_ko": "🚙 자동차 %1",
+          "label_en": "🚙 car %1",
+          "description": "멈추기 = 브레이크를 걸고 그 자리를 지켜요. 바퀴 힘 빼기 = 바퀴가 풀려서 손으로 밀 수 있어요(배터리 아낌). 다음 달리기 블록이 다시 힘을 켜요.",
+          "description_en": "Stop = brakes and holds. Power off = the wheels go limp and can be pushed by hand (saves the battery). The next driving block turns them on again.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "STOP",
+                "FREE"
+              ]
+            }
+          ],
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  return car + (block.getFieldValue('ACTION') === 'FREE' ? '.freeWheels();\\n' : '.stop();\\n');",
+          "xmlExample": "<block type=\"sts_car_stop\"><field name=\"ACTION\">STOP</field></block>"
+        },
+        {
+          "id": "sts_car_get",
+          "label_ko": "🚙 자동차 %1",
+          "label_en": "🚙 car %1",
+          "description": "간 거리·방향은 처음부터, 또는 «거리·방향 0으로» 뒤부터 세요(왼쪽으로 돌면 +). «… 가기» 의 마지막 결과: 0 = 도착 · 1 = 막힘·너무 오래 · 2 = 서보가 대답 없음.",
+          "description_en": "Distance and heading count from the start or from 'set distance and heading to 0' (left turn = +). Last result of 'drive …': 0 = arrived, 1 = blocked or too long, 2 = a servo did not answer.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "DIST",
+                "HDG",
+                "RPM_L",
+                "RPM_R",
+                "VOLT",
+                "TEMP",
+                "RES"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  return [car + '.value(' + (Arduino._STS_CAR_VAL[block.getFieldValue('WHAT')] || 'BRX_CAR_DIST') + ')', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"sts_car_get\"><field name=\"WHAT\">DIST</field></block>"
+        },
+        {
+          "id": "sts_car_set",
+          "label_ko": "🚙 자동차 %1 %2",
+          "description": "출발 가속 0~254(0 = 바로 그 속도로, 50 = 부드럽게). 바퀴 힘 상한 10~100 %(낮을수록 부딪혀도 안전해요).",
+          "description_en": "Start acceleration 0–254 (0 = jump to speed at once, 50 = gentle). Wheel power limit 10–100 % (lower = safer when it bumps into things).",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "ACC",
+                "LIM",
+                "ZERO"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var car = Arduino._stsCar(generator, block);\n  var w = block.getFieldValue('WHAT');\n  if (w === 'ZERO') return car + '.set(BRX_CAR_SET_ZERO, 0);\\n';\n  var v = generator.valueToCode(block, 'VALUE', Ard...",
+          "xmlExample": "<block type=\"sts_car_set\"><field name=\"WHAT\">ACC</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_config",
+          "label_ko": "🦾 로봇팔 첫 관절 ID %1",
+          "label_en": "🦾 robot arm first joint ID %1",
+          "description": "없어도 돼요. 관절 여섯 개가 ID 첫 번호 ~ 첫 번호+5 를 써요(SO-ARM101: 1 = 몸통 … 6 = 집게). 0° 가 관절 가운데가 되도록 브릭셀AI(SO-ARM101 카드)에서 한 번 보정해 두세요.",
+          "description_en": "Optional. The six joints use IDs first … first+5 (SO-ARM101: 1 = base … 6 = gripper). Calibrate the arm once in BrixelAI (SO-ARM101 card) so that 0° is the middle of each joint.",
+          "inputs": [
+            {
+              "name": "FIRST",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._stsBus(generator, block);\n  var first = generator.valueToCode(block, 'FIRST', Arduino.ORDER_NONE) || '1';\n  generator.definitions_['brx_sts_arm'] = 'BrixelSTSArm stsArm(stsBus, ' + first + ')...",
+          "xmlExample": "<block type=\"sts_arm_config\"><value name=\"FIRST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_joint",
+          "label_ko": "🦾 로봇팔 %1 %2 ° 속도 %3 %",
+          "label_en": "🦾 arm %1 %2 ° speed %3 %",
+          "description": "관절 하나를 각도로 돌려요(0 = 가운데, 마이너스 = 반대쪽). 기다리지 않아요. 보정한 끝에서 멈춰요.",
+          "description_en": "Turns one joint to an angle (0 = middle, minus = the other way). It does not wait. The joint stops at its calibrated limits.",
+          "inputs": [
+            {
+              "name": "JOINT",
+              "type": "field_dropdown",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "name": "DEG",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var arm = Arduino._stsArm(generator, block);\n  var deg = generator.valueToCode(block, 'DEG', Arduino.ORDER_NONE) || '0';\n  var spd = generator.valueToCode(block, 'SPEED', Arduino.ORDER_NONE) || '50';\n...",
+          "xmlExample": "<block type=\"sts_arm_joint\"><field name=\"JOINT\">0</field><value name=\"DEG\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_pose",
+          "label_ko": "🦾 로봇팔 함께 움직이기 몸통 %1 어깨 %2 팔꿈치 %3 손목 굽힘 %4 손목 회전 %5 집게 %6 속도 %7 %",
+          "label_en": "🦾 arm move together base %1 shoulder %2 elbow %3 wrist bend %4 wrist roll %5 gripper %6 speed %7 %",
+          "description": "관절 여섯 개를 한꺼번에 움직여 함께 도착하게 하고, 다 갈 때까지 기다려요.",
+          "description_en": "Moves all six joints at once so that they arrive together, and waits until the arm gets there.",
+          "inputs": [
+            {
+              "name": "A0",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "A1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "A2",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "A3",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "A4",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "A5",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var arm = Arduino._stsArm(generator, block);\n  var a = ['A0', 'A1', 'A2', 'A3', 'A4', 'A5'].map(function (n) { return generator.valueToCode(block, n, Arduino.ORDER_NONE) || '0'; });\n  var spd = genera...",
+          "xmlExample": "<block type=\"sts_arm_pose\"><value name=\"A0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A3\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A4\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A5\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_grip",
+          "label_ko": "🦾 집게 %1 %2 %",
+          "description": "벌리기 0~100 %(100 = 활짝). 잡기 = 절반 힘으로 닫고 집게가 멈출 때까지 기다려요(최대 3초) — 그 뒤 «잡았나» 로 확인하세요.",
+          "description_en": "Open 0–100 % (100 = wide open). Grab = closes with half power and waits until the gripper stops (at most 3 seconds) — check 'holding something' afterwards.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "OPEN",
+                "CLOSE"
+              ]
+            },
+            {
+              "name": "PCT",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var arm = Arduino._stsArm(generator, block);\n  if (block.getFieldValue('ACTION') === 'CLOSE') return arm + '.gripper(BRX_ARM_GRIP_CLOSE, 0);\\n';\n  var pct = generator.valueToCode(block, 'PCT', Arduino...",
+          "xmlExample": "<block type=\"sts_arm_grip\"><field name=\"ACTION\">OPEN</field><value name=\"PCT\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_memory",
+          "label_ko": "🦾 로봇팔 %1 번호 %2 속도 %3 %",
+          "description": "자세 기억하기 1~5 = 지금 관절 위치를 모두 기억해요(«힘 빼기» 뒤 손으로 움직여 가르치기). 자세로 가기 = 그 자세로 가고 기다려요. 쉬는 자세 = 팔을 접어 내리고 힘을 빼요. 보드를 다시 켜면 기억한 자세는 사라져요.",
+          "description_en": "Remember pose 1–5 = stores where all joints are now (teach by hand after 'power off'). Go to pose = moves there and waits. Rest pose = folds the arm down and then powers it off. Poses are forgotten when the board restarts.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "SAVE",
+                "GO",
+                "REST",
+                "FREE",
+                "HOLD"
+              ]
+            },
+            {
+              "name": "N",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var arm = Arduino._stsArm(generator, block);\n  var act = block.getFieldValue('ACTION') || 'SAVE';\n  var n = (act === 'SAVE' || act === 'GO') ? (generator.valueToCode(block, 'N', Arduino.ORDER_NONE) ||...",
+          "xmlExample": "<block type=\"sts_arm_memory\"><field name=\"ACTION\">SAVE</field><value name=\"N\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "sts_arm_get",
+          "label_ko": "🦾 로봇팔 %1",
+          "label_en": "🦾 arm %1",
+          "description": "관절 각도(0 = 가운데). 잡았나 = «잡기» 뒤 집게가 물건에 걸려 멈췄으면 1.",
+          "description_en": "Joint angle (0 = middle). Holding something = 1 when the gripper stopped on an object after 'grab'.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var arm = Arduino._stsArm(generator, block);\n  var w = block.getFieldValue('WHAT') || '0';\n  var code = w === '6' ? 'BRX_ARM_GRIPPING' : (w === '7' ? 'BRX_ARM_HOT' : w);\n  return [arm + '.value(' + co...",
+          "xmlExample": "<block type=\"sts_arm_get\"><field name=\"WHAT\">0</field></block>"
         }
       ]
     }
