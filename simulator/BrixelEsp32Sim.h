@@ -5,6 +5,7 @@
 //     - analogRead(GPIO) = 12비트(0~4095) · 어느 GPIO 든 → 메가 ADC 대신 «가상 ADC»(시뮬레이터 devices/proxy-io.js)로 읽는다
 //     - analogWrite = 아무 핀(메가 PWM 핀이 아니면 값을 시뮬레이터에 알려 듀티로 보이게) · analogReadResolution 등 ESP32 코어 함수
 //   핀 번호는 바꾸지 않는다: GPIO N = 메가 핀 N. ESP32 매크로(ESP32)는 정의하지 않는다(코드의 #if defined(ESP32) 분기는 아두이노 쪽으로).
+//   🆕 피코(라즈베리파이 피코·피코 W)도 같은 헤더를 쓴다(2026-12-03 주인님 «피코도») — analogRead 기본 10비트(BXSIM_ADC_BITS) · GP N = 메가 핀 N.
 //   🔴 주소(BXS_*)를 바꾸면 12_simulator/src/devices/proxy-io.js 의 PROXY_REG 도 함께 바꿀 것.
 //   ⚠️ 첫 함수(_bxsim_anchor)는 아두이노 전처리가 자동 함수 원형을 끼우는 자리 — 원형이 템플릿 사이로 들어가지 않게 맨 앞에 둔다.
 #include <Arduino.h>
@@ -21,7 +22,10 @@ static inline void _bxsim_anchor(void) {}
 #define BXS_ADC_HI  0x1E3
 
 static uint8_t _bxs_pwmMask[8];   // 듀티를 시뮬레이터에 알려 둔 GPIO(0~63)
-static uint8_t _bxs_adcBits = 12;
+#ifndef BXSIM_ADC_BITS
+#define BXSIM_ADC_BITS 12                  // 피코 대역은 10 (proxy-code.js picoProxyCode 가 앞에 #define)
+#endif
+static uint8_t _bxs_adcBits = BXSIM_ADC_BITS;
 static inline bool _bxs_pwmOn(uint8_t p) { return p < 64 && ((_bxs_pwmMask[p >> 3] >> (p & 7)) & 1); }
 static inline void _bxs_pwmMark(uint8_t p, bool on) {
   if (p >= 64) return;

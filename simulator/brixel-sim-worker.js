@@ -1,5 +1,5 @@
 (() => {
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
   function avrInterrupt(cpu, addr) {
     const sp = cpu.dataView.getUint16(93, true);
     cpu.data[sp] = cpu.pc & 255;
@@ -13,7 +13,7 @@
     cpu.pc = addr;
   }
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
   var registerSpace = 256;
   var MAX_INTERRUPTS = 128;
   var CPU = class {
@@ -205,7 +205,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
   function isTwoWordInstruction(opcode) {
     return (
       /* LDS */
@@ -852,7 +852,7 @@
     cpu.cycles++;
   }
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
   var ADCReference;
   (function(ADCReference2) {
     ADCReference2[ADCReference2["AVCC"] = 0] = "AVCC";
@@ -1040,7 +1040,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
   var EEPROMMemoryBackend = class {
     constructor(size) {
       this.memory = new Uint8Array(size);
@@ -1139,7 +1139,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
   var INT0 = {
     EICR: 105,
     EIMSK: 61,
@@ -1550,7 +1550,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
   var SPCR_SPIE = 128;
   var SPCR_SPE = 64;
   var SPCR_DORD = 32;
@@ -1666,7 +1666,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
   var timer01Dividers = {
     0: 0,
     1: 1,
@@ -2260,7 +2260,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
   var CTC1 = 1 << 7;
   var PWM1A = 1 << 6;
   var PWM1B_BIT = 1 << 6;
@@ -2310,7 +2310,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
   var TWCR_TWINT = 128;
   var TWCR_TWEA = 64;
   var TWCR_TWSTA = 32;
@@ -2460,7 +2460,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
   var usart0Config = {
     rxCompleteInterrupt: 36,
     dataRegisterEmptyInterrupt: 38,
@@ -2683,7 +2683,7 @@
     }
   };
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
   var USIDC = 1 << 4;
   var USIPF = 1 << 5;
   var USIOIF = 1 << 6;
@@ -2697,7 +2697,7 @@
   var USIOIE = 1 << 6;
   var USISIE = 1 << 7;
 
-  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
+  // D:/00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
   var WDTCSR_WDP3 = 32;
   var WDTCSR_WDE = 8;
   var WDTCSR_WDP2 = 4;
@@ -2922,6 +2922,17 @@
       virtualAnalog: true,
       // setAnalogVoltage(핀) = 그 GPIO 의 전압(가상 ADC 가 읽는다)
       i2c: { sda: "21", scl: "22" }
+    },
+    // 🆕 피코·피코 W(2026-12-03 — 주인님 «피코도») — 메가 대역. GP N = 메가 핀 N(0~28). analogRead = 가상 ADC(10비트 — 대역 헤더 BXSIM_ADC_BITS 10).
+    //   아날로그 입력 핀 = GP26·27·28(A0~A2). 그림 = 써킷콘픽 board-015 피코 파이 실드.
+    pico: {
+      id: "pico",
+      name: "Raspberry Pi Pico (\uBA54\uAC00 \uB300\uC5ED \uC2E4\uD589)",
+      ...MEGA_BASE,
+      analog: {},
+      analogBase: null,
+      virtualAnalog: true,
+      i2c: { sda: "4", scl: "5" }
     }
   };
   function digitalIndex(board, pin) {
@@ -3313,6 +3324,14 @@
     }
     detachI2C(address) {
       this._i2cDevices.delete(address & 127);
+    }
+    /** 장치가 스스로 주소를 바꿀 때(VL53L0X 0x8A) — 새 주소가 비어 있을 때만. 성공하면 true */
+    moveI2C(from, to, device) {
+      to &= 127;
+      if (this._i2cDevices.get(from & 127) !== device || this._i2cDevices.has(to) && this._i2cDevices.get(to) !== device) return false;
+      this._i2cDevices.delete(from & 127);
+      this._i2cDevices.set(to, device);
+      return true;
     }
     _wireI2C() {
       const twi = this.twi;
@@ -4551,6 +4570,53 @@
       if (this._off) this._off();
     }
   };
+  var IrRemoteModel = class {
+    constructor(rt, pin) {
+      this.rt = rt;
+      this.pin = pin;
+      this.sent = 0;
+      this.last = -1;
+      this._busyUntil = -1;
+      rt.setDigitalInput(pin, true);
+    }
+    send(cmd, addr = 0) {
+      const rt = this.rt, now2 = rt.timeUs;
+      if (now2 < this._busyUntil) return false;
+      const seq = [[false, 9e3], [true, 4500]];
+      for (const byte of [addr & 255, ~addr & 255, cmd & 255, ~cmd & 255]) {
+        for (let i = 0; i < 8; i++) {
+          seq.push([false, 562]);
+          seq.push([true, byte >> i & 1 ? 1687 : 562]);
+        }
+      }
+      seq.push([false, 562]);
+      let at = 0;
+      for (const [level, dur] of seq) {
+        rt.after(Math.max(1, at), () => rt.setDigitalInput(this.pin, level));
+        at += dur;
+      }
+      rt.after(at, () => rt.setDigitalInput(this.pin, true));
+      this._busyUntil = now2 + at + 4e4;
+      this.sent++;
+      this.last = cmd & 255;
+      return true;
+    }
+    setInput(d) {
+      if (d && "key" in d) {
+        const k = Number(d.key);
+        if (Number.isFinite(k)) this.send(k);
+      }
+    }
+    reset() {
+      this._busyUntil = -1;
+      this.rt.setDigitalInput(this.pin, true);
+    }
+    state() {
+      return { key: this.last, sent: this.sent };
+    }
+    dispose() {
+    }
+  };
 
   // src/devices/sensors-i2c.js
   var clamp3 = (v2, lo, hi) => Math.max(lo, Math.min(hi, v2));
@@ -4748,7 +4814,790 @@
     }
   };
 
+  // src/devices/sensors-env.js
+  var clamp4 = (v2, lo, hi) => Math.max(lo, Math.min(hi, v2));
+  var num = (v2, d = 0) => {
+    const n = Number(v2);
+    return Number.isFinite(n) ? n : d;
+  };
+  function crc8(bytes, poly = 49, init = 255) {
+    let c = init & 255;
+    for (const b of bytes) {
+      c ^= b & 255;
+      for (let i = 0; i < 8; i++) c = c & 128 ? (c << 1 ^ poly) & 255 : c << 1 & 255;
+    }
+    return c;
+  }
+  var CmdI2C = class {
+    constructor(address) {
+      this.address = address;
+      this.cmd = [];
+      this.out = [];
+      this._oi = 0;
+    }
+    start(read) {
+      if (!read) {
+        this._flush();
+        this.cmd = [];
+        return;
+      }
+      this._flush();
+      this._oi = 0;
+      if (this.onRead) this.onRead();
+    }
+    write(b) {
+      this.cmd.push(b & 255);
+      return true;
+    }
+    read() {
+      const v2 = this._oi < this.out.length ? this.out[this._oi] : 255;
+      this._oi++;
+      return v2;
+    }
+    stop() {
+      this._flush();
+    }
+    _flush() {
+      if (this.cmd.length) {
+        const c = this.cmd;
+        this.cmd = [];
+        if (this.onCommand) this.onCommand(c);
+      }
+    }
+    reply(bytes) {
+      this.out = bytes;
+      this._oi = 0;
+    }
+  };
+  var I2cWeightModel = class {
+    constructor({ address = 99 } = {}) {
+      this.address = address;
+      this.weight = 0;
+      this._i = 0;
+    }
+    start(read) {
+      if (read) this._i = 0;
+    }
+    write() {
+      return true;
+    }
+    read() {
+      const g = clamp4(Math.round(this.weight), 0, 65535);
+      const v2 = [255, g >> 8, g & 255][this._i];
+      this._i++;
+      return v2 === void 0 ? 255 : v2;
+    }
+    stop() {
+    }
+    setInput(d) {
+      if (d && "weight" in d) this.weight = clamp4(num(d.weight), 0, 65535);
+    }
+    state() {
+      return { weight: this.weight };
+    }
+  };
+  var Bh1750Model = class {
+    constructor({ address = 35 } = {}) {
+      this.address = address;
+      this.lux = 300;
+      this.on = false;
+      this.mode = 16;
+      this.mt = 69;
+      this._i = 0;
+      this._raw = 0;
+    }
+    start(read) {
+      if (read) {
+        this._i = 0;
+        this._raw = this.raw();
+      }
+    }
+    write(b) {
+      b &= 255;
+      if (b === 0) this.on = false;
+      else if (b === 1) this.on = true;
+      else if ((b & 248) === 64) this.mt = this.mt & 31 | (b & 7) << 5;
+      else if ((b & 224) === 96) this.mt = this.mt & 224 | b & 31;
+      else if ([16, 17, 19, 32, 33, 35].includes(b)) {
+        this.mode = b;
+        this.on = true;
+      }
+      return true;
+    }
+    raw() {
+      let r = Math.ceil(this.lux * 6 / 5 - 1e-9) * (this.mt / 69);
+      if (this.mode === 17 || this.mode === 33) r *= 2;
+      return clamp4(Math.round(r), 0, 65535);
+    }
+    read() {
+      const v2 = this._i === 0 ? this._raw >> 8 : this._i === 1 ? this._raw & 255 : 255;
+      this._i++;
+      return v2;
+    }
+    stop() {
+    }
+    setInput(d) {
+      if (d && "lux" in d) this.lux = clamp4(num(d.lux), 0, 54612);
+    }
+    state() {
+      return { lux: this.lux };
+    }
+  };
+  var Sht31Model = class extends CmdI2C {
+    constructor({ address = 68 } = {}) {
+      super(address);
+      this.temp = 25;
+      this.hum = 50;
+      this.heater = false;
+    }
+    _word(v2) {
+      const hi = v2 >> 8 & 255, lo = v2 & 255;
+      return [hi, lo, crc8([hi, lo])];
+    }
+    _measure() {
+      const t = clamp4(Math.round((this.temp + 45) * 65535 / 175), 0, 65535);
+      const h = clamp4(Math.round(this.hum * 65535 / 100), 0, 65535);
+      return [...this._word(t), ...this._word(h)];
+    }
+    onCommand(c) {
+      if (c.length < 2) return;
+      const code = c[0] << 8 | c[1];
+      if (code === 12397) this.heater = true;
+      else if (code === 12390 || code === 12450) this.heater = false;
+      else if (code === 62253) this.reply(this._word(this.heater ? 8192 : 0));
+      else if (code >> 8 === 36 || code >> 8 === 44 || code === 57344 || code >> 12 === 2) this.reply(this._measure());
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("temp" in d) this.temp = clamp4(num(d.temp), -40, 125);
+      if ("hum" in d) this.hum = clamp4(num(d.hum), 0, 100);
+    }
+    state() {
+      return { temp: this.temp, hum: this.hum };
+    }
+  };
+  var Si7021Model = class extends CmdI2C {
+    constructor({ address = 64 } = {}) {
+      super(address);
+      this.temp = 25;
+      this.hum = 50;
+      this.user = 58;
+    }
+    _rawT() {
+      return clamp4(Math.round((this.temp + 46.85) * 65536 / 175.72), 0, 65535);
+    }
+    _rawH() {
+      return clamp4(Math.round((this.hum + 6) * 65536 / 125), 0, 65535);
+    }
+    _w(v2) {
+      const hi = v2 >> 8 & 255, lo = v2 & 255;
+      return [hi, lo, crc8([hi, lo], 49, 0)];
+    }
+    onCommand(c) {
+      const a = c[0];
+      if (a === 254) this.user = 58;
+      else if (a === 231) this.reply([this.user]);
+      else if (a === 230 && c.length > 1) this.user = c[1];
+      else if (a === 245 || a === 229) this.reply(this._w(this._rawH()));
+      else if (a === 243 || a === 227) this.reply(this._w(this._rawT()));
+      else if (a === 224) this.reply(this._w(this._rawT()).slice(0, 2));
+      else if (a === 250 && c[1] === 15) {
+        const s = [18, 52, 86, 120];
+        this.reply(s.flatMap((b) => [b, crc8([b], 49, 0)]));
+      } else if (a === 252 && c[1] === 201) this.reply([21, 255, crc8([21, 255], 49, 0), 0, 0, crc8([0, 0], 49, 0), 255, 255]);
+      else if (a === 132 && c[1] === 184) this.reply([32]);
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("temp" in d) this.temp = clamp4(num(d.temp), -40, 125);
+      if ("hum" in d) this.hum = clamp4(num(d.hum), 0, 100);
+    }
+    state() {
+      return { temp: this.temp, hum: this.hum };
+    }
+  };
+  var Mlx90614Model = class extends CmdI2C {
+    constructor({ address = 90 } = {}) {
+      super(address);
+      this.object = 36.5;
+      this.ambient = 25;
+    }
+    onCommand(c) {
+      const reg = c[0] & 31, ram = (c[0] & 224) === 0;
+      let raw = 0;
+      if (ram && reg === 6) raw = this._raw(this.ambient);
+      else if (ram && (reg === 7 || reg === 8)) raw = this._raw(this.object);
+      else if (!ram && c[0] === 46) raw = this.address;
+      const lo = raw & 255, hi = raw >> 8 & 255;
+      const a = this.address << 1 & 255;
+      this.reply([lo, hi, crc8([a, c[0], a | 1, lo, hi], 7, 0)]);
+    }
+    _raw(t) {
+      return clamp4(Math.round((t + 273.15) / 0.02), 0, 32767);
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("object" in d) this.object = clamp4(num(d.object), -70, 380);
+      if ("ambient" in d) this.ambient = clamp4(num(d.ambient), -40, 125);
+    }
+    state() {
+      return { object: this.object, ambient: this.ambient };
+    }
+  };
+  var Sgp30Model = class extends CmdI2C {
+    constructor({ address = 88 } = {}, rt = null) {
+      super(address);
+      this.rt = rt;
+      this.eco2 = 400;
+      this.tvoc = 0;
+      this.initAt = null;
+      this.base = [35187, 35502];
+    }
+    _now() {
+      return this.rt ? this.rt.time : 0;
+    }
+    _words(ws) {
+      return ws.flatMap((v2) => {
+        const hi = v2 >> 8 & 255, lo = v2 & 255;
+        return [hi, lo, crc8([hi, lo])];
+      });
+    }
+    warmLeft() {
+      return this.initAt === null ? 15 : Math.max(0, 15 - (this._now() - this.initAt));
+    }
+    onCommand(c) {
+      if (c.length < 2) return;
+      const code = c[0] << 8 | c[1];
+      if (code === 13954) this.reply(this._words([0, 328, 27180]));
+      else if (code === 8239) this.reply(this._words([34]));
+      else if (code === 8195) this.initAt = this._now();
+      else if (code === 8200) {
+        const warm = this.warmLeft() > 0;
+        this.reply(this._words(warm ? [400, 0] : [clamp4(Math.round(this.eco2), 400, 6e4), clamp4(Math.round(this.tvoc), 0, 6e4)]));
+      } else if (code === 8272) this.reply(this._words([13600, 18200]));
+      else if (code === 8213) this.reply(this._words(this.base));
+      else if (code === 8222 && c.length >= 8) this.base = [c[5] << 8 | c[6], c[2] << 8 | c[3]];
+      else if (code === 8242) this.reply(this._words([54272]));
+      else if (code === 6) this.initAt = null;
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("eco2" in d) this.eco2 = clamp4(num(d.eco2), 400, 6e4);
+      if ("tvoc" in d) this.tvoc = clamp4(num(d.tvoc), 0, 6e4);
+    }
+    state() {
+      return { eco2: this.eco2, tvoc: this.tvoc, warm: Math.ceil(this.warmLeft()) };
+    }
+  };
+
+  // src/devices/rtc.js
+  var bcd = (v2) => (v2 / 10 | 0) << 4 | v2 % 10;
+  var unbcd = (b) => (b >> 4 & 15) * 10 + (b & 15);
+  var Ds1307Model = class {
+    constructor({ address = 104, startMs } = {}, rt = null) {
+      this.address = address;
+      this.rt = rt;
+      this.regs = new Uint8Array(64);
+      this.regs[7] = 3;
+      this.ptr = 0;
+      this._first = true;
+      this._wroteTime = false;
+      this.h12 = false;
+      this.halted = false;
+      const ms = Number.isFinite(startMs) ? startMs : Date.now();
+      this._setClock(Math.floor(ms / 1e3), this._dowOf(Math.floor(ms / 1e3)));
+    }
+    _now() {
+      return this.rt ? this.rt.time : 0;
+    }
+    _dowOf(sec) {
+      const d = new Date(sec * 1e3).getUTCDay();
+      return d === 0 ? 7 : d;
+    }
+    // 월 1 … 일 7(DFRobot 과 같게)
+    /** 시계를 sec(지역 시간 초)·요일 dow 로 맞춘다 */
+    _setClock(sec, dow) {
+      this.baseSec = sec;
+      this.baseDow = dow;
+      this.baseT = this._now();
+      this.frac = 0;
+    }
+    /** 지금 시각(초, 소수 포함) */
+    _sec() {
+      return this.halted ? this.baseSec + this.frac : this.baseSec + this.frac + (this._now() - this.baseT);
+    }
+    _refresh() {
+      const s = Math.floor(this._sec());
+      const d = new Date(s * 1e3);
+      const r = this.regs;
+      r[0] = (this.halted ? 128 : 0) | bcd(d.getUTCSeconds());
+      r[1] = bcd(d.getUTCMinutes());
+      const h = d.getUTCHours();
+      if (this.h12) {
+        const hh = h % 12 === 0 ? 12 : h % 12;
+        r[2] = 64 | (h >= 12 ? 32 : 0) | bcd(hh);
+      } else r[2] = bcd(h);
+      const days = Math.floor(s / 86400) - Math.floor(this.baseSec / 86400);
+      r[3] = ((this.baseDow - 1 + days) % 7 + 7) % 7 + 1;
+      r[4] = bcd(d.getUTCDate());
+      r[5] = bcd(d.getUTCMonth() + 1);
+      r[6] = bcd(d.getUTCFullYear() % 100);
+    }
+    /** 시간 레지스터에 쓴 값 → 시계 다시 맞춤 */
+    _apply() {
+      const r = this.regs;
+      const halt = !!(r[0] & 128);
+      const sec = Math.min(59, unbcd(r[0] & 127)), min = Math.min(59, unbcd(r[1] & 127));
+      let hour;
+      this.h12 = !!(r[2] & 64);
+      if (this.h12) {
+        let h = unbcd(r[2] & 31);
+        if (h === 12) h = 0;
+        hour = r[2] & 32 ? h + 12 : h;
+      } else hour = unbcd(r[2] & 63);
+      const day = Math.max(1, unbcd(r[4] & 63)), mon = Math.max(1, Math.min(12, unbcd(r[5] & 31))), year = 2e3 + unbcd(r[6]);
+      const s = Math.floor(Date.UTC(year, mon - 1, day, Math.min(23, hour), min, sec) / 1e3);
+      this.halted = halt;
+      this._setClock(s, r[3] & 7 || 1);
+    }
+    start(read) {
+      this._refresh();
+      if (!read) {
+        this._first = true;
+        this._wroteTime = false;
+      }
+    }
+    write(b) {
+      b &= 255;
+      if (this._first) {
+        this.ptr = b & 63;
+        this._first = false;
+        return true;
+      }
+      this.regs[this.ptr] = b;
+      if (this.ptr <= 6) this._wroteTime = true;
+      this.ptr = this.ptr + 1 & 63;
+      return true;
+    }
+    read() {
+      const v2 = this.regs[this.ptr];
+      this.ptr = this.ptr + 1 & 63;
+      return v2;
+    }
+    stop() {
+      if (this._wroteTime) this._apply();
+      this._wroteTime = false;
+    }
+    reset() {
+    }
+    /** 화면: {setMs} = 그 시각(지역 시간 ms)으로 맞춤(«지금 시각으로» 단추) */
+    setInput(d) {
+      if (d && Number.isFinite(Number(d.setMs))) {
+        const s = Math.floor(Number(d.setMs) / 1e3);
+        this._setClock(s, this._dowOf(s));
+      }
+    }
+    state() {
+      return { clock: Math.floor(this._sec()) * 1e3, halted: this.halted ? 1 : 0 };
+    }
+  };
+
+  // src/devices/sensors-optical.js
+  var num2 = (v2, d = 0) => {
+    const n = Number(v2);
+    return Number.isFinite(n) ? n : d;
+  };
+  var Vl53l0xModel = class extends RegI2C {
+    constructor({ address = 41 } = {}, rebind = null) {
+      super(address);
+      this.rebind = rebind;
+      this.mm = 300;
+      const r = this.regs;
+      r[192] = 238;
+      r[193] = 170;
+      r[194] = 16;
+      r[138] = address;
+      r[9] = 0;
+      this._newAddr = null;
+    }
+    onWrite(reg, v2) {
+      const r = this.regs;
+      if (reg === 0 && r[255] === 1) {
+        this.page1 = v2;
+        return;
+      }
+      if (reg === 0) {
+        r[0] = v2 & 1 ? 0 : v2;
+        return;
+      }
+      if (reg === 138) {
+        this._newAddr = v2 & 127;
+        r[138] = v2 & 127;
+        return;
+      }
+      r[reg] = v2;
+    }
+    stop() {
+      if (this._newAddr !== null) {
+        const to = this._newAddr;
+        this._newAddr = null;
+        if (to !== this.address && to > 0 && this.rebind && this.rebind(this.address, to)) this.address = to;
+      }
+    }
+    onReadStart(ptr) {
+      if (ptr > 31 || ptr + 12 <= 20) return;
+      const out = this.mm >= 2e3;
+      const mm = out ? 8190 : clamp4(Math.round(this.mm), 0, 8190);
+      let raw = this.regs[9] === 1 ? Math.round(mm * 4) : mm;
+      raw = clamp4(raw, 0, 65535);
+      if (raw === 20) raw = 21;
+      const sig = out ? 16 : clamp4(Math.round(6e7 / Math.max(30, mm) / Math.max(30, mm)), 64, 65535);
+      const r = this.regs;
+      r[20] = out ? 4 << 3 : 11 << 3;
+      for (let i = 21; i <= 25; i++) r[i] = 0;
+      r[26] = 0;
+      r[27] = 48;
+      r[28] = sig >> 8;
+      r[29] = sig & 255;
+      r[30] = raw >> 8;
+      r[31] = raw & 255;
+      r[19] = 7;
+    }
+    setInput(d) {
+      if (d && "mm" in d) this.mm = clamp4(num2(d.mm), 0, 2e3);
+    }
+    state() {
+      return { mm: this.mm };
+    }
+  };
+  var ColorTcs34725Model = class {
+    constructor({ address = 41 } = {}) {
+      this.address = address;
+      this.regs = new Uint8Array(32);
+      this.ptr = 0;
+      this._first = true;
+      this.r = 255;
+      this.g = 0;
+      this.b = 0;
+      this.regs[18] = 68;
+      this.regs[19] = 17;
+      this.regs[1] = 255;
+      this.regs[15] = 0;
+    }
+    start(read) {
+      if (!read) this._first = true;
+      else this._fill();
+    }
+    write(b) {
+      b &= 255;
+      if (this._first) {
+        this._first = false;
+        if (b & 128) {
+          if ((b & 96) === 96) this.regs[19] &= ~16;
+          else this.ptr = b & 31;
+        }
+        return true;
+      }
+      if (this.ptr !== 18 && this.ptr !== 19) this.regs[this.ptr] = b;
+      this.ptr = this.ptr + 1 & 31;
+      return true;
+    }
+    read() {
+      const v2 = this.regs[this.ptr];
+      this.ptr = this.ptr + 1 & 31;
+      return v2;
+    }
+    stop() {
+    }
+    _fill() {
+      const ch = (x) => {
+        const v2 = clamp4(Math.round(x), 0, 255);
+        return v2 === 255 ? 25500 : 100 * v2 + 50;
+      };
+      const put = (reg, v2) => {
+        this.regs[reg] = v2 & 255;
+        this.regs[reg + 1] = v2 >> 8 & 255;
+      };
+      put(20, 25500);
+      put(22, ch(this.r));
+      put(24, ch(this.g));
+      put(26, ch(this.b));
+      this.regs[19] |= 1;
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("r" in d) this.r = clamp4(num2(d.r), 0, 255);
+      if ("g" in d) this.g = clamp4(num2(d.g), 0, 255);
+      if ("b" in d) this.b = clamp4(num2(d.b), 0, 255);
+    }
+    state() {
+      return { r: this.r, g: this.g, b: this.b };
+    }
+  };
+  var SWIPE = { 3: [[70, 30, 50, 50], [30, 70, 50, 50]], 4: [[30, 70, 50, 50], [70, 30, 50, 50]], 1: [[50, 50, 70, 30], [50, 50, 30, 70]], 2: [[50, 50, 30, 70], [50, 50, 70, 30]] };
+  var FARISH = [[100, 96, 100, 96], [80, 80, 80, 80], [80, 80, 80, 80], [80, 80, 80, 80], [80, 80, 80, 80], [80, 80, 80, 80]];
+  var ZERO = Array.from({ length: 6 }, () => [60, 60, 60, 60]);
+  var GESTURES = { left: 1, right: 2, up: 3, down: 4, near: 5, far: 6 };
+  var Apds9960Model = class extends RegI2C {
+    constructor({ address = 57 } = {}) {
+      super(address);
+      this.prox = 0;
+      this.light = 300;
+      this.r = 120;
+      this.g = 100;
+      this.b = 80;
+      this.queue = [];
+      this.last = 0;
+      this._fifo = null;
+      this._fi = 0;
+      this.regs[146] = 171;
+    }
+    onWrite(reg, v2) {
+      if (reg === 128) {
+        this.regs[128] = v2 & 127;
+        if (!(v2 & 64)) this.queue = [];
+        return;
+      }
+      if (reg === 231 || reg === 229 || reg === 230) return;
+      if (reg >= 146 && reg <= 156) return;
+      if (reg === 174 || reg === 175 || reg >= 252) return;
+      this.regs[reg] = v2;
+    }
+    onReadStart(ptr) {
+      const r = this.regs;
+      this._fifo = null;
+      if (ptr >= 252) {
+        const batch = this.queue.shift() || [];
+        this._fifo = batch.flat();
+        this._fi = 0;
+        return;
+      }
+      const put = (reg, v2) => {
+        v2 = Math.max(0, Math.min(65535, Math.round(v2)));
+        r[reg] = v2 & 255;
+        r[reg + 1] = v2 >> 8;
+      };
+      put(148, this.light);
+      put(150, this.r);
+      put(152, this.g);
+      put(154, this.b);
+      r[156] = Math.max(0, Math.min(255, Math.round(this.prox)));
+      r[147] = 3;
+      r[174] = this.queue.length ? this.queue[0].length : 0;
+      r[175] = this.queue.length ? 1 : 0;
+    }
+    read() {
+      if (this._fifo) {
+        const v2 = this._fi < this._fifo.length ? this._fifo[this._fi] : 0;
+        this._fi++;
+        return v2;
+      }
+      return super.read();
+    }
+    _push(code) {
+      if (!(this.regs[128] & 64)) return;
+      const lerp = (a, b, n) => Array.from({ length: n }, (_, i) => a.map((x, k) => Math.round(x + (b[k] - x) * i / (n - 1))));
+      if (SWIPE[code]) this.queue.push(lerp(SWIPE[code][0], SWIPE[code][1], 8));
+      else if (code === 5) this.queue.push(FARISH, FARISH, ...Array.from({ length: 10 }, () => ZERO));
+      else if (code === 6) this.queue.push(...Array.from({ length: 10 }, () => ZERO), FARISH, FARISH);
+      else return;
+      this.last = code;
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("prox" in d) this.prox = clamp4(num2(d.prox), 0, 255);
+      if ("light" in d) this.light = clamp4(num2(d.light), 0, 65535);
+      if ("r" in d) this.r = clamp4(num2(d.r), 0, 65535);
+      if ("g" in d) this.g = clamp4(num2(d.g), 0, 65535);
+      if ("b" in d) this.b = clamp4(num2(d.b), 0, 65535);
+      if ("gesture" in d) this._push(typeof d.gesture === "string" ? GESTURES[d.gesture] : num2(d.gesture));
+    }
+    state() {
+      return { prox: this.prox, light: this.light, r: this.r, g: this.g, b: this.b, gesture: this.last, pending: this.queue.length };
+    }
+  };
+
+  // src/devices/heart.js
+  var num3 = (v2, d = 0) => {
+    const n = Number(v2);
+    return Number.isFinite(n) ? n : d;
+  };
+  var RATES = [50, 100, 200, 400, 800, 1e3, 1600, 3200];
+  function maximRatio(spo2) {
+    const s = clamp4(spo2, 80, 100);
+    return (30.354 + Math.sqrt(Math.max(0, 30.354 * 30.354 - 4 * 45.06 * (s - 94.845)))) / (2 * 45.06);
+  }
+  var Max30102Model = class extends RegI2C {
+    constructor({ address = 87 } = {}, rt = null) {
+      super(address);
+      this.rt = rt;
+      this.finger = 1;
+      this.bpm = 75;
+      this.spo2 = 98;
+      this.temp = 32.5;
+      this.phase = 0;
+      this._seed = 12345;
+      this._reset();
+    }
+    _now() {
+      return this.rt ? this.rt.time : 0;
+    }
+    _reset() {
+      this.regs.fill(0);
+      this.regs[255] = 21;
+      this.regs[254] = 3;
+      this.fifo = [];
+      this.rd = 0;
+      this.ovf = 0;
+      this._bi = 0;
+      this._restart();
+    }
+    _restart() {
+      this.t0 = this._now();
+      this.made = 0;
+    }
+    _fs() {
+      const r = this.regs;
+      return RATES[r[10] >> 2 & 7] / (1 << Math.min(5, r[8] >> 5 & 7));
+    }
+    _slots() {
+      const r = this.regs, mode = r[9] & 7;
+      if (mode === 2) return [1];
+      if (mode === 3) return [1, 2];
+      if (mode === 7) return [r[17] & 7, r[17] >> 4 & 7, r[18] & 7, r[18] >> 4 & 7].filter((s) => s >= 1 && s <= 3);
+      return [];
+    }
+    _noise(a) {
+      this._seed = this._seed * 1103515245 + 12345 & 2147483647;
+      return (this._seed / 2147483647 * 2 - 1) * a;
+    }
+    _sample() {
+      const fs = this._fs();
+      let ir, red;
+      if (this.finger) {
+        const A = 700;
+        const R = clamp4((103.5 - this.spo2) / 17, 0.19, 2);
+        let dc = Math.min(25e4, Math.max(1e5, 56e3 / R));
+        const k = Math.round(dc / 65536);
+        if (Math.abs(dc - k * 65536) < A) dc = k * 65536 + A * 1.5 * (dc >= k * 65536 ? 1 : -1);
+        this.phase = (this.phase + this.bpm / 60 / fs) % 1;
+        const p = 2 * Math.PI * this.phase;
+        const ac = A / 2 * (0.75 * Math.sin(p) + 0.25 * Math.sin(2 * p - 0.8)) + this._noise(2);
+        ir = dc + ac;
+        red = R * (dc + maximRatio(this.spo2) * ac);
+      } else {
+        ir = 3e3 + this._noise(6);
+        red = 2e3 + this._noise(6);
+      }
+      const amp = { 1: this.regs[12], 2: this.regs[13], 3: this.regs[14] };
+      const val = { 1: red, 2: ir, 3: this.finger ? ir * 0.3 : 1500 };
+      return this._slots().map((s) => amp[s] ? clamp4(Math.round(val[s]), 0, 262143) : 0);
+    }
+    _gen() {
+      const mode = this.regs[9];
+      if (mode & 128 || !this._slots().length) {
+        this._restart();
+        return;
+      }
+      const due = Math.floor((this._now() - this.t0) * this._fs());
+      if (due - this.made > 64) this.made = due - 32;
+      while (this.made < due) {
+        this.fifo.push(this._sample());
+        this.made++;
+        if (this.fifo.length > 31) {
+          if (this.regs[8] & 16) {
+            this.fifo.shift();
+            this.rd = this.rd + 1 & 31;
+            this.ovf = Math.min(31, this.ovf + 1);
+            this._bi = 0;
+          } else {
+            this.fifo.pop();
+          }
+        }
+      }
+    }
+    onWrite(reg, v2) {
+      const r = this.regs;
+      if (reg === 9) {
+        if (v2 & 64) {
+          this._reset();
+          return;
+        }
+        r[9] = v2;
+        this._restart();
+        return;
+      }
+      if (reg === 4 || reg === 6) {
+        this.fifo = [];
+        this.rd = 0;
+        this._bi = 0;
+        this._restart();
+        return;
+      }
+      if (reg === 5) {
+        this.ovf = 0;
+        return;
+      }
+      if (reg === 33) {
+        r[33] = v2 & 254;
+        if (v2 & 1) {
+          const t = clamp4(this.temp, -40, 85);
+          const ti = Math.floor(t);
+          r[31] = ti & 255;
+          r[32] = Math.round((t - ti) * 16) & 15;
+          r[1] |= 2;
+        }
+        return;
+      }
+      if (reg === 255 || reg === 254 || reg === 7) return;
+      r[reg] = v2;
+      if (reg === 8 || reg === 10 || reg === 17 || reg === 18) this._restart();
+    }
+    onReadStart() {
+      this._gen();
+      const r = this.regs;
+      r[4] = this.rd + this.fifo.length & 31;
+      r[6] = this.rd;
+      r[5] = this.ovf;
+    }
+    read() {
+      const r = this.regs, p = this.ptr;
+      if (p === 7) {
+        const s = this.fifo[0];
+        if (!s) return 0;
+        const byte = s[Math.floor(this._bi / 3)], k = this._bi % 3;
+        const v3 = k === 0 ? byte >> 16 & 3 : k === 1 ? byte >> 8 & 255 : byte & 255;
+        this._bi++;
+        if (this._bi >= s.length * 3) {
+          this.fifo.shift();
+          this.rd = this.rd + 1 & 31;
+          this._bi = 0;
+        }
+        return v3;
+      }
+      const v2 = r[p];
+      if (p === 0 || p === 1) r[p] = 0;
+      this.ptr = p + 1 & 255;
+      return v2;
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("finger" in d) this.finger = num3(d.finger) ? 1 : 0;
+      if ("bpm" in d) this.bpm = clamp4(num3(d.bpm), 30, 200);
+      if ("spo2" in d) this.spo2 = clamp4(num3(d.spo2), 80, 100);
+      if ("temp" in d) this.temp = clamp4(num3(d.temp), -40, 85);
+    }
+    state() {
+      return { finger: this.finger, bpm: this.bpm, spo2: this.spo2, temp: this.temp };
+    }
+  };
+
   // src/session.js
+  var i2cSensor = (make) => (rt, d) => {
+    const m = make(rt, d);
+    rt.attachI2C(m.address, m);
+    return { model: m, state: () => m.state(), input: (x) => m.setInput(x || {}) };
+  };
   var now = () => typeof performance !== "undefined" ? performance.now() : Date.now();
   var DEVICE_KINDS = {
     "lcd-i2c": (rt, d) => {
@@ -4805,6 +5654,10 @@
       const m = new DhtModel(rt, d.pin, d.type);
       return { model: m, state: () => m.state(), input: (x) => m.setInput(x), dispose: () => m.dispose() };
     },
+    ir: (rt, d) => {
+      const m = new IrRemoteModel(rt, d.pin);
+      return { model: m, state: () => m.state(), input: (x) => m.setInput(x) };
+    },
     bmp280: (rt, d) => {
       const m = new Bmp280Model({ address: d.address ?? 118 });
       rt.attachI2C(m.address, m);
@@ -4815,6 +5668,31 @@
       rt.attachI2C(m.address, m);
       return { model: m, state: () => m.state(), input: (x) => m.setInput(x) };
     },
+    // 🆕 2026-12-03(이어서) 나머지 I2C 센서 — 칩 흉내(devices/sensors-env.js · rtc.js · sensors-optical.js)
+    ds1307: i2cSensor((rt, d) => new Ds1307Model({ address: d.address ?? 104, startMs: d.startMs }, rt)),
+    // data {setMs}
+    sht31: i2cSensor((rt, d) => new Sht31Model({ address: d.address ?? 68 })),
+    // data {temp, hum}
+    si7021: i2cSensor((rt, d) => new Si7021Model({ address: d.address ?? 64 })),
+    // data {temp, hum}
+    mlx90614: i2cSensor((rt, d) => new Mlx90614Model({ address: d.address ?? 90 })),
+    // data {object, ambient}
+    sgp30: i2cSensor((rt, d) => new Sgp30Model({ address: d.address ?? 88 }, rt)),
+    // data {eco2, tvoc}
+    weight: i2cSensor((rt, d) => new I2cWeightModel({ address: d.address ?? 99 })),
+    // data {weight}
+    bh1750: i2cSensor((rt, d) => new Bh1750Model({ address: d.address ?? 35 })),
+    // data {lux}
+    color: i2cSensor((rt, d) => new ColorTcs34725Model({ address: d.address ?? 41 })),
+    // data {r, g, b}
+    vl53l0x: i2cSensor((rt, d) => {
+      const m = new Vl53l0xModel({ address: d.address ?? 41 }, (from, to) => rt.moveI2C(from, to, m));
+      return m;
+    }),
+    apds9960: i2cSensor((rt, d) => new Apds9960Model({ address: d.address ?? 57 })),
+    // data {prox, light, r, g, b, gesture:'up'|…|1~6}
+    max30102: i2cSensor((rt, d) => new Max30102Model({ address: d.address ?? 87 }, rt)),
+    // data {finger 0/1, bpm, spo2, temp}
     // 🆕 2026-12-03 마이크로비트 내장 기능(메가 대역 실행) — 5×5 화면·버튼·로고·핀 터치·빛·소리·온도·가속도·나침반 + 내장 스피커
     //   입력 = session.input({ kind:'device', id, data:{ a, b, logo, touch, light, sound, temp, tiltX, tiltY, faceDown, heading, shake, freefall } })
     microbit: (rt, d) => {
@@ -4861,7 +5739,7 @@
       this.devices.clear();
       const rt = new AvrRuntime(cfg.board || "uno");
       const list = (cfg.devices || []).slice();
-      if (rt.board.id === "microbit" || rt.board.id === "esp32") rt.attachMemory(new ProxyIoModel());
+      if (rt.board.id === "microbit" || rt.board.id === "esp32" || rt.board.id === "pico") rt.attachMemory(new ProxyIoModel());
       if (rt.board.id === "microbit" && !list.some((d) => d.kind === "microbit")) list.push({ id: "microbit", kind: "microbit" });
       for (const d of list) {
         const make = DEVICE_KINDS[d.kind];
