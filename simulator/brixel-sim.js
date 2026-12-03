@@ -67,7 +67,7 @@ var SimHost = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
 function avrInterrupt(cpu, addr) {
   const sp = cpu.dataView.getUint16(93, true);
   cpu.data[sp] = cpu.pc & 255;
@@ -81,7 +81,7 @@ function avrInterrupt(cpu, addr) {
   cpu.pc = addr;
 }
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
 var registerSpace = 256;
 var MAX_INTERRUPTS = 128;
 var CPU = class {
@@ -273,7 +273,7 @@ var CPU = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
 function isTwoWordInstruction(opcode) {
   return (
     /* LDS */
@@ -920,7 +920,7 @@ function avrInstruction(cpu) {
   cpu.cycles++;
 }
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
 var ADCReference;
 (function(ADCReference2) {
   ADCReference2[ADCReference2["AVCC"] = 0] = "AVCC";
@@ -1108,7 +1108,7 @@ var AVRADC = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
 var EEPROMMemoryBackend = class {
   constructor(size) {
     this.memory = new Uint8Array(size);
@@ -1207,7 +1207,7 @@ var AVREEPROM = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
 var INT0 = {
   EICR: 105,
   EIMSK: 61,
@@ -1618,7 +1618,7 @@ var AVRIOPort = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
 var SPCR_SPIE = 128;
 var SPCR_SPE = 64;
 var SPCR_DORD = 32;
@@ -1734,7 +1734,7 @@ var AVRSPI = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
 var timer01Dividers = {
   0: 0,
   1: 1,
@@ -2328,7 +2328,7 @@ var AVRTimer = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
 var CTC1 = 1 << 7;
 var PWM1A = 1 << 6;
 var PWM1B_BIT = 1 << 6;
@@ -2378,7 +2378,7 @@ var attinyTimer1Config = {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
 var TWCR_TWINT = 128;
 var TWCR_TWEA = 64;
 var TWCR_TWSTA = 32;
@@ -2528,7 +2528,7 @@ var AVRTWI = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
 var usart0Config = {
   rxCompleteInterrupt: 36,
   dataRegisterEmptyInterrupt: 38,
@@ -2751,7 +2751,7 @@ var AVRUSART = class {
   }
 };
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
 var USIDC = 1 << 4;
 var USIPF = 1 << 5;
 var USIOIF = 1 << 6;
@@ -2765,7 +2765,7 @@ var USIWM1 = 1 << 5;
 var USIOIE = 1 << 6;
 var USISIE = 1 << 7;
 
-// ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
+// ../../../../12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
 var WDTCSR_WDP3 = 32;
 var WDTCSR_WDE = 8;
 var WDTCSR_WDP2 = 4;
@@ -2978,6 +2978,18 @@ var BOARDS = {
     speakerPin: 40,
     // 내장 스피커 = 대역 라이브러리가 소리를 내는 메가 핀(shim 의 PIN_SPEAKER 와 같게)
     i2c: { sda: "20", scl: "19" }
+  },
+  // 🆕 ESP32 계열(2026-12-03) — 메가 대역. GPIO N = 메가 핀 N(0~53 — S3 의 48 까지 들어간다).
+  //   analogRead 는 메가 ADC 가 아니라 대역 헤더가 «가상 ADC»(devices/proxy-io.js)로 읽는다 — 핀마다 12비트(0~4095), 어느 GPIO 든.
+  esp32: {
+    id: "esp32",
+    name: "ESP32 (\uBA54\uAC00 \uB300\uC5ED \uC2E4\uD589)",
+    ...MEGA_BASE,
+    analog: {},
+    analogBase: null,
+    virtualAnalog: true,
+    // setAnalogVoltage(핀) = 그 GPIO 의 전압(가상 ADC 가 읽는다)
+    i2c: { sda: "21", scl: "22" }
   }
 };
 var UNSUPPORTED = {
@@ -3003,6 +3015,10 @@ function digitalIndex(board, pin) {
   throw new Error(`\uC54C \uC218 \uC5C6\uB294 \uD540 \uC774\uB984: ${pin}`);
 }
 function analogChannel(board, pin) {
+  if (board.virtualAnalog) {
+    const n = digitalIndex(board, pin);
+    return n >= 0 && n < board.digital.length ? n : -1;
+  }
   if (board.analogByPin) {
     const n = typeof pin === "number" ? pin : Number(String(pin).trim().toUpperCase().replace(/^P/, ""));
     return board.analogByPin.includes(n) ? n : -1;
@@ -3185,7 +3201,7 @@ var AvrRuntime = class {
     this._wireSerial();
     this._wireI2C();
     for (const [pin, high] of this._digitalInputs) this._applyDigitalInput(pin, high);
-    for (const [ch, v2] of this._analogVolts) this.adc.channelValues[ch] = v2;
+    if (!board.virtualAnalog) for (const [ch, v2] of this._analogVolts) this.adc.channelValues[ch] = v2;
     for (const dev of this._i2cDevices.values()) if (dev.reset) dev.reset();
     this.loaded = true;
     return info;
@@ -3252,7 +3268,13 @@ var AvrRuntime = class {
     if (ch < 0) throw new Error(`\uC544\uB0A0\uB85C\uADF8 \uD540\uC774 \uC544\uB2D9\uB2C8\uB2E4: ${pin}`);
     const v2 = Math.max(0, Math.min(this.board.vref, Number(volts) || 0));
     this._analogVolts.set(ch, v2);
+    if (this.board.virtualAnalog) return;
     if (this.loaded) this.adc.channelValues[ch] = v2;
+  }
+  /** 그 핀(ESP32 대역 = GPIO)에 넣어 둔 전압. 없으면 null */
+  analogVolts(pin) {
+    const v2 = this._analogVolts.get(pin);
+    return v2 === void 0 ? null : v2;
   }
   _portBit(pin) {
     const d = digitalIndex(this.board, pin);
@@ -4220,6 +4242,7 @@ var MB = {
   // 읽기 uint16 0~359 (0x1D0 을 읽는 순간 잡는다)
   MAG: 466,
   // 읽기 int16 ×3 (x·y·z, 0.1µT 단위) — 0x1D2 를 읽는 순간 잡는다
+  // 0x1D8~0x1DA = PWM 알림 · 0x1E1~0x1E3 = 가상 ADC — 대역 공용(devices/proxy-io.js PROXY_REG)
   PWM_PIN: 472,
   // 쓰기: 다음 PWM_VAL 의 핀
   PWM_VAL: 473,
@@ -4273,7 +4296,6 @@ var MicrobitModel = class _MicrobitModel {
     this._acc = [0, 0, -1e3];
     this._mag = [0, 0, 0];
     this._heading = 0;
-    this._pwmPin = 0;
   }
   /** 화면 쪽 입력 — { a, b, logo, touch:[p0,p1,p2], light, sound, temp, tiltX, tiltY, faceDown, heading, shake:true, freefall:true } 중 일부 */
   setInput(msg, simTime) {
@@ -4373,21 +4395,6 @@ var MicrobitModel = class _MicrobitModel {
       return self._heading & 255;
     };
     rd[M.HEADING + 1] = () => self._heading >> 8 & 255;
-    wr[M.PWM_PIN] = (value) => {
-      self._pwmPin = value & 255;
-      cpu.data[M.PWM_PIN] = value;
-      return true;
-    };
-    wr[M.PWM_VAL] = (value) => {
-      rt.dutyOverride.set(self._pwmPin, (value & 255) / 255);
-      cpu.data[M.PWM_VAL] = value;
-      return true;
-    };
-    wr[M.PWM_CLR] = (value) => {
-      rt.dutyOverride.delete(value & 255);
-      cpu.data[M.PWM_CLR] = value;
-      return true;
-    };
     rd[M.CAL] = () => self.calibrated ? 1 : 0;
     wr[M.CAL] = (value) => {
       self.calibrated = !!(value & 1);
@@ -4414,6 +4421,56 @@ var MicrobitModel = class _MicrobitModel {
       heading: i.heading,
       calibrated: this.calibrated
     };
+  }
+};
+
+// src/devices/proxy-io.js
+var PROXY_REG = {
+  PWM_PIN: 472,
+  // 쓰기: 다음 PWM_VAL 의 핀
+  PWM_VAL: 473,
+  // 쓰기: 그 핀의 analogWrite 값 0~255 → 듀티
+  PWM_CLR: 474,
+  // 쓰기: 그 핀의 듀티 덮어쓰기를 지운다(digitalWrite 가 다시 정함)
+  ADC_PIN: 481,
+  // 쓰기: 읽을 GPIO → 그 순간 값을 잡아 둔다
+  ADC_LO: 482,
+  // 읽기: 12비트 값 아래 바이트
+  ADC_HI: 483
+  // 읽기: 위 바이트
+};
+var ProxyIoModel = class {
+  constructor() {
+    this._pwmPin = 0;
+    this._adc = 0;
+  }
+  install(cpu, rt) {
+    const R = PROXY_REG, self = this;
+    const wr = cpu.writeHooks, rd = cpu.readHooks;
+    wr[R.PWM_PIN] = (v2) => {
+      self._pwmPin = v2 & 255;
+      cpu.data[R.PWM_PIN] = v2;
+      return true;
+    };
+    wr[R.PWM_VAL] = (v2) => {
+      rt.dutyOverride.set(self._pwmPin, (v2 & 255) / 255);
+      cpu.data[R.PWM_VAL] = v2;
+      return true;
+    };
+    wr[R.PWM_CLR] = (v2) => {
+      rt.dutyOverride.delete(v2 & 255);
+      cpu.data[R.PWM_CLR] = v2;
+      return true;
+    };
+    wr[R.ADC_PIN] = (v2) => {
+      const volts = rt.analogVolts(v2 & 255);
+      const frac = volts === null ? 0 : Math.max(0, Math.min(1, volts / rt.board.vref));
+      self._adc = Math.round(frac * 4095);
+      cpu.data[R.ADC_PIN] = v2;
+      return true;
+    };
+    rd[R.ADC_LO] = () => self._adc & 255;
+    rd[R.ADC_HI] = () => self._adc >> 8 & 255;
   }
 };
 
@@ -4511,6 +4568,7 @@ var SimSession = class {
     this.devices.clear();
     const rt = new AvrRuntime(cfg.board || "uno");
     const list = (cfg.devices || []).slice();
+    if (rt.board.id === "microbit" || rt.board.id === "esp32") rt.attachMemory(new ProxyIoModel());
     if (rt.board.id === "microbit" && !list.some((d) => d.kind === "microbit")) list.push({ id: "microbit", kind: "microbit" });
     for (const d of list) {
       const make = DEVICE_KINDS[d.kind];
@@ -4660,24 +4718,67 @@ var SimSession = class {
   }
 };
 
-// src/microbit-proxy.js
+// src/proxy-code.js
 var MICROBIT_PROXY = { compileBoard: "mega", engineBoard: "microbit" };
-var INCLUDE_RE = /^[ \t]*#include\s*[<"]BrixelMicrobit\.h[>"][^\n]*$/m;
-var INCLUDE_RE_ALL = /^[ \t]*#include\s*[<"]BrixelMicrobit\.h[>"][^\n]*$/gm;
+var ESP32_PROXY = { compileBoard: "mega", engineBoard: "esp32" };
+var MBIT_INCLUDE_RE = /^[ \t]*#include\s*[<"]BrixelMicrobit\.h[>"][^\n]*$/m;
+var MBIT_INCLUDE_RE_ALL = /^[ \t]*#include\s*[<"]BrixelMicrobit\.h[>"][^\n]*$/gm;
 function microbitProxyCode(code, shim) {
   const body = String(shim).replace(/\r\n/g, "\n").trim();
   const src = String(code).replace(/\r\n/g, "\n");
-  if (!INCLUDE_RE.test(src)) return body + "\n" + src;
+  if (!MBIT_INCLUDE_RE.test(src)) return body + "\n" + src;
   let first = true;
-  return src.replace(INCLUDE_RE_ALL, () => {
+  return src.replace(MBIT_INCLUDE_RE_ALL, () => {
     if (!first) return "";
     first = false;
     return body;
   });
 }
+function esp32ProxyCode(code, shim) {
+  const body = String(shim).replace(/\r\n/g, "\n").trim();
+  const src = String(code).replace(/\r\n/g, "\n").replace(/^([ \t]*#include\s*)[<"]ESP32Servo\.h[>"]/gm, "$1<Servo.h>");
+  return body + "\n" + src;
+}
+var ESP32_UNSUPPORTED = {
+  "WiFi.h": ["WiFi", "WiFi"],
+  "WiFiClient.h": ["WiFi", "WiFi"],
+  "WiFiUdp.h": ["WiFi", "WiFi"],
+  "WiFiClientSecure.h": ["WiFi", "WiFi"],
+  "WebServer.h": ["\uC6F9 \uC11C\uBC84", "web server"],
+  "WebSocketsServer.h": ["\uC6F9\uC18C\uCF13", "WebSocket"],
+  "HTTPClient.h": ["\uC778\uD130\uB137(HTTP)", "HTTP"],
+  "ESPmDNS.h": ["WiFi", "WiFi"],
+  "PubSubClient.h": ["MQTT", "MQTT"],
+  "esp_now.h": ["ESP-NOW", "ESP-NOW"],
+  "BluetoothSerial.h": ["\uBE14\uB8E8\uD22C\uC2A4", "Bluetooth"],
+  "BLEDevice.h": ["\uBE14\uB8E8\uD22C\uC2A4(BLE)", "Bluetooth LE"],
+  "BLEServer.h": ["\uBE14\uB8E8\uD22C\uC2A4(BLE)", "Bluetooth LE"],
+  "BLEUtils.h": ["\uBE14\uB8E8\uD22C\uC2A4(BLE)", "Bluetooth LE"],
+  "BLE2902.h": ["\uBE14\uB8E8\uD22C\uC2A4(BLE)", "Bluetooth LE"],
+  "esp_camera.h": ["\uCE74\uBA54\uB77C", "camera"],
+  "TensorFlowLite_ESP32.h": ["TinyML", "TinyML"],
+  "driver/i2s.h": ["I2S \uB9C8\uC774\uD06C\xB7\uC18C\uB9AC", "I2S audio"],
+  "Preferences.h": ["\uB0B4\uBD80 \uC800\uC7A5(Preferences)", "Preferences storage"],
+  "SPIFFS.h": ["\uB0B4\uBD80 \uD30C\uC77C(SPIFFS)", "SPIFFS files"],
+  "LittleFS.h": ["\uB0B4\uBD80 \uD30C\uC77C(LittleFS)", "LittleFS files"]
+};
+function proxyUnsupported(code) {
+  const out = [], seen = /* @__PURE__ */ new Set();
+  for (const m of String(code).matchAll(/^[ \t]*#include\s*[<"]([^>"]+)[>"]/gm)) {
+    const h = m[1].trim();
+    const f = ESP32_UNSUPPORTED[h];
+    if (f && !seen.has(f[0])) {
+      seen.add(f[0]);
+      out.push({ header: h, ko: f[0], en: f[1] });
+    }
+  }
+  return out;
+}
 export {
   AvrRuntime,
   BOARDS,
+  ESP32_PROXY,
+  ESP32_UNSUPPORTED,
   Ht16k33Model,
   LcdI2C,
   MB,
@@ -4686,7 +4787,9 @@ export {
   MicrobitModel,
   NeoPixelModel,
   OledModel,
+  PROXY_REG,
   Pca9685Model,
+  ProxyIoModel,
   ServoModel,
   SimHost,
   SimSession,
@@ -4696,6 +4799,8 @@ export {
   UNSUPPORTED,
   analogChannel,
   digitalIndex,
+  esp32ProxyCode,
   loadIntelHex,
-  microbitProxyCode
+  microbitProxyCode,
+  proxyUnsupported
 };
