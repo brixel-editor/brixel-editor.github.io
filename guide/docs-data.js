@@ -312,40 +312,31 @@ var DOCS_DATA = {
       {
         label: 'LCD 디스플레이 (I2C)',
         blocks: [
-          { id: 'lcd_i2c_setup', name: 'LCD 초기화', params: ['LCD_NUM', 'ADDR', 'COLS', 'ROWS'], output: null, description: 'I2C LCD 모듈 초기화 (주소, 열, 행 설정)' },
-          { id: 'lcd_i2c_print', name: 'LCD 텍스트 출력', params: ['LCD_NUM', 'ROW', 'COL', 'TEXT'], output: null, description: '지정 위치에 텍스트 출력' },
-          { id: 'lcd_i2c_clear', name: 'LCD 화면 지우기', params: ['LCD_NUM'], output: null, description: 'LCD 화면 전체 지우기' },
-          { id: 'lcd_i2c_set_cursor', name: 'LCD 커서 이동', params: ['LCD_NUM', 'ROW', 'COL'], output: null, description: '커서 위치 이동' },
-          { id: 'lcd_i2c_onoff', name: 'LCD ( )번: [백라이트/화면/커서/커서 깜빡임] [켜기/끄기]', params: ['LCD_NUM'], output: null, description: 'LCD의 백라이트·화면·커서·커서 깜빡임을 켜거나 끕니다.' },
-          { id: 'lcd_i2c_scroll', name: 'LCD 스크롤', params: ['LCD_NUM'], output: null, description: 'LCD 화면 좌/우 스크롤' }
+          { id: 'lcd_print', name: 'LCD ( )줄 ( )칸에 ( ) 쓰기', params: ['ROW', 'COL', 'TEXT'], output: null, description: '줄·칸(0부터)에 글자·숫자를 씁니다. 설정 블록 없이 바로 나오고(16×2, 주소 자동 찾기), 같은 자리에 더 짧게 쓰면 남는 글자가 저절로 지워집니다. 한글은 ?로, °·→ 같은 기호는 그대로 나옵니다.' },
+          { id: 'lcd_action', name: 'LCD [화면 지우기/줄 지우기/백라이트/화면/글자 옮기기]', params: ['ACTION'], output: null, description: '화면 지우기 · 0~3줄 지우기 · 백라이트 켜기/끄기 · 화면 켜기/끄기 · 글자를 왼쪽/오른쪽으로 한 칸 옮기기를 메뉴 하나로 고릅니다.' },
+          { id: 'lcd_setup', name: 'LCD 크기 [16×2] 주소 [자동]', params: ['SIZE', 'ADDRESS'], output: null, description: '20×4 LCD를 쓰거나 주소를 직접 정할 때만 필요합니다. 없으면 16×2·주소 자동. setup·loop 어디에 두어도 됩니다.' }
         ]
       },
       {
         label: '7세그먼트 (TM1637)',
         blocks: [
-          { id: 'tm1637_setup', name: 'TM1637 초기화', params: ['CLK_PIN', 'DATA_PIN'], output: null, description: 'TM1637 4자리 디스플레이 초기화' },
-          { id: 'tm1637_display_number', name: '숫자 표시', params: ['NUMBER'], output: null, description: '4자리 숫자 표시' },
-          { id: 'tm1637_display_time', name: '시간 표시', params: ['HOUR', 'MINUTE'], output: null, description: '시:분 형태 표시' },
-          { id: 'tm1637_display_text', name: '텍스트 표시', params: ['TEXT'], output: null, description: '영문 텍스트 표시' },
-          { id: 'tm1637_display_digit', name: '자릿수별 표시', params: ['POSITION', 'VALUE'], output: null, description: '특정 자릿수에 개별 숫자 표시' },
-          { id: 'tm1637_clear', name: '화면 지우기', params: null, output: null, description: '디스플레이 지우기' },
-          { id: 'tm1637_brightness', name: '밝기 설정', params: null, output: null, description: '밝기 조절 (0~7)' },
-          { id: 'tm1637_colon', name: '콜론 표시', params: null, output: null, description: '가운데 콜론(:) ON/OFF' }
+          { id: 'tm1637_pins', name: 'FND 핀 CLK ( ) DIO ( )', params: ['CLK', 'DIO'], output: null, description: 'FND(4자리 7세그먼트, TM1637)를 꽂은 핀. 한 번만 두면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'tm1637_show', name: 'FND에 ( ) 보이기', params: ['VALUE'], output: null, description: '숫자·글자 무엇이든. 숫자는 오른쪽 맞춤(12, -5), 소수는 반올림(25.5 → 26 — 브릭셀 FND 는 가운데 콜론만 있고 소수점이 없다), 글자는 4칸까지 왼쪽부터·더 길면 흘러갑니다. 4칸에 안 들어가는 숫자는 ----.' },
+          { id: 'tm1637_time', name: 'FND 시계 ( ) : ( )', params: ['HOUR', 'MINUTE'], output: null, description: '12:30처럼 시·분을 콜론과 함께.' },
+          { id: 'tm1637_show_at', name: 'FND ( )칸에 ( ) 보이기', params: ['POS', 'VALUE'], output: null, description: '한 칸만 바꿉니다(1 = 왼쪽 … 4 = 오른쪽).' },
+          { id: 'tm1637_action', name: 'FND [지우기/콜론 켜기·끄기/화면 켜기·끄기]', params: ['ACTION'], output: null, description: '지우기 · 숫자는 그대로 두고 콜론만 켜기/끄기(깜빡이는 시계) · 화면 켜기/끄기.' },
+          { id: 'tm1637_level', name: 'FND 밝기 ( ) (0~7)', params: ['LEVEL'], output: null, description: '0(가장 어둡게)~7(가장 밝게). 가변저항 값 같은 변수도 됩니다.' }
         ]
       },
       {
         label: 'NeoPixel LED',
         blocks: [
-          { id: 'neopixel_setup', name: 'NeoPixel 초기화', params: ['PIN', 'LED_COUNT', 'TYPE'], output: null, description: 'NeoPixel LED 스트립 초기화' },
-          { id: 'neopixel_set_rgb', name: 'RGB 색상 설정', params: ['STRIP_NUM', 'LED_INDEX', 'R', 'G', 'B'], output: null, description: '특정 LED의 RGB 색상 설정' },
-          { id: 'neopixel_set_rgbw', name: 'RGBW 색상 설정', params: ['STRIP_NUM', 'LED_INDEX', 'R', 'G', 'B', 'W'], output: null, description: '특정 LED의 RGBW 색상 설정 (White 포함)' },
-          { id: 'neopixel_screen', name: '네오픽셀 [화면에 나타내기/모두 지우기] | 스트립 ( )', params: ['STRIP_NUM'], output: null, description: '정해 둔 색을 네오픽셀에 나타내거나, LED를 모두 끕니다.' },
-          { id: 'neopixel_brightness', name: '밝기 설정', params: ['STRIP_NUM', 'BRI'], output: null, description: '전체 밝기 조절' },
-          { id: 'neopixel_fill_rgb_all', name: '전체 색상 채우기', params: ['STRIP_NUM', 'R', 'G', 'B'], output: null, description: '모든 LED를 같은 색상으로' },
-          { id: 'neopixel_anim_rainbow', name: '무지개 애니메이션', params: ['STRIP_NUM', 'WAIT', 'LOOPS'], output: null, description: '무지개 색 순환 효과' },
-          { id: 'neopixel_anim_shift', name: '시프트 애니메이션', params: ['STRIP_NUM', 'STEPS', 'WAIT'], output: null, description: 'LED 색상을 좌/우로 회전 이동' },
-          { id: 'neopixel_anim_breathe', name: '브리딩 애니메이션', params: ['STRIP_NUM', 'R', 'G', 'B'], output: null, description: '밝기 펄스(숨쉬기) 효과' },
-          { id: 'neopixel_effect', name: '네오픽셀 효과: [차례로 켜기/차례로 끄기/한 개만 켜서 이동 →/한 개만 켜서 이동 ←/한 개만 켜서 왕복/무작위로 하나씩 켜기/무작위로 하나씩 끄기/무작위 한 개 반짝]', params: ['STRIP_NUM', 'R', 'G', 'B', 'WAIT', 'REPEAT'], output: null, description: 'LED 를 효과대로 켜고 끕니다. 속도(ms)는 한 단계마다 기다리는 시간, 횟수는 효과를 되풀이할 횟수입니다. 효과가 끝날 때까지 기다립니다.' }
+          { id: 'neopixel_pins', name: '네오픽셀 핀 ( ) LED ( )개 종류 [GRB]', params: ['PIN', 'COUNT', 'TYPE'], output: null, description: '네오픽셀을 꽂은 핀과 LED 개수. 한 번만 두면 되고 setup·loop 어디에 두어도 됩니다. 종류는 대부분 GRB.' },
+          { id: 'neopixel_led', name: '네오픽셀 ( )번 LED [색]', params: ['N', 'COLOR'], output: null, description: 'LED 하나를 색 블록의 색으로 켭니다(1 = 첫 번째 LED). 바로 나옵니다. 검은색 = 그 LED 끄기.' },
+          { id: 'neopixel_all', name: '네오픽셀 모두 [색]', params: ['COLOR'], output: null, description: '모든 LED 를 같은 색으로.' },
+          { id: 'neopixel_action', name: '네오픽셀 [모두 끄기/색을 한 칸 →/←]', params: ['ACTION'], output: null, description: '모두 끄기 · 켜진 색을 한 칸 옆으로(끝은 반대쪽 끝으로) — 기다리기와 되풀이하면 나만의 움직임.' },
+          { id: 'neopixel_level', name: '네오픽셀 밝기 ( ) %', params: ['LEVEL'], output: null, description: '0~100 %. 이 블록이 없으면 30 % 로 시작(최대는 눈부시고 USB 전류가 많다).' },
+          { id: 'neopixel_fx', name: '네오픽셀 효과 [ ] 색 [ ] 속도 ( ) ms 횟수 ( )', params: ['EFFECT', 'COLOR', 'WAIT', 'TIMES'], output: null, description: '차례로 켜기·끄기 · 한 개 이동(→ ← 왕복) · 무작위 켜기·끄기·반짝 · 무지개 · 숨쉬기 · 색 돌리기(→ ←). 끝날 때까지 기다립니다.' }
         ]
       }
     ],

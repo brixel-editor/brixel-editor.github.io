@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Configure un écran LCD I2C. L'adresse est généralement 0x27 ou 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1 : Déplacer le curseur à la ligne %2, colonne %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Déplace le curseur à la position spécifiée (Ligne/Colonne commence à 0).",
+  "BKY_LCD_ACT_CLEAR_ROW": "effacer la ligne %1",
+
+  "BKY_LCD_PRINT": "📺 LCD écrire %3 à la ligne %1 colonne %2",
+
+  "BKY_LCD_PRINT_TIP": "Écrit du texte ou un nombre à une ligne et une colonne (toutes deux à partir de 0). Fonctionne sans bloc de configuration (16×2, adresse trouvée automatiquement). Si tu écris quelque chose de plus court au même endroit, les caractères restants sont effacés. La police du LCD n'a pas de coréen, donc le coréen s'affiche en ? ; les symboles comme ° et → fonctionnent.",
+
+  "BKY_LCD_TEXT_WARN": "Les caractères absents de la police du LCD (coréen, etc.) s'affichent en ?. Utilise des lettres anglaises, des chiffres et des symboles (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Efface tout le LCD ou une ligne, allume ou éteint le rétroéclairage ou l'écran, ou décale le texte d'une case sur le côté.",
+
+  "BKY_LCD_ACT_CLEAR": "effacer l'écran",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "allumer le rétroéclairage",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "éteindre le rétroéclairage",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "allumer l'écran",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "éteindre l'écran",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "décaler le texte à gauche",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "décaler le texte à droite",
+
+  "BKY_LCD_SETUP": "📺 LCD taille %1 adresse %2",
+
+  "BKY_LCD_SETUP_TIP": "Nécessaire seulement pour un LCD 20×4 ou une adresse fixe (sans lui : 16×2, adresse trouvée automatiquement). Il peut se placer dans setup ou loop.",
+
+  "BKY_LCD_ADDR_AUTO": "automatique",
   "BKY_LED_BREATHING": "Effet de respiration",
   "BKY_LED_FLASHING": "Clignotement",
   "BKY_LED_OFF": "DÉSACTIVÉ",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4e (droite)",
   "BKY_TM1637_SETUP": "🔟Configurer FND(TM1637) broche CLK %1 broche DATA %2",
   "BKY_TM1637_SETUP_TIP": "Initialiser l’afficheur TM1637 à 4 chiffres avec les broches CLK et DATA",
+  "BKY_FND_PINS": "🔢 Broches FND CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Indique les broches auxquelles le FND (7 segments à 4 chiffres, TM1637) est branché. Un seul bloc suffit ; il peut être dans setup ou loop.",
+  "BKY_FND_SHOW": "🔢 FND afficher %1",
+  "BKY_FND_SHOW_TIP": "Affiche un nombre ou un texte. Les nombres sont alignés à droite (12, -5) ; les décimaux sont arrondis à l'entier (25.5 → 26 — ce FND n'a pas de points décimaux, seulement les deux-points au milieu). Un texte jusqu'à 4 lettres commence à gauche et un texte plus long défile d'une case à la fois. Les nombres qui ne tiennent pas sur 4 chiffres s'affichent ----.",
+  "BKY_FND_TEXT_WARN": "Le FND ne peut afficher que des lettres anglaises, des chiffres et quelques symboles (° - :). Les autres caractères (le coréen, par exemple) s'affichent en blanc.",
+  "BKY_FND_TIME": "🔢 FND horloge %1 : %2",
+  "BKY_FND_TIME_TIP": "Affiche les heures et les minutes comme 12:30 avec les deux-points allumés. Pour faire clignoter les deux-points, alterne avec «éteindre les deux-points».",
+  "BKY_FND_SHOW_AT": "🔢 FND afficher %2 au chiffre %1",
+  "BKY_FND_SHOW_AT_TIP": "Change un seul chiffre (1 = gauche … 4 = droite). Un nombre affiche son dernier chiffre ; un texte affiche sa première lettre.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Efface le FND, allume ou éteint seulement les deux-points sans changer les chiffres, ou allume ou éteint l'écran.",
+  "BKY_FND_ACT_CLEAR": "effacer",
+  "BKY_FND_ACT_COLON_ON": "allumer les deux-points",
+  "BKY_FND_ACT_COLON_OFF": "éteindre les deux-points",
+  "BKY_FND_ACT_ON": "allumer l'écran",
+  "BKY_FND_ACT_OFF": "éteindre l'écran",
+  "BKY_FND_LEVEL": "🔢 FND luminosité %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Règle la luminosité de 0 (la plus faible) à 7 (la plus forte). Tu peux utiliser une variable, comme la valeur d'un potentiomètre.",
   "BKY_TM1637_SHOW_MINUS": "Afficher le signe moins",
   "BKY_TONE_OUT": "Jouer un son de %2 Hz sur la broche %1 pendant %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Joue un son d'une fréquence spécifique depuis une broche spécifiée.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Éteindre au hasard un par un",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Une lumière au hasard clignote",
   "BKY_NEO_EFFECT_TIP": "Joue un effet lumineux : allumer ou éteindre un par un, une lumière qui se déplace (→ ← va-et-vient), allumer ou éteindre au hasard, ou un scintillement au hasard. La vitesse est l'attente par étape (ms) ; Fois est le nombre de répétitions. Attend la fin de l'effet.",
+  "BKY_NEOX_PINS": "💡 NeoPixel broche %1 LED %2 type %3",
+  "BKY_NEOX_PINS_TIP": "Indique la broche et le nombre de LED. Nécessaire une seule fois, dans setup ou loop. La plupart des anneaux et bandes sont de type GRB (si les couleurs sont fausses, choisis un autre type).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED n° %1 couleur %2",
+  "BKY_NEOX_LED_TIP": "Allume une LED (1 = première LED) d'une couleur. Ça s'affiche tout de suite. Choisis noir pour éteindre seulement cette LED.",
+  "BKY_NEOX_ALL": "💡 NeoPixel toutes les LED %1",
+  "BKY_NEOX_ALL_TIP": "Allume toutes les LED de la même couleur.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Éteint toutes les LED ou décale chaque couleur d'une LED (la dernière passe à l'autre bout). Répète le décalage avec une pause pour créer ta propre animation.",
+  "BKY_NEOX_ACT_OFF": "tout éteindre",
+  "BKY_NEOX_ACT_RIGHT": "décaler les couleurs d'un cran →",
+  "BKY_NEOX_ACT_LEFT": "décaler les couleurs d'un cran ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel luminosité %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Règle la luminosité de 0~100 %. Sans ce bloc, elle commence à 30 % (la luminosité maximale éblouit et consomme beaucoup de courant USB).",
+  "BKY_NEOX_FX": "💡 NeoPixel effet %1 couleur %2 vitesse %3 ms fois %4",
+  "BKY_NEOX_FX_TIP": "Montre un effet de lumière et attend la fin. Vitesse = attente par étape (ms), fois = nombre de répétitions. Arc-en-ciel n'utilise pas la couleur ; faire tourner les couleurs déplace celles qui sont déjà allumées.",
+  "BKY_NEOX_FX_RAINBOW": "Arc-en-ciel",
+  "BKY_NEOX_FX_BREATHE": "Respiration (monte et baisse doucement)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Faire tourner les couleurs →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Faire tourner les couleurs ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

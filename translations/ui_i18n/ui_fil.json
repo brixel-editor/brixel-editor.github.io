@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Nagsi-setup ng I2C LCD. Karaniwan ang address ay 0x27 o 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Ilipat ang Cursor sa Row %2 Col %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Inililipat ang cursor sa tinukoy na posisyon. (Ang Row/Col ay nagsisimula sa 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "burahin ang row %1",
+
+  "BKY_LCD_PRINT": "📺 LCD isulat ang %3 sa row %1 col %2",
+
+  "BKY_LCD_PRINT_TIP": "Nagsusulat ng teksto o numero sa isang row at column (parehong nagsisimula sa 0). Gumagana kahit walang setup block (16×2, kusang hinahanap ang address). Kapag mas maikli ang isinulat sa parehong lugar, kusang buburahin ang matitirang karakter. Walang Korean sa font ng LCD, kaya ? ang lalabas sa Korean; gumagana ang mga simbolo tulad ng ° at →.",
+
+  "BKY_LCD_TEXT_WARN": "Ang mga karakter na wala sa font ng LCD (tulad ng Korean) ay lalabas na ?. Gumamit ng English letters, numero at simbolo (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Binubura ang buong LCD o isang row, binubuksan o pinapatay ang backlight o screen, o inililipat ang teksto nang isang espasyo sa gilid.",
+
+  "BKY_LCD_ACT_CLEAR": "burahin ang screen",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "buksan ang backlight",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "patayin ang backlight",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "buksan ang screen",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "patayin ang screen",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "ilipat ang teksto pakaliwa",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "ilipat ang teksto pakanan",
+
+  "BKY_LCD_SETUP": "📺 LCD laki %1 address %2",
+
+  "BKY_LCD_SETUP_TIP": "Kailangan lang para sa 20×4 na LCD o nakapirming address (kung wala: 16×2, kusang hinahanap ang address). Pwede itong ilagay sa setup o loop.",
+
+  "BKY_LCD_ADDR_AUTO": "awtomatiko",
   "BKY_LED_BREATHING": "Epekto ng Paghinga",
   "BKY_LED_FLASHING": "Kumikislap",
   "BKY_LED_OFF": "I-off",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4. (oikea)",
   "BKY_TM1637_SETUP": "🔟Määritä FND(TM1637) CLK-nasta %1 DATA-nasta %2",
   "BKY_TM1637_SETUP_TIP": "Alusta TM1637 4-numeroinen näyttö CLK- ja DATA-nastoilla",
+  "BKY_FND_PINS": "🔢 Mga pin ng FND CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Sinasabi kung aling mga pin nakakabit ang FND (4-digit na 7-segment, TM1637). Isang beses lang kailangan at puwedeng ilagay sa setup o loop.",
+  "BKY_FND_SHOW": "🔢 FND ipakita ang %1",
+  "BKY_FND_SHOW_TIP": "Nagpapakita ng numero o teksto. Nakahanay sa kanan ang mga numero (12, -5); ang mga decimal ay ni-round sa buong numero (25.5 → 26 — walang decimal point ang FND na ito, tanging ang colon sa gitna). Ang tekstong hanggang 4 na letra ay nagsisimula sa kaliwa at ang mas mahaba ay gumagalaw nang isang espasyo bawat beses. Ang mga numerong hindi kasya sa 4 na digit ay makikitang ----.",
+  "BKY_FND_TEXT_WARN": "Mga letrang Ingles, numero at ilang simbolo (° - :) lang ang kayang ipakita ng FND. Ang ibang karakter (tulad ng Korean) ay lalabas na blangko.",
+  "BKY_FND_TIME": "🔢 FND orasan %1 : %2",
+  "BKY_FND_TIME_TIP": "Ipinapakita ang oras at minuto tulad ng 12:30 na may tutuldok. Para kumurap ang tutuldok, salitan ang gamit sa «patayin ang tutuldok».",
+  "BKY_FND_SHOW_AT": "🔢 FND ipakita ang %2 sa digit %1",
+  "BKY_FND_SHOW_AT_TIP": "Isang digit lang ang binabago (1 = kaliwa … 4 = kanan). Ang numero ay nagpapakita ng huling digit; ang teksto ay ng unang letra.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Binubura ang FND, o binubuksan o pinapatay ang tutuldok lang nang hindi binabago ang mga digit, o binubuksan o pinapatay ang screen.",
+  "BKY_FND_ACT_CLEAR": "burahin",
+  "BKY_FND_ACT_COLON_ON": "buksan ang tutuldok",
+  "BKY_FND_ACT_COLON_OFF": "patayin ang tutuldok",
+  "BKY_FND_ACT_ON": "buksan ang screen",
+  "BKY_FND_ACT_OFF": "patayin ang screen",
+  "BKY_FND_LEVEL": "🔢 FND liwanag %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Itinatakda ang liwanag mula 0 (pinakamadilim) hanggang 7 (pinakamaliwanag). Puwede ring gumamit ng variable, tulad ng halaga ng knob.",
   "BKY_TM1637_SHOW_MINUS": "Näytä miinus",
   "BKY_TONE_OUT": "Patugtugin ang %2 Hz na Tunog mula sa Pin %1 sa loob ng %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Nagpapatugtog ng tunog ng partikular na frequency mula sa tinukoy na pin.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Patayin nang isa-isa nang random",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Random na isang LED ang kumukurap",
   "BKY_NEO_EFFECT_TIP": "Nagpapatugtog ng epekto ng ilaw: pagsindi o pagpatay nang isa-isa, isang gumagalaw na ilaw (→ ← pabalik-balik), random na pagsindi o pagpatay, o random na pagkislap. Ang bilis ay ang paghihintay bawat hakbang (ms), ang Beses ay kung ilang beses uulitin. Maghihintay hanggang matapos ang epekto.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 uri %3",
+  "BKY_NEOX_PINS_TIP": "Sinasabi ang pin at kung ilan ang LED. Isang beses lang kailangan at puwede sa setup o loop. Karamihan ng ring at strip ay uri GRB (kung mali ang labas ng kulay, pumili ng ibang uri).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED bilang %1 kulay %2",
+  "BKY_NEOX_LED_TIP": "Sinisindihan ang isang LED (1 = unang LED) sa isang kulay. Lalabas agad. Piliin ang itim para patayin lang ang LED na iyon.",
+  "BKY_NEOX_ALL": "💡 NeoPixel lahat ng LED %1",
+  "BKY_NEOX_ALL_TIP": "Sinisindihan ang lahat ng LED sa parehong kulay.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Pinapatay ang lahat ng LED o inililipat ang bawat kulay nang isang LED (ang huli ay pupunta sa kabilang dulo). Ulitin ang paglipat kasama ang paghihintay para makagawa ng sarili mong animation.",
+  "BKY_NEOX_ACT_OFF": "patayin lahat",
+  "BKY_NEOX_ACT_RIGHT": "ilipat ang kulay nang isang hakbang →",
+  "BKY_NEOX_ACT_LEFT": "ilipat ang kulay nang isang hakbang ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel liwanag %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Itinatakda ang liwanag mula 0~100 %. Kung walang block na ito, magsisimula ito sa 30 % (nakakasilaw ang pinakamaliwanag at malakas gumamit ng kuryente ng USB).",
+  "BKY_NEOX_FX": "💡 NeoPixel epekto %1 kulay %2 bilis %3 ms beses %4",
+  "BKY_NEOX_FX_TIP": "Nagpapakita ng epekto ng ilaw at naghihintay hanggang matapos. Bilis = hintay sa bawat hakbang (ms), beses = ilang beses uulitin. Hindi gumagamit ng kulay ang bahaghari; ang pag-ikot ng kulay ay iniikot ang mga kulay na nakasindi na.",
+  "BKY_NEOX_FX_RAINBOW": "Bahaghari",
+  "BKY_NEOX_FX_BREATHE": "Paghinga (dahan-dahang lumiliwanag at dumidilim)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Ikutin ang kulay →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Ikutin ang kulay ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

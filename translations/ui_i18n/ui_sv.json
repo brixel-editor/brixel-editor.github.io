@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Ställer in I2C LCD. Vanligtvis är adressen 0x27 eller 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Flytta markör till Rad %2 Kol %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Flyttar markören till angiven position. (Rad/Kol startar från 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "rensa rad %1",
+
+  "BKY_LCD_PRINT": "📺 LCD skriv %3 på rad %1 kol %2",
+
+  "BKY_LCD_PRINT_TIP": "Skriver text eller ett tal på en rad och kolumn (båda från 0). Fungerar utan inställningsblock (16×2, adressen hittas automatiskt). Om du skriver något kortare på samma plats raderas de överblivna tecknen. LCD-teckensnittet har ingen koreanska, så koreanska visas som ?; symboler som ° och → fungerar.",
+
+  "BKY_LCD_TEXT_WARN": "Tecken som LCD-teckensnittet saknar (t.ex. koreanska) visas som ?. Använd engelska bokstäver, siffror och symboler (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Rensar hela LCD:n eller en rad, slår på eller av bakgrundsbelysning eller skärm, eller flyttar texten ett steg åt sidan.",
+
+  "BKY_LCD_ACT_CLEAR": "rensa skärmen",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "bakgrundsbelysning på",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "bakgrundsbelysning av",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "skärm på",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "skärm av",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "flytta text åt vänster",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "flytta text åt höger",
+
+  "BKY_LCD_SETUP": "📺 LCD storlek %1 adress %2",
+
+  "BKY_LCD_SETUP_TIP": "Behövs bara för en 20×4-LCD eller en fast adress (utan: 16×2, adressen hittas automatiskt). Den kan sitta i setup eller loop.",
+
+  "BKY_LCD_ADDR_AUTO": "automatisk",
   "BKY_LED_BREATHING": "Andningseffekt",
   "BKY_LED_FLASHING": "Blinkande",
   "BKY_LED_OFF": "AV",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4:e (höger)",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) inställning CLK pin %1 DATA pin %2",
   "BKY_TM1637_SETUP_TIP": "Initiera TM1637 4-siffrig display med CLK- och DATA-pinnar",
+  "BKY_FND_PINS": "🔢 FND-pinnar CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Talar om vilka pinnar FND (4-siffrig 7-segment, TM1637) är kopplad till. Behövs bara en gång och kan ligga i setup eller loop.",
+  "BKY_FND_SHOW": "🔢 FND visa %1",
+  "BKY_FND_SHOW_TIP": "Visar ett tal eller en text. Tal högerjusteras (12, -5); decimaltal avrundas till heltal (25.5 → 26 — den här FND:n har inga decimalpunkter, bara kolonet i mitten). Text upp till 4 bokstäver börjar till vänster och längre text rullar ett steg i taget. Tal som inte ryms på 4 siffror visas som ----.",
+  "BKY_FND_TEXT_WARN": "FND kan bara visa engelska bokstäver, siffror och några tecken (° - :). Andra tecken (till exempel koreanska) visas som tomma.",
+  "BKY_FND_TIME": "🔢 FND klocka %1 : %2",
+  "BKY_FND_TIME_TIP": "Visar timmar och minuter som 12:30 med kolonet tänt. Låt kolonet blinka genom att växla med «kolon av».",
+  "BKY_FND_SHOW_AT": "🔢 FND visa %2 på plats %1",
+  "BKY_FND_SHOW_AT_TIP": "Ändrar bara en plats (1 = vänster … 4 = höger). Ett tal visar sin sista siffra; text visar sin första bokstav.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Rensar FND, slår bara på eller av kolonet utan att ändra siffrorna, eller slår på eller av skärmen.",
+  "BKY_FND_ACT_CLEAR": "rensa",
+  "BKY_FND_ACT_COLON_ON": "kolon på",
+  "BKY_FND_ACT_COLON_OFF": "kolon av",
+  "BKY_FND_ACT_ON": "skärm på",
+  "BKY_FND_ACT_OFF": "skärm av",
+  "BKY_FND_LEVEL": "🔢 FND ljusstyrka %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Ställer in ljusstyrkan från 0 (mörkast) till 7 (ljusast). Du kan använda en variabel, till exempel värdet från en ratt.",
   "BKY_TM1637_SHOW_MINUS": "Visa minus",
   "BKY_TONE_OUT": "Spela %2 Hz ljud från Pin %1 i %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Spelar ljud med specifik frekvens från angiven pin.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Släck slumpmässigt en i taget",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Slumpmässig lysdiod blinkar",
   "BKY_NEO_EFFECT_TIP": "Spelar en ljuseffekt: tänd eller släck en i taget, ett rörligt ljus (→ ← fram och tillbaka), slumpmässig tändning eller släckning, eller slumpmässig blinkning. Hastighet är väntetiden per steg (ms), Gånger är antal upprepningar. Väntar tills effekten är klar.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 typ %3",
+  "BKY_NEOX_PINS_TIP": "Anger vilken pin och hur många LED som finns. Behövs bara en gång och kan ligga i setup eller loop. De flesta ringar och list är typ GRB (blir färgerna fel, välj en annan typ).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED %1 färg %2",
+  "BKY_NEOX_LED_TIP": "Tänder en LED (1 = första LED) i en färg. Syns direkt. Välj svart för att släcka just den LED.",
+  "BKY_NEOX_ALL": "💡 NeoPixel alla LED %1",
+  "BKY_NEOX_ALL_TIP": "Tänder alla LED i samma färg.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Släcker alla LED eller flyttar varje färg en LED åt sidan (den sista hoppar till andra änden). Upprepa flyttandet med en paus för att göra din egen animation.",
+  "BKY_NEOX_ACT_OFF": "släck allt",
+  "BKY_NEOX_ACT_RIGHT": "flytta färgerna ett steg →",
+  "BKY_NEOX_ACT_LEFT": "flytta färgerna ett steg ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel ljusstyrka %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Ställer in ljusstyrkan från 0~100 %. Utan detta block börjar den på 30 % (full ljusstyrka bländar och drar mycket USB-ström).",
+  "BKY_NEOX_FX": "💡 NeoPixel effekt %1 färg %2 hastighet %3 ms gånger %4",
+  "BKY_NEOX_FX_TIP": "Visar en ljuseffekt och väntar tills den är slut. Hastighet = väntetid per steg (ms), gånger = hur många gånger den upprepas. Regnbåge använder inte färgen; snurra färger flyttar de färger som redan lyser.",
+  "BKY_NEOX_FX_RAINBOW": "Regnbåge",
+  "BKY_NEOX_FX_BREATHE": "Andas (långsamt ljusare och mörkare)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Snurra färger →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Snurra färger ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

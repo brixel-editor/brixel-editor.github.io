@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "设置 I2C LCD。通常地址为 0x27 或 0x3F。",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: 移动光标到第 %2 行第 %3 列",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "将光标移动到指定位置。（行/列从 0 开始）",
+  "BKY_LCD_ACT_CLEAR_ROW": "清除第 %1 行",
+
+  "BKY_LCD_PRINT": "📺 LCD 在第 %1 行第 %2 列写入 %3",
+
+  "BKY_LCD_PRINT_TIP": "在某一行某一列(都从0开始)写入文字或数字。没有设置积木也能直接使用(16×2,地址自动查找)。在同一位置写入更短的内容时,多出来的字符会自动清除。LCD 字库里没有韩文,所以韩文会显示为?;° 和 → 这样的符号可以显示。",
+
+  "BKY_LCD_TEXT_WARN": "LCD 字库里没有的字符(如韩文)会显示为?。请使用英文字母、数字和符号(°)。",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "清除整个 LCD 屏幕或其中一行,打开或关闭背光或屏幕,或者把屏幕上的文字向旁边移动一格。",
+
+  "BKY_LCD_ACT_CLEAR": "清除屏幕",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "打开背光",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "关闭背光",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "打开屏幕",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "关闭屏幕",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "文字左移一格",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "文字右移一格",
+
+  "BKY_LCD_SETUP": "📺 LCD 尺寸 %1 地址 %2",
+
+  "BKY_LCD_SETUP_TIP": "只有使用 20×4 的 LCD 或想自己指定地址时才需要(没有它就是 16×2,地址自动查找)。放在 setup 或 loop 里都可以。",
+
+  "BKY_LCD_ADDR_AUTO": "自动",
   "BKY_LED_BREATHING": "呼吸效果",
   "BKY_LED_FLASHING": "闪烁",
   "BKY_LED_OFF": "关",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "第4位（右）",
   "BKY_TM1637_SETUP": "🔟设置 FND(TM1637) CLK 引脚 %1 DATA 引脚 %2",
   "BKY_TM1637_SETUP_TIP": "使用 CLK 和 DATA 引脚初始化 TM1637 四位数显示器",
+  "BKY_FND_PINS": "🔢 FND 引脚 CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "告诉程序 FND（4 位 7 段数码管，TM1637）接在哪些引脚上。只需要一个，放在 setup 或 loop 里都可以。",
+  "BKY_FND_SHOW": "🔢 FND 显示 %1",
+  "BKY_FND_SHOW_TIP": "显示数字或文字。数字靠右对齐（12, -5）；小数会四舍五入成整数（25.5 → 26 — 这个 FND 没有小数点，只有中间的冒号）。最多 4 个字母的文字从左边开始显示，更长的文字会一格一格滚动。放不进 4 位的数字会显示为 ----。",
+  "BKY_FND_TEXT_WARN": "FND 只能显示英文字母、数字和少数符号（° - :）。其他文字（比如韩文）会显示为空白。",
+  "BKY_FND_TIME": "🔢 FND 时钟 %1 : %2",
+  "BKY_FND_TIME_TIP": "像 12:30 这样显示时和分，并点亮冒号。想让冒号闪烁，请和「关闭冒号」交替使用。",
+  "BKY_FND_SHOW_AT": "🔢 FND 在第 %1 位显示 %2",
+  "BKY_FND_SHOW_AT_TIP": "只改变一位（1 = 左 … 4 = 右）。数字显示它的最后一位，文字显示第一个字母。",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "清除 FND，或者不改变数字、只打开或关闭冒号，或者打开或关闭屏幕。",
+  "BKY_FND_ACT_CLEAR": "清除",
+  "BKY_FND_ACT_COLON_ON": "打开冒号",
+  "BKY_FND_ACT_COLON_OFF": "关闭冒号",
+  "BKY_FND_ACT_ON": "打开屏幕",
+  "BKY_FND_ACT_OFF": "关闭屏幕",
+  "BKY_FND_LEVEL": "🔢 FND 亮度 %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "把亮度设为 0（最暗）到 7（最亮）。也可以用变量，比如旋钮的值。",
   "BKY_TM1637_SHOW_MINUS": "显示负号",
   "BKY_TONE_OUT": "从引脚 %1 播放 %2 赫兹的声音，持续 %3 毫秒",
   "BKY_TONE_OUT_TOOLTIP": "从指定引脚播放特定频率的声音。",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "随机逐个熄灭",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "随机单灯闪烁",
   "BKY_NEO_EFFECT_TIP": "播放灯光效果：依次点亮或熄灭、单个灯移动（→ ← 往返）、随机逐个点亮或熄灭、随机闪烁。速度是每一步等待的时间（毫秒），次数是重复次数。会等到效果结束。",
+  "BKY_NEOX_PINS": "💡 NeoPixel 引脚 %1 LED %2 个 类型 %3",
+  "BKY_NEOX_PINS_TIP": "告诉电路 NeoPixel 接在哪个引脚以及有几个 LED。只需要一次，放在 setup 或 loop 里都可以。大多数灯环和灯带是 GRB 类型（如果颜色不对，就换一种类型）。",
+  "BKY_NEOX_LED": "💡 NeoPixel 第 %1 个 LED 颜色 %2",
+  "BKY_NEOX_LED_TIP": "用选好的颜色点亮一个 LED（1 = 第一个 LED）。马上就会显示。选黑色就只关掉这个 LED。",
+  "BKY_NEOX_ALL": "💡 NeoPixel 所有 LED %1",
+  "BKY_NEOX_ALL_TIP": "让所有 LED 亮起同一种颜色。",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "关掉所有 LED，或者把每种颜色向旁边移动一格（最后一个移到另一端）。把移动和等待一起重复，就能做出自己的动画。",
+  "BKY_NEOX_ACT_OFF": "全部关掉",
+  "BKY_NEOX_ACT_RIGHT": "颜色移一格 →",
+  "BKY_NEOX_ACT_LEFT": "颜色移一格 ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel 亮度 %1 %",
+  "BKY_NEOX_LEVEL_TIP": "把亮度设为 0~100 %。没有这个积木时从 30 % 开始（最大亮度很刺眼，还会用掉很多 USB 电流）。",
+  "BKY_NEOX_FX": "💡 NeoPixel 效果 %1 颜色 %2 速度 %3 ms 次数 %4",
+  "BKY_NEOX_FX_TIP": "显示灯光效果并等它结束。速度 = 每一步等待的时间（ms），次数 = 重复几次。彩虹不使用颜色；转动颜色会转动已经亮着的颜色。",
+  "BKY_NEOX_FX_RAINBOW": "彩虹",
+  "BKY_NEOX_FX_BREATHE": "呼吸（慢慢变亮再变暗）",
+  "BKY_NEOX_FX_SPIN_RIGHT": "转动颜色 →",
+  "BKY_NEOX_FX_SPIN_LEFT": "转动颜色 ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Configura la LCD I2C. Generalmente la dirección es 0x27 o 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Mover Cursor a Fila %2 Col %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Mueve el cursor a la posición especificada. (Fila/Columna comienza en 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "borrar fila %1",
+
+  "BKY_LCD_PRINT": "📺 LCD escribir %3 en fila %1 col %2",
+
+  "BKY_LCD_PRINT_TIP": "Escribe texto o un número en una fila y una columna (ambas desde 0). Funciona sin bloque de configuración (16×2, dirección encontrada automáticamente). Si escribes algo más corto en el mismo lugar, se borran los caracteres sobrantes. La fuente del LCD no tiene coreano, por eso el coreano se ve como ?; los símbolos como ° y → sí funcionan.",
+
+  "BKY_LCD_TEXT_WARN": "Los caracteres que la fuente del LCD no tiene (coreano, etc.) se ven como ?. Usa letras inglesas, números y símbolos (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Borra todo el LCD o una fila, enciende o apaga la luz de fondo o la pantalla, o mueve el texto un espacio hacia un lado.",
+
+  "BKY_LCD_ACT_CLEAR": "borrar pantalla",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "encender luz de fondo",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "apagar luz de fondo",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "encender pantalla",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "apagar pantalla",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "mover texto a la izquierda",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "mover texto a la derecha",
+
+  "BKY_LCD_SETUP": "📺 LCD tamaño %1 dirección %2",
+
+  "BKY_LCD_SETUP_TIP": "Solo hace falta para un LCD de 20×4 o una dirección fija (sin él: 16×2, dirección encontrada automáticamente). Puede ir en setup o en loop.",
+
+  "BKY_LCD_ADDR_AUTO": "automática",
   "BKY_LED_BREATHING": "Efecto de Respiración",
   "BKY_LED_FLASHING": "Parpadeo",
   "BKY_LED_OFF": "APAGADO",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4.º (derecha)",
   "BKY_TM1637_SETUP": "🔟Configurar FND(TM1637) pin CLK %1 pin DATA %2",
   "BKY_TM1637_SETUP_TIP": "Inicializar pantalla TM1637 de 4 dígitos con pines CLK y DATA",
+  "BKY_FND_PINS": "🔢 Pines FND CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Indica a qué pines está conectado el FND (7 segmentos de 4 dígitos, TM1637). Solo se necesita una vez; puede ir en setup o en loop.",
+  "BKY_FND_SHOW": "🔢 FND mostrar %1",
+  "BKY_FND_SHOW_TIP": "Muestra un número o un texto. Los números se alinean a la derecha (12, -5); los decimales se redondean a números enteros (25.5 → 26 — este FND no tiene puntos decimales, solo los dos puntos del centro). El texto de hasta 4 letras empieza por la izquierda y, si es más largo, se desplaza un espacio cada vez. Los números que no caben en 4 dígitos se ven como ----.",
+  "BKY_FND_TEXT_WARN": "El FND solo puede mostrar letras inglesas, números y algunos símbolos (° - :). Otros caracteres (como el coreano) aparecen en blanco.",
+  "BKY_FND_TIME": "🔢 FND reloj %1 : %2",
+  "BKY_FND_TIME_TIP": "Muestra horas y minutos como 12:30 con los dos puntos encendidos. Para que los dos puntos parpadeen, alterna con «apagar dos puntos».",
+  "BKY_FND_SHOW_AT": "🔢 FND mostrar %2 en el dígito %1",
+  "BKY_FND_SHOW_AT_TIP": "Cambia solo un dígito (1 = izquierda … 4 = derecha). Un número muestra su última cifra; un texto muestra su primera letra.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Borra el FND, enciende o apaga solo los dos puntos sin cambiar los dígitos, o enciende o apaga la pantalla.",
+  "BKY_FND_ACT_CLEAR": "borrar",
+  "BKY_FND_ACT_COLON_ON": "encender dos puntos",
+  "BKY_FND_ACT_COLON_OFF": "apagar dos puntos",
+  "BKY_FND_ACT_ON": "encender pantalla",
+  "BKY_FND_ACT_OFF": "apagar pantalla",
+  "BKY_FND_LEVEL": "🔢 FND brillo %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Fija el brillo de 0 (más tenue) a 7 (más brillante). Puedes usar una variable, como el valor de una perilla.",
   "BKY_TM1637_SHOW_MINUS": "Mostrar signo menos",
   "BKY_TONE_OUT": "Reproducir Sonido de %2 Hz desde el Pin %1 durante %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Reproduce un sonido de una frecuencia específica desde el pin especificado.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Apagar al azar uno a uno",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Una luz al azar parpadea",
   "BKY_NEO_EFFECT_TIP": "Reproduce un efecto de luz: encender o apagar uno a uno, una luz que se mueve (→ ← ida y vuelta), encender o apagar al azar, o un parpadeo al azar. La velocidad es la espera por paso (ms); Veces es cuántas veces se repite. Espera hasta que termina el efecto.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 tipo %3",
+  "BKY_NEOX_PINS_TIP": "Indica el pin y el número de LED. Se necesita una sola vez y puede ir en setup o en loop. La mayoría de los anillos y tiras son de tipo GRB (si los colores salen mal, elige otro tipo).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED %1 color %2",
+  "BKY_NEOX_LED_TIP": "Enciende un LED (1 = primer LED) de un color. Se ve al instante. Elige negro para apagar solo ese LED.",
+  "BKY_NEOX_ALL": "💡 NeoPixel todos los LED %1",
+  "BKY_NEOX_ALL_TIP": "Enciende todos los LED del mismo color.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Apaga todos los LED o mueve cada color un LED hacia el lado (el último pasa al otro extremo). Repite el movimiento con una espera para crear tu propia animación.",
+  "BKY_NEOX_ACT_OFF": "apagar todo",
+  "BKY_NEOX_ACT_RIGHT": "mover colores un paso →",
+  "BKY_NEOX_ACT_LEFT": "mover colores un paso ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel brillo %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Fija el brillo de 0~100 %. Sin este bloque empieza en 30 % (el brillo máximo deslumbra y gasta mucha corriente USB).",
+  "BKY_NEOX_FX": "💡 NeoPixel efecto %1 color %2 velocidad %3 ms veces %4",
+  "BKY_NEOX_FX_TIP": "Muestra un efecto de luz y espera a que termine. Velocidad = espera por paso (ms), veces = cuántas veces se repite. Arcoíris no usa el color; girar colores mueve los colores que ya están encendidos.",
+  "BKY_NEOX_FX_RAINBOW": "Arcoíris",
+  "BKY_NEOX_FX_BREATHE": "Respirar (sube y baja la luz despacio)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Girar colores →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Girar colores ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

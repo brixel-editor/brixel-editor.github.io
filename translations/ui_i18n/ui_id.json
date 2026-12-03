@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Menyiapkan LCD I2C. Biasanya alamatnya adalah 0x27 atau 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Pindahkan Kursor ke Baris %2 Kolom %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Memindahkan kursor ke posisi yang ditentukan. (Baris/Kolom dimulai dari 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "hapus baris %1",
+
+  "BKY_LCD_PRINT": "📺 LCD tulis %3 di baris %1 kolom %2",
+
+  "BKY_LCD_PRINT_TIP": "Menulis teks atau angka pada baris dan kolom (keduanya mulai dari 0). Bisa dipakai tanpa blok pengaturan (16×2, alamat dicari otomatis). Jika menulis yang lebih pendek di tempat yang sama, sisa karakter terhapus sendiri. Font LCD tidak punya huruf Korea, jadi tulisan Korea tampil sebagai ?; simbol seperti ° dan → bisa tampil.",
+
+  "BKY_LCD_TEXT_WARN": "Karakter yang tidak ada di font LCD (seperti huruf Korea) tampil sebagai ?. Pakai huruf Inggris, angka, dan simbol (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Menghapus seluruh layar LCD atau satu baris, menyalakan atau mematikan lampu latar atau layar, atau menggeser teks satu kotak ke samping.",
+
+  "BKY_LCD_ACT_CLEAR": "hapus layar",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "nyalakan lampu latar",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "matikan lampu latar",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "nyalakan layar",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "matikan layar",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "geser teks ke kiri",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "geser teks ke kanan",
+
+  "BKY_LCD_SETUP": "📺 LCD ukuran %1 alamat %2",
+
+  "BKY_LCD_SETUP_TIP": "Hanya perlu untuk LCD 20×4 atau alamat tetap (tanpa blok ini: 16×2, alamat dicari otomatis). Boleh diletakkan di setup atau loop.",
+
+  "BKY_LCD_ADDR_AUTO": "otomatis",
   "BKY_LED_BREATHING": "Efek Bernapas",
   "BKY_LED_FLASHING": "Berkedip",
   "BKY_LED_OFF": "MATI",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4 (kanan)",
   "BKY_TM1637_SETUP": "🔟Atur FND(TM1637) pin CLK %1 pin DATA %2",
   "BKY_TM1637_SETUP_TIP": "Inisialisasi layar TM1637 4-digit dengan pin CLK dan DATA",
+  "BKY_FND_PINS": "🔢 Pin FND CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Memberi tahu pin tempat FND (7-segmen 4 digit, TM1637) dipasang. Cukup sekali dan boleh di setup atau loop.",
+  "BKY_FND_SHOW": "🔢 FND tampilkan %1",
+  "BKY_FND_SHOW_TIP": "Menampilkan angka atau teks. Angka rata kanan (12, -5); angka desimal dibulatkan menjadi bilangan bulat (25.5 → 26 — FND ini tidak punya titik desimal, hanya titik dua di tengah). Teks sampai 4 huruf mulai dari kiri dan teks yang lebih panjang bergeser satu kotak demi satu kotak. Angka yang tidak muat di 4 digit tampil sebagai ----.",
+  "BKY_FND_TEXT_WARN": "FND hanya bisa menampilkan huruf Inggris, angka, dan beberapa simbol (° - :). Karakter lain (misalnya Korea) tampil kosong.",
+  "BKY_FND_TIME": "🔢 FND jam %1 : %2",
+  "BKY_FND_TIME_TIP": "Menampilkan jam dan menit seperti 12:30 dengan titik dua menyala. Agar titik dua berkedip, gunakan bergantian dengan «matikan titik dua».",
+  "BKY_FND_SHOW_AT": "🔢 FND tampilkan %2 di digit %1",
+  "BKY_FND_SHOW_AT_TIP": "Hanya mengubah satu digit (1 = kiri … 4 = kanan). Angka menampilkan digit terakhirnya; teks menampilkan huruf pertamanya.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Menghapus FND, atau menyalakan atau mematikan titik dua saja tanpa mengubah angka, atau menyalakan atau mematikan layar.",
+  "BKY_FND_ACT_CLEAR": "hapus",
+  "BKY_FND_ACT_COLON_ON": "nyalakan titik dua",
+  "BKY_FND_ACT_COLON_OFF": "matikan titik dua",
+  "BKY_FND_ACT_ON": "nyalakan layar",
+  "BKY_FND_ACT_OFF": "matikan layar",
+  "BKY_FND_LEVEL": "🔢 FND kecerahan %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Mengatur kecerahan dari 0 (paling redup) sampai 7 (paling terang). Kamu boleh memakai variabel, seperti nilai potensiometer.",
   "BKY_TM1637_SHOW_MINUS": "Tampilkan tanda minus",
   "BKY_TONE_OUT": "Mainkan Suara %2 Hz dari Pin %1 selama %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Memainkan suara dengan frekuensi tertentu dari pin yang ditentukan.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Matikan acak satu per satu",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Satu LED acak berkedip",
   "BKY_NEO_EFFECT_TIP": "Memutar efek cahaya: menyalakan atau mematikan satu per satu, satu lampu bergerak (→ ← bolak-balik), menyalakan atau mematikan secara acak, atau kedipan acak. Kecepatan adalah waktu tunggu per langkah (ms), Kali adalah jumlah pengulangan. Menunggu sampai efek selesai.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 jenis %3",
+  "BKY_NEOX_PINS_TIP": "Memberi tahu pin dan jumlah LED. Hanya perlu sekali dan boleh di setup atau loop. Kebanyakan cincin dan strip berjenis GRB (kalau warnanya salah, pilih jenis lain).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED ke-%1 warna %2",
+  "BKY_NEOX_LED_TIP": "Menyalakan satu LED (1 = LED pertama) dengan satu warna. Langsung terlihat. Pilih hitam untuk mematikan LED itu saja.",
+  "BKY_NEOX_ALL": "💡 NeoPixel semua LED %1",
+  "BKY_NEOX_ALL_TIP": "Menyalakan semua LED dengan warna yang sama.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Mematikan semua LED atau menggeser setiap warna satu LED (yang terakhir pindah ke ujung lain). Ulangi geseran dengan menunggu untuk membuat animasimu sendiri.",
+  "BKY_NEOX_ACT_OFF": "matikan semua",
+  "BKY_NEOX_ACT_RIGHT": "geser warna satu langkah →",
+  "BKY_NEOX_ACT_LEFT": "geser warna satu langkah ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel kecerahan %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Mengatur kecerahan dari 0~100 %. Tanpa blok ini mulai dari 30 % (kecerahan penuh menyilaukan dan memakai banyak arus USB).",
+  "BKY_NEOX_FX": "💡 NeoPixel efek %1 warna %2 kecepatan %3 ms kali %4",
+  "BKY_NEOX_FX_TIP": "Menampilkan efek cahaya dan menunggu sampai selesai. Kecepatan = waktu tunggu tiap langkah (ms), kali = berapa kali diulang. Pelangi tidak memakai warna; putar warna menggerakkan warna yang sudah menyala.",
+  "BKY_NEOX_FX_RAINBOW": "Pelangi",
+  "BKY_NEOX_FX_BREATHE": "Bernapas (pelan terang lalu redup)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Putar warna →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Putar warna ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

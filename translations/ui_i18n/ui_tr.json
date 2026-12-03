@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "I2C LCD'yi kurar. Genellikle adres 0x27 veya 0x3F'dir.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: İmleci Satır %2 Sütun %3'e Taşı",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "İmleci belirtilen konuma taşır. (Satır/Sütun 0'dan başlar)",
+  "BKY_LCD_ACT_CLEAR_ROW": "%1. satırı temizle",
+
+  "BKY_LCD_PRINT": "📺 LCD %1. satır %2. sütuna %3 yaz",
+
+  "BKY_LCD_PRINT_TIP": "Bir satıra ve sütuna metin ya da sayı yazar (ikisi de 0'dan başlar). Kurulum bloğu olmadan da çalışır (16×2, adres otomatik bulunur). Aynı yere daha kısa bir şey yazarsan kalan karakterler kendiliğinden silinir. LCD yazı tipinde Korece yoktur, bu yüzden Korece ? olarak görünür; ° ve → gibi simgeler çalışır.",
+
+  "BKY_LCD_TEXT_WARN": "LCD yazı tipinde olmayan karakterler (Korece gibi) ? olarak görünür. İngilizce harfler, sayılar ve simgeler (°) kullan.",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Tüm LCD'yi ya da bir satırı temizler, arka ışığı veya ekranı açar ya da kapatır, ya da yazıyı bir kare yana kaydırır.",
+
+  "BKY_LCD_ACT_CLEAR": "ekranı temizle",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "arka ışığı aç",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "arka ışığı kapat",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "ekranı aç",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "ekranı kapat",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "yazıyı sola kaydır",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "yazıyı sağa kaydır",
+
+  "BKY_LCD_SETUP": "📺 LCD boyut %1 adres %2",
+
+  "BKY_LCD_SETUP_TIP": "Yalnızca 20×4 LCD için ya da adresi kendin belirlemek istediğinde gerekir (yoksa 16×2, adres otomatik bulunur). setup ya da loop içine konabilir.",
+
+  "BKY_LCD_ADDR_AUTO": "otomatik",
   "BKY_LED_BREATHING": "Nefes Alma Efekti",
   "BKY_LED_FLASHING": "Yanıp Sönme",
   "BKY_LED_OFF": "KAPALI",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4. (sağ)",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) ayarla CLK pini %1 DATA pini %2",
   "BKY_TM1637_SETUP_TIP": "CLK ve DATA pinleri ile TM1637 4-haneli ekranı başlat",
+  "BKY_FND_PINS": "🔢 FND pinleri CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "FND'nin (4 basamaklı 7 segment, TM1637) hangi pinlere takılı olduğunu söyler. Bir kez olması yeter; setup veya loop içinde olabilir.",
+  "BKY_FND_SHOW": "🔢 FND göster %1",
+  "BKY_FND_SHOW_TIP": "Bir sayı ya da yazı gösterir. Sayılar sağa yaslanır (12, -5); ondalıklı sayılar tam sayıya yuvarlanır (25.5 → 26 — bu FND'de ondalık nokta yok, sadece ortadaki iki nokta var). En fazla 4 harflik yazı soldan başlar, daha uzun yazı her seferinde bir kutu kayar. 4 basamağa sığmayan sayılar ---- olarak görünür.",
+  "BKY_FND_TEXT_WARN": "FND yalnızca İngilizce harfleri, sayıları ve birkaç simgeyi (° - :) gösterebilir. Diğer karakterler (Korece gibi) boş görünür.",
+  "BKY_FND_TIME": "🔢 FND saat %1 : %2",
+  "BKY_FND_TIME_TIP": "Saat ve dakikayı iki nokta açık şekilde 12:30 gibi gösterir. İki noktayı yanıp söndürmek için «iki noktayı kapat» ile sırayla kullan.",
+  "BKY_FND_SHOW_AT": "🔢 FND %1. basamakta %2 göster",
+  "BKY_FND_SHOW_AT_TIP": "Yalnızca bir basamağı değiştirir (1 = sol … 4 = sağ). Sayı son rakamını, yazı ilk harfini gösterir.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "FND'yi temizler, rakamları değiştirmeden yalnızca iki noktayı açar ya da kapatır veya ekranı açar ya da kapatır.",
+  "BKY_FND_ACT_CLEAR": "temizle",
+  "BKY_FND_ACT_COLON_ON": "iki noktayı aç",
+  "BKY_FND_ACT_COLON_OFF": "iki noktayı kapat",
+  "BKY_FND_ACT_ON": "ekranı aç",
+  "BKY_FND_ACT_OFF": "ekranı kapat",
+  "BKY_FND_LEVEL": "🔢 FND parlaklık %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Parlaklığı 0 (en loş) ile 7 (en parlak) arasında ayarlar. Bir düğme değeri gibi bir değişken de kullanabilirsin.",
   "BKY_TM1637_SHOW_MINUS": "Eksi işaretini göster",
   "BKY_TONE_OUT": "Pin %1'den %2 Hz Sesi %3 ms boyunca çal",
   "BKY_TONE_OUT_TOOLTIP": "Belirtilen pinden belirli bir frekansta ses çalar.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Rastgele tek tek söndür",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Rastgele bir LED yanıp söner",
   "BKY_NEO_EFFECT_TIP": "Bir ışık efekti oynatır: tek tek yakma veya söndürme, hareket eden tek ışık (→ ← gidip gelme), rastgele yakma veya söndürme, rastgele parıldama. Hız, adım başına bekleme süresidir (ms); Tekrar, kaç kez tekrarlanacağıdır. Efekt bitene kadar bekler.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 tür %3",
+  "BKY_NEOX_PINS_TIP": "Pini ve LED sayısını söyler. Bir kez yeterlidir, setup ya da loop içinde olabilir. Çoğu halka ve şerit GRB türündedir (renkler yanlış çıkarsa başka bir tür seç).",
+  "BKY_NEOX_LED": "💡 NeoPixel %1. LED renk %2",
+  "BKY_NEOX_LED_TIP": "Bir LED'i (1 = ilk LED) seçilen renkte yakar. Hemen görünür. Yalnızca o LED'i söndürmek için siyahı seç.",
+  "BKY_NEOX_ALL": "💡 NeoPixel tüm LED %1",
+  "BKY_NEOX_ALL_TIP": "Bütün LED'leri aynı renkte yakar.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Bütün LED'leri söndürür ya da her rengi bir LED kaydırır (sondaki diğer uca geçer). Kendi animasyonunu yapmak için kaydırmayı bekleme ile tekrarla.",
+  "BKY_NEOX_ACT_OFF": "hepsini söndür",
+  "BKY_NEOX_ACT_RIGHT": "renkleri bir adım →",
+  "BKY_NEOX_ACT_LEFT": "renkleri bir adım ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel parlaklık %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Parlaklığı 0~100 % arasında ayarlar. Bu blok yoksa 30 % ile başlar (tam parlaklık göz alır ve çok USB akımı harcar).",
+  "BKY_NEOX_FX": "💡 NeoPixel efekt %1 renk %2 hız %3 ms tekrar %4",
+  "BKY_NEOX_FX_TIP": "Bir ışık efekti gösterir ve bitene kadar bekler. Hız = her adımda bekleme (ms), tekrar = kaç kez tekrarlanacağı. Gökkuşağı rengi kullanmaz; renkleri döndür, yanan renkleri döndürür.",
+  "BKY_NEOX_FX_RAINBOW": "Gökkuşağı",
+  "BKY_NEOX_FX_BREATHE": "Nefes alma (yavaşça parlar ve söner)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Renkleri döndür →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Renkleri döndür ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

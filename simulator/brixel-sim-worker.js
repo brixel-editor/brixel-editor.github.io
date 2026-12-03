@@ -3133,6 +3133,14 @@
     reset() {
       if (this._hexText) this.load(this._hexText);
     }
+    /**
+     * us 마이크로초(모의 시간) 뒤에 fn 을 부른다 — avr8js 시계 사건. 센서 모델이 응답 펄스를 낼 때 쓴다(초음파 ECHO · DHT 비트).
+     * 다시 적재(리셋)하면 CPU 가 새로 만들어져 걸어 둔 사건은 사라진다.
+     */
+    after(us, fn) {
+      if (!this.cpu) return;
+      this.cpu.addClockEvent(fn, Math.max(1, Math.round(us * this.fCpu / 1e6)));
+    }
     get cycles() {
       return this.cpu ? this.cpu.cycles : 0;
     }
@@ -3338,6 +3346,23 @@
   };
 
   // src/devices/lcd-i2c.js
+  var A00_GLYPHS = {
+    126: "\u2192",
+    127: "\u2190",
+    165: "\xB7",
+    223: "\xB0",
+    224: "\u03B1",
+    226: "\u03B2",
+    228: "\xB5",
+    232: "\u221A",
+    242: "\u03B8",
+    243: "\u221E",
+    244: "\u03A9",
+    246: "\u03A3",
+    247: "\u03C0",
+    253: "\xF7",
+    255: "\u2588"
+  };
   var LcdI2C = class {
     constructor({ address = 32, cols = 16, rows = 2 } = {}) {
       this.address = address;
@@ -3437,7 +3462,7 @@
         let s = "";
         for (let c = 0; c < this.cols; c++) {
           const code = this.ddram[rowAddr[r] + c & 127];
-          s += code >= 32 && code < 127 ? String.fromCharCode(code) : " ";
+          s += code >= 32 && code < 126 ? String.fromCharCode(code) : A00_GLYPHS[code] || " ";
         }
         out.push(this.displayOn ? s : " ".repeat(this.cols));
       }
@@ -4397,6 +4422,332 @@
     }
   };
 
+  // src/devices/sensors-pulse.js
+  var clamp2 = (v2, lo, hi) => Math.max(lo, Math.min(hi, v2));
+  var UltrasonicModel = class {
+    constructor(rt, trig, echo) {
+      this.rt = rt;
+      this.trig = trig;
+      this.echo = echo;
+      this.distance = 30;
+      this.pings = 0;
+      this._hiAt = -1;
+      this._busyUntil = -1;
+      rt.setDigitalInput(echo, false);
+      this._off = rt.onPinChange((pin, high, t) => {
+        if (pin !== trig) return;
+        if (high) {
+          this._hiAt = t;
+          return;
+        }
+        if (this._hiAt < 0) return;
+        const w = t - this._hiAt;
+        this._hiAt = -1;
+        if (w >= 5) this._ping(t);
+      });
+    }
+    _ping(tUs) {
+      if (tUs < this._busyUntil) return;
+      const rt = this.rt;
+      const width = clamp2(this.distance, 2, 400) * 58.31;
+      this._busyUntil = tUs + 250 + width + 50;
+      this.pings++;
+      rt.after(250, () => {
+        rt.setDigitalInput(this.echo, true);
+        rt.after(width, () => rt.setDigitalInput(this.echo, false));
+      });
+    }
+    setInput(d) {
+      if (d && "distance" in d) this.distance = clamp2(Number(d.distance) || 0, 2, 400);
+    }
+    reset() {
+      this._hiAt = -1;
+      this._busyUntil = -1;
+      this.rt.setDigitalInput(this.echo, false);
+    }
+    state() {
+      return { distance: this.distance, pings: this.pings };
+    }
+    dispose() {
+      if (this._off) this._off();
+    }
+  };
+  var DhtModel = class {
+    constructor(rt, pin, type) {
+      this.rt = rt;
+      this.pin = pin;
+      this.type = /11/.test(String(type)) ? "dht11" : "dht22";
+      this.temp = 25;
+      this.hum = 50;
+      this.reads = 0;
+      this._lowAt = -1;
+      this._busyUntil = -1;
+      rt.setDigitalInput(pin, true);
+      this._off = rt.onLineChange((p, high, t) => {
+        if (p !== pin) return;
+        if (!high) {
+          this._lowAt = t;
+          return;
+        }
+        if (this._lowAt < 0) return;
+        const w = t - this._lowAt;
+        this._lowAt = -1;
+        if (w >= 500 && t >= this._busyUntil) this._respond(t);
+      });
+    }
+    /** 지금 값 → 5바이트(습도 2 · 온도 2 · 검사합) */
+    bytes() {
+      const b = [0, 0, 0, 0, 0];
+      if (this.type === "dht11") {
+        const h = clamp2(Math.round(this.hum), 0, 100);
+        const t = clamp2(this.temp, 0, 60);
+        const ti = Math.floor(t), td = clamp2(Math.round((t - ti) * 10), 0, 9);
+        b[0] = h;
+        b[1] = 0;
+        b[2] = ti;
+        b[3] = td;
+      } else {
+        const h10 = clamp2(Math.round(this.hum * 10), 0, 1e3);
+        const t10 = Math.round(Math.abs(this.temp) * 10);
+        b[0] = h10 >> 8 & 255;
+        b[1] = h10 & 255;
+        b[2] = t10 >> 8 & 127 | (this.temp < 0 ? 128 : 0);
+        b[3] = t10 & 255;
+      }
+      b[4] = b[0] + b[1] + b[2] + b[3] & 255;
+      return b;
+    }
+    _respond(tUs) {
+      const rt = this.rt, pin = this.pin;
+      const seq = [[false, 120], [true, 80]];
+      for (const byte of this.bytes()) for (let i = 7; i >= 0; i--) {
+        seq.push([false, 50]);
+        seq.push([true, byte >> i & 1 ? 70 : 26]);
+      }
+      seq.push([false, 50]);
+      let at = 5;
+      for (const [level, dur] of seq) {
+        rt.after(at, () => rt.setDigitalInput(pin, level));
+        at += dur;
+      }
+      rt.after(at, () => rt.setDigitalInput(pin, true));
+      this._busyUntil = tUs + at + 10;
+      this.reads++;
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("temp" in d) this.temp = clamp2(Number(d.temp) || 0, -40, 80);
+      if ("hum" in d) this.hum = clamp2(Number(d.hum) || 0, 0, 100);
+    }
+    reset() {
+      this._lowAt = -1;
+      this._busyUntil = -1;
+      this.rt.setDigitalInput(this.pin, true);
+    }
+    state() {
+      return { type: this.type, temp: this.temp, hum: this.hum, reads: this.reads };
+    }
+    dispose() {
+      if (this._off) this._off();
+    }
+  };
+
+  // src/devices/sensors-i2c.js
+  var clamp3 = (v2, lo, hi) => Math.max(lo, Math.min(hi, v2));
+  var RegI2C = class {
+    constructor(address) {
+      this.address = address;
+      this.regs = new Uint8Array(256);
+      this.ptr = 0;
+      this._first = true;
+    }
+    start(read) {
+      if (!read) this._first = true;
+      else if (this.onReadStart) this.onReadStart(this.ptr);
+    }
+    write(b) {
+      if (this._first) {
+        this.ptr = b & 255;
+        this._first = false;
+        return true;
+      }
+      if (this.onWrite) this.onWrite(this.ptr, b & 255);
+      else this.regs[this.ptr] = b & 255;
+      this.ptr = this.ptr + 1 & 255;
+      return true;
+    }
+    read() {
+      const v2 = this.regs[this.ptr];
+      this.ptr = this.ptr + 1 & 255;
+      return v2;
+    }
+    stop() {
+    }
+  };
+  var BMP_CAL = { T1: 27504, T2: 26435, T3: -1e3, P1: 36477, P2: -10685, P3: 3024, P4: 2855, P5: 140, P6: -7, P7: 15500, P8: -14600, P9: 6e3 };
+  function bmpTemp(adcT) {
+    const c = BMP_CAL;
+    const var1 = ((adcT >> 3) - (c.T1 << 1)) * c.T2 >> 11;
+    const x = (adcT >> 4) - c.T1;
+    const var2 = (x * x >> 12) * c.T3 >> 14;
+    const tFine = var1 + var2;
+    return [(tFine * 5 + 128 >> 8) / 100, tFine];
+  }
+  function bmpPress(adcP, tFine) {
+    const c = BMP_CAL, B = BigInt;
+    let var1 = B(tFine) - 128000n;
+    let var2 = var1 * var1 * B(c.P6);
+    var2 = var2 + (var1 * B(c.P5) << 17n);
+    var2 = var2 + (B(c.P4) << 35n);
+    var1 = (var1 * var1 * B(c.P3) >> 8n) + (var1 * B(c.P2) << 12n);
+    var1 = ((1n << 47n) + var1) * B(c.P1) >> 33n;
+    if (var1 === 0n) return 0;
+    let p = 1048576n - B(adcP);
+    p = ((p << 31n) - var2) * 3125n / var1;
+    var1 = B(c.P9) * (p >> 13n) * (p >> 13n) >> 25n;
+    var2 = B(c.P8) * p >> 19n;
+    p = (p + var1 + var2 >> 8n) + (B(c.P7) << 4n);
+    return Number(p) / 256;
+  }
+  function invert(fn, want, increasing) {
+    let lo = 0, hi = (1 << 20) - 1;
+    while (lo < hi) {
+      const mid = lo + hi >> 1;
+      const v2 = fn(mid);
+      if (increasing ? v2 < want : v2 > want) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+  var Bmp280Model = class extends RegI2C {
+    constructor({ address = 118 } = {}) {
+      super(address);
+      this.temp = 25;
+      this.pressure = 1013.25;
+      const r = this.regs, c = BMP_CAL;
+      r[208] = 88;
+      const put16 = (reg, v2) => {
+        r[reg] = v2 & 255;
+        r[reg + 1] = v2 >> 8 & 255;
+      };
+      put16(136, c.T1);
+      put16(138, c.T2);
+      put16(140, c.T3);
+      put16(142, c.P1);
+      put16(144, c.P2);
+      put16(146, c.P3);
+      put16(148, c.P4);
+      put16(150, c.P5);
+      put16(152, c.P6);
+      put16(154, c.P7);
+      put16(156, c.P8);
+      put16(158, c.P9);
+      this._encode();
+    }
+    _encode() {
+      const adcT = invert((a) => bmpTemp(a)[0], this.temp, true);
+      const tFine = bmpTemp(adcT)[1];
+      const adcP = invert((a) => bmpPress(a, tFine), this.pressure * 100, false);
+      const r = this.regs;
+      const put20 = (reg, v2) => {
+        r[reg] = v2 >> 12 & 255;
+        r[reg + 1] = v2 >> 4 & 255;
+        r[reg + 2] = v2 << 4 & 240;
+      };
+      put20(247, adcP);
+      put20(250, adcT);
+    }
+    setInput(d) {
+      if (!d) return;
+      if ("temp" in d) this.temp = clamp3(Number(d.temp) || 0, -40, 85);
+      if ("pressure" in d) this.pressure = clamp3(Number(d.pressure) || 0, 300, 1100);
+      this._encode();
+    }
+    state() {
+      return { temp: this.temp, pressure: this.pressure };
+    }
+  };
+  var Mpu6050Model = class _Mpu6050Model extends RegI2C {
+    constructor({ address = 104 } = {}, rt = null) {
+      super(address);
+      this.rt = rt;
+      this.target = { x: 0, y: 0, z: 0 };
+      this.cur = { x: 0, y: 0, z: 0 };
+      this.rate = { x: 0, y: 0, z: 0 };
+      this.temp = 25;
+      this._t = 0;
+      this.regs[117] = 104;
+    }
+    _advance() {
+      const t = this.rt ? this.rt.time : 0;
+      const dt = t - this._t;
+      if (dt <= 0) return;
+      this._t = t;
+      const maxStep = 180 * dt;
+      for (const k of ["x", "y", "z"]) {
+        const diff = this.target[k] - this.cur[k];
+        if (Math.abs(diff) <= maxStep) {
+          this.rate[k] = diff / dt;
+          this.cur[k] = this.target[k];
+        } else {
+          this.rate[k] = Math.sign(diff) * 180;
+          this.cur[k] += Math.sign(diff) * maxStep;
+        }
+      }
+    }
+    onReadStart(ptr) {
+      if (ptr !== 59 && ptr !== 67) return;
+      this._advance();
+      const g = _Mpu6050Model.gravityFor(this.cur.x, this.cur.y);
+      const s16 = (reg, v2) => {
+        const n = clamp3(Math.round(v2), -32768, 32767) & 65535;
+        this.regs[reg] = n >> 8;
+        this.regs[reg + 1] = n & 255;
+      };
+      s16(59, g[0] * 16384);
+      s16(61, g[1] * 16384);
+      s16(63, g[2] * 16384);
+      s16(65, this.temp * 340 - 12412);
+      s16(67, this.rate.x * 65.5);
+      s16(69, this.rate.y * 65.5);
+      s16(71, this.rate.z * 65.5);
+    }
+    /**
+     * 기울기 (x°, y°) → 중력 방향(단위 벡터, 센서 축). 라이브러리 각도 공식이 «기울기 슬라이더 값» 을 그대로 내도록 거꾸로 푼다:
+     *   angleAccX = atan2(accY, accZ + |accX|) = x · angleAccY = −atan2(accX, accZ + |accY|) = y
+     *   accZ = 1 로 두면 |accY| = tx(1 + |accX|), |accX| = ty(1 + |accY|) → |accX| = ty(1 + tx) / (1 − tx·ty) (tx·ty < 1 일 때)
+     *   (공식이 두 축을 함께 기울이면 각도를 비튼다 — 물리 중력을 그대로 주면 30°·−20° 가 25°·−17° 로 읽혔다. 2026-12-03 시험)
+     *   tx·ty ≥ 1(둘 다 45° 넘게)이면 풀 수 없어 물리 중력(−sin y, sin x·cos y, cos x·cos y)을 준다.
+     */
+    static gravityFor(xDeg, yDeg) {
+      const a = xDeg * Math.PI / 180, b = yDeg * Math.PI / 180;
+      const tx = Math.abs(Math.tan(a)), ty = Math.abs(Math.tan(b));
+      let v2;
+      if (Math.abs(xDeg) < 89.9 && Math.abs(yDeg) < 89.9 && tx * ty < 0.999) {
+        const X = ty * (1 + tx) / (1 - tx * ty), Y = tx * (1 + X);
+        v2 = [-Math.sign(b) * X, Math.sign(a) * Y, 1];
+      } else {
+        v2 = [-Math.sin(b), Math.sin(a) * Math.cos(b), Math.cos(a) * Math.cos(b)];
+      }
+      const n = Math.hypot(v2[0], v2[1], v2[2]) || 1;
+      return [v2[0] / n, v2[1] / n, v2[2] / n];
+    }
+    setInput(d) {
+      if (!d) return;
+      for (const k of ["x", "y"]) if (k in d) this.target[k] = clamp3(Number(d[k]) || 0, -90, 90);
+      if ("z" in d) this.target.z = clamp3(Number(d.z) || 0, -180, 180);
+      if ("temp" in d) this.temp = clamp3(Number(d.temp) || 0, -40, 85);
+    }
+    reset() {
+      this._t = 0;
+      this.cur = { ...this.target };
+      this.rate = { x: 0, y: 0, z: 0 };
+    }
+    state() {
+      return { x: this.target.x, y: this.target.y, z: this.target.z, temp: this.temp };
+    }
+  };
+
   // src/session.js
   var now = () => typeof performance !== "undefined" ? performance.now() : Date.now();
   var DEVICE_KINDS = {
@@ -4444,6 +4795,25 @@
     stepper: (rt, d) => {
       const m = new StepperModel(rt, d.step, d.dir);
       return { model: m, state: () => m.state(), dispose: () => m.dispose() };
+    },
+    // 🆕 2026-12-03 센서 — 값은 화면 슬라이더에서(input = session.input({ kind:'device', id, data }))
+    ultrasonic: (rt, d) => {
+      const m = new UltrasonicModel(rt, d.trig, d.echo);
+      return { model: m, state: () => m.state(), input: (x) => m.setInput(x), dispose: () => m.dispose() };
+    },
+    dht: (rt, d) => {
+      const m = new DhtModel(rt, d.pin, d.type);
+      return { model: m, state: () => m.state(), input: (x) => m.setInput(x), dispose: () => m.dispose() };
+    },
+    bmp280: (rt, d) => {
+      const m = new Bmp280Model({ address: d.address ?? 118 });
+      rt.attachI2C(m.address, m);
+      return { model: m, state: () => m.state(), input: (x) => m.setInput(x) };
+    },
+    mpu6050: (rt, d) => {
+      const m = new Mpu6050Model({ address: d.address ?? 104 }, rt);
+      rt.attachI2C(m.address, m);
+      return { model: m, state: () => m.state(), input: (x) => m.setInput(x) };
     },
     // 🆕 2026-12-03 마이크로비트 내장 기능(메가 대역 실행) — 5×5 화면·버튼·로고·핀 터치·빛·소리·온도·가속도·나침반 + 내장 스피커
     //   입력 = session.input({ kind:'device', id, data:{ a, b, logo, touch, light, sound, temp, tiltX, tiltY, faceDown, heading, shake, freefall } })

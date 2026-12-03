@@ -1,11 +1,11 @@
 {
-  "version": "3.11.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 634종 기준 — categories = AI 가 쓸 수 있는 블록(529)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.15.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 649종 기준 — categories = AI 가 쓸 수 있는 블록(530)과 deprecated 표시 블록(84, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-03",
   "editor_version": "1.4",
-  "totalBlocks": 634,
-  "totalUsableBlocks": 529,
-  "totalDeprecatedBlocks": 70,
+  "totalBlocks": 649,
+  "totalUsableBlocks": 520,
+  "totalDeprecatedBlocks": 94,
   "totalCategories": 27,
   "nav_structure": [
     {
@@ -2905,7 +2905,8 @@
               "lcd_i2c_set_cursor"
             ]
           },
-          "description_en": "Sets up I2C LCD. Usually address is 0x27 or 0x3F."
+          "description_en": "Sets up I2C LCD. Usually address is 0x27 or 0x3F.",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
         },
         {
           "id": "lcd_i2c_print",
@@ -2939,7 +2940,8 @@
             "requires_setup": "lcd_i2c_setup",
             "setup_description": "I2C LCD 디스플레이 초기화"
           },
-          "description_en": "Outputs text at specified position. (Row/Col starts from 0)"
+          "description_en": "Outputs text at specified position. (Row/Col starts from 0)",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
         },
         {
           "id": "lcd_i2c_clear",
@@ -2959,7 +2961,8 @@
             "requires_setup": "lcd_i2c_setup",
             "setup_description": "I2C LCD 디스플레이 초기화"
           },
-          "description_en": "Clears entire LCD screen."
+          "description_en": "Clears entire LCD screen.",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
         },
         {
           "id": "lcd_i2c_cursor",
@@ -3047,7 +3050,8 @@
             "requires_setup": "lcd_i2c_setup",
             "setup_description": "I2C LCD 디스플레이 초기화"
           },
-          "description_en": "Scrolls screen content left or right."
+          "description_en": "Scrolls screen content left or right.",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
         },
         {
           "id": "lcd_i2c_display",
@@ -3106,7 +3110,8 @@
             "requires_setup": "lcd_i2c_setup",
             "setup_description": "I2C LCD 디스플레이 초기화"
           },
-          "description_en": "Moves cursor to specified position. (Row/Col starts from 0)"
+          "description_en": "Moves cursor to specified position. (Row/Col starts from 0)",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
         },
         {
           "id": "lcd_i2c_onoff",
@@ -3140,7 +3145,109 @@
             }
           ],
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
-          "xmlExample": "<block type=\"lcd_i2c_onoff\"><value name=\"LCD_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+          "xmlExample": "<block type=\"lcd_i2c_onoff\"><value name=\"LCD_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "deprecated": "2026-12-03 LCD 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — lcd_print(쓰기) · lcd_action(지우기·백라이트·화면·커서·흐르기) · lcd_setup(선택)을 쓴다."
+        },
+        {
+          "id": "lcd_print",
+          "label_ko": "📺 LCD%1 %2줄 %3칸에 %4 쓰기",
+          "label_en": "📺 LCD%1 write %4 at row %2 col %3",
+          "description": "LCD의 줄·칸(둘 다 0부터)에 글자나 숫자를 씁니다. 설정 블록이 없어도 바로 나옵니다(16×2, 주소 자동 찾기). 같은 자리에 더 짧게 다시 쓰면 남는 글자는 저절로 지워집니다. 한글은 LCD 글꼴에 없어 ?로 보이고, °·→ 같은 기호는 나옵니다.",
+          "description_en": "Writes text or a number at a row and column (both from 0). Works without a setup block (16×2, address found automatically). Writing something shorter at the same place clears the leftover characters. The LCD font has no Korean, so Korean shows as ?; symbols like ° and → work.",
+          "inputs": [
+            {
+              "name": "ROW",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "COL",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TEXT",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const lcd = Arduino._lcdObj(generator);\r\n  const row = generator.valueToCode(block, 'ROW', Arduino.ORDER_ATOMIC) || '0';\r\n  const col = generator.valueToCode(block, 'COL', Arduino.ORDER_ATOMIC) || '0'...",
+          "xmlExample": "<block type=\"lcd_print\"><value name=\"ROW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"COL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">Hello!</field></shadow></value></block>",
+          "dependency": {
+            "optional_setup": "lcd_setup",
+            "setup_description": "설정 블록 없이 바로 동작한다(16×2, 주소 자동 찾기). 20×4·주소 고정일 때만 lcd_setup 을 setup·loop 어디든 둔다. LCD 는 하나(lcd), 줄·칸은 0부터."
+          }
+        },
+        {
+          "id": "lcd_action",
+          "label_ko": "📺 LCD%1 %2",
+          "label_en": "📺 LCD%1 %2",
+          "description": "LCD 화면을 지우거나, 백라이트·화면·커서를 켜고 끄거나, 화면의 글자를 옆으로 한 칸 옮깁니다.",
+          "description_en": "Clears the LCD, turns the backlight, screen or cursor on or off, or moves the text one space sideways.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CLEAR",
+                "CLEAR_ROW0",
+                "CLEAR_ROW1",
+                "CLEAR_ROW2",
+                "CLEAR_ROW3",
+                "BACKLIGHT_ON",
+                "BACKLIGHT_OFF",
+                "DISPLAY_ON",
+                "DISPLAY_OFF",
+                "SCROLL_LEFT",
+                "SCROLL_RIGHT"
+              ]
+            }
+          ],
+          "codePattern": "const lcd = Arduino._lcdObj(generator);\r\n  const act = block.getFieldValue('ACTION');\r\n  const row = /^CLEAR_ROW(\\d)$/.exec(act);\r\n  if (row) return lcd + '.clearLine(' + row[1] + ');\\n';\r\n  const cal...",
+          "xmlExample": "<block type=\"lcd_action\"/>",
+          "dependency": {
+            "optional_setup": "lcd_setup",
+            "setup_description": "설정 블록 없이 바로 동작한다(16×2, 주소 자동 찾기). 20×4·주소 고정일 때만 lcd_setup 을 setup·loop 어디든 둔다. LCD 는 하나(lcd), 줄·칸은 0부터."
+          }
+        },
+        {
+          "id": "lcd_setup",
+          "label_ko": "📺 LCD %1 크기 %2 주소 %3",
+          "label_en": "📺 LCD %1 size %2 address %3",
+          "description": "20×4 LCD를 쓰거나 주소를 직접 정할 때만 필요합니다(없으면 16×2, 주소 자동 찾기). 어디에 두어도 됩니다. LCD를 2대 이상 쓰려면 번호를 2로 하고 주소를 서로 다르게 정하세요 — 그러면 다른 LCD 블록에도 번호 칸이 나타납니다.",
+          "description_en": "Only needed for a 20×4 LCD or a fixed address (without it: 16×2, address found automatically). It can go anywhere. To use two or more LCDs, set the number to 2 and give each LCD a different address — the number box then appears on the other LCD blocks too.",
+          "inputs": [
+            {
+              "name": "SIZE",
+              "type": "field_dropdown",
+              "options": [
+                "16x2",
+                "20x4",
+                "16x4",
+                "20x2"
+              ]
+            },
+            {
+              "name": "ADDRESS",
+              "type": "field_dropdown",
+              "options": [
+                "AUTO",
+                "0x20",
+                "0x27",
+                "0x3F"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._lcdObj(generator);\r\n  const size = String(block.getFieldValue('SIZE') || '16x2').split('x');\r\n  const addr = block.getFieldValue('ADDRESS');\r\n  generator.definitions_['lcd_obj'] = 'LiquidCrys...",
+          "xmlExample": "<block type=\"lcd_setup\"/>",
+          "dependency": {
+            "role": "setup",
+            "optional": true,
+            "required_in": "ANY",
+            "enables": [
+              "lcd_print",
+              "lcd_action"
+            ]
+          }
         },
         {
           "id": "tm1637_setup",
@@ -3166,9 +3273,16 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "tm1637_clear"
+              "tm1637_clear",
+              "tm1637_pins",
+              "tm1637_show",
+              "tm1637_time",
+              "tm1637_show_at",
+              "tm1637_action",
+              "tm1637_level"
             ]
-          }
+          },
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_display_number",
@@ -3201,7 +3315,8 @@
             }
           ],
           "codePattern": "const number = generator.valueToCode(block, 'NUMBER', Arduino.ORDER_ATOMIC) || '0';\r\n  const decimalType = block.getFieldValue('DECIMAL_TYPE') || '0';\r\n  const showMinus = block.getFieldValue('SHOW_MI...",
-          "xmlExample": "<block type=\"tm1637_display_number\"><value name=\"NUMBER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DECIMAL_TYPE\">0</field><field name=\"SHOW_MINUS\">true</field></block>"
+          "xmlExample": "<block type=\"tm1637_display_number\"><value name=\"NUMBER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DECIMAL_TYPE\">0</field><field name=\"SHOW_MINUS\">true</field></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_display_time",
@@ -3230,7 +3345,8 @@
             }
           ],
           "codePattern": "const hour = generator.valueToCode(block, 'HOUR', Arduino.ORDER_ATOMIC) || '12';\r\n  const minute = generator.valueToCode(block, 'MINUTE', Arduino.ORDER_ATOMIC) || '0';\r\n  const showColon = block.getFi...",
-          "xmlExample": "<block type=\"tm1637_display_time\"><field name=\"SHOW_COLON\">true</field><value name=\"HOUR\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"MINUTE\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>"
+          "xmlExample": "<block type=\"tm1637_display_time\"><field name=\"SHOW_COLON\">true</field><value name=\"HOUR\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"MINUTE\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_display_text",
@@ -3250,7 +3366,8 @@
             }
           ],
           "codePattern": "const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_ATOMIC) || '\"Hello\"';\r\n  const delay = generator.valueToCode(block, 'DELAY', Arduino.ORDER_ATOMIC) || '500';\r\n\r\n  let code = '';\r\n  // 확...",
-          "xmlExample": "<block type=\"tm1637_display_text\"><value name=\"TEXT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"DELAY\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"tm1637_display_text\"><value name=\"TEXT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"DELAY\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_display_digit",
@@ -3275,7 +3392,8 @@
             }
           ],
           "codePattern": "const position = block.getFieldValue('POSITION') || '0';\r\n  const digit = generator.valueToCode(block, 'DIGIT', Arduino.ORDER_ATOMIC) || '0';\r\n\r\n  let code = '{\\n';   // 같은 블록을 두 번 쓰면 segmentData 를 다시...",
-          "xmlExample": "<block type=\"tm1637_display_digit\"><field name=\"POSITION\">0</field><value name=\"DIGIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"tm1637_display_digit\"><field name=\"POSITION\">0</field><value name=\"DIGIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_clear",
@@ -3288,7 +3406,8 @@
             "requires_setup": "tm1637_setup",
             "setup_description": "TM1637 FND 디스플레이 초기화"
           },
-          "xmlExample": "<block type=\"tm1637_clear\" gap=\"10\"></block>"
+          "xmlExample": "<block type=\"tm1637_clear\" gap=\"10\"></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_brightness",
@@ -3313,7 +3432,8 @@
             }
           ],
           "codePattern": "const brightness = block.getFieldValue('BRIGHTNESS') || '2';\r\n\r\n  return `display.setBrightness(${brightness});\\n`;",
-          "xmlExample": "<block type=\"tm1637_brightness\"><field name=\"BRIGHTNESS\">0</field></block>"
+          "xmlExample": "<block type=\"tm1637_brightness\"><field name=\"BRIGHTNESS\">0</field></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
         },
         {
           "id": "tm1637_colon",
@@ -3332,7 +3452,154 @@
             }
           ],
           "codePattern": "const state = block.getFieldValue('STATE') || 'true';\r\n\r\n  // 현재 시간 값을 유지하면서 콜론만 제어\r\n  let code = '';\r\n  if (state === 'true') {\r\n    code += `display.showNumberDecEx(1234, 0x40, true);  // 콜론 표시 (예시:...",
-          "xmlExample": "<block type=\"tm1637_colon\"><field name=\"STATE\">true</field></block>"
+          "xmlExample": "<block type=\"tm1637_colon\"><field name=\"STATE\">true</field></block>",
+          "deprecated": "2026-12-03 FND 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — tm1637_pins(핀) · tm1637_show(숫자·글자) · tm1637_time · tm1637_show_at · tm1637_action · tm1637_level 을 쓴다."
+        },
+        {
+          "id": "tm1637_pins",
+          "label_ko": "🔢 FND 핀 CLK %1 DIO %2",
+          "label_en": "🔢 FND pins CLK %1 DIO %2",
+          "description": "FND(4자리 7세그먼트, TM1637)를 꽂은 핀을 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.",
+          "description_en": "Tells which pins the FND (4-digit 7-segment, TM1637) is connected to. Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "CLK",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "DIO",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._fndObj(generator);\r\n  const clk = generator.valueToCode(block, 'CLK', Arduino.ORDER_ATOMIC) || '2';\r\n  const dio = generator.valueToCode(block, 'DIO', Arduino.ORDER_ATOMIC) || '3';\r\n  generat...",
+          "xmlExample": "<block type=\"tm1637_pins\" gap=\"10\"><value name=\"CLK\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"DIO\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "ANY",
+            "enables": [
+              "tm1637_show",
+              "tm1637_time",
+              "tm1637_show_at",
+              "tm1637_action",
+              "tm1637_level"
+            ]
+          }
+        },
+        {
+          "id": "tm1637_show",
+          "label_ko": "🔢 FND에 %1 보이기",
+          "label_en": "🔢 FND show %1",
+          "description": "숫자나 글자를 보여 줍니다. 숫자는 오른쪽에 맞추고(12, -5), 소수는 반올림해 정수로 보여 줍니다(25.5 → 26 — 이 FND는 가운데 콜론 말고는 점이 없어요). 글자는 4칸까지 왼쪽부터 보여 주며 더 길면 한 칸씩 흘러갑니다. 4칸에 안 들어가는 숫자는 ----로 보입니다.",
+          "description_en": "Shows a number or text. Numbers are right-aligned (12, -5); decimals are rounded to whole numbers (25.5 → 26 — this FND has no decimal points, only the colon in the middle). Text up to 4 letters starts at the left and longer text scrolls one space at a time. Numbers that don't fit in 4 digits show ----.",
+          "inputs": [
+            {
+              "name": "VALUE",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const fnd = Arduino._fndObj(generator);\r\n  const v = generator.valueToCode(block, 'VALUE', Arduino.ORDER_ATOMIC) || '\"\"';\r\n  return fnd + '.show(' + v + ');\\n';",
+          "xmlExample": "<block type=\"tm1637_show\" gap=\"10\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">1234</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "tm1637_pins",
+            "setup_description": "FND 를 꽂은 CLK·DIO 핀(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. tm1637_show_at 의 칸은 1(왼쪽)~4(오른쪽)."
+          }
+        },
+        {
+          "id": "tm1637_time",
+          "label_ko": "🔢 FND 시계 %1 : %2",
+          "label_en": "🔢 FND clock %1 : %2",
+          "description": "12:30처럼 시·분을 콜론과 함께 보여 줍니다. 콜론을 깜빡이려면 «콜론 끄기»와 번갈아 쓰세요.",
+          "description_en": "Shows hours and minutes like 12:30 with the colon on. To blink the colon, alternate with 'colon off'.",
+          "inputs": [
+            {
+              "name": "HOUR",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "MINUTE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const fnd = Arduino._fndObj(generator);\r\n  const h = generator.valueToCode(block, 'HOUR', Arduino.ORDER_ATOMIC) || '0';\r\n  const m = generator.valueToCode(block, 'MINUTE', Arduino.ORDER_ATOMIC) || '0'...",
+          "xmlExample": "<block type=\"tm1637_time\" gap=\"10\"><value name=\"HOUR\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"MINUTE\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "tm1637_pins",
+            "setup_description": "FND 를 꽂은 CLK·DIO 핀(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. tm1637_show_at 의 칸은 1(왼쪽)~4(오른쪽)."
+          }
+        },
+        {
+          "id": "tm1637_show_at",
+          "label_ko": "🔢 FND %1칸에 %2 보이기",
+          "label_en": "🔢 FND show %2 at digit %1",
+          "description": "한 칸만 바꿉니다(1 = 왼쪽 … 4 = 오른쪽). 숫자는 끝자리, 글자는 첫 글자를 보여 줍니다.",
+          "description_en": "Changes only one digit (1 = left … 4 = right). A number shows its last digit; text shows its first letter.",
+          "inputs": [
+            {
+              "name": "POS",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const fnd = Arduino._fndObj(generator);\r\n  const pos = generator.valueToCode(block, 'POS', Arduino.ORDER_ATOMIC) || '1';   // 칸 1~4(라이브러리도 1부터)\r\n  const v = generator.valueToCode(block, 'VALUE', Ardui...",
+          "xmlExample": "<block type=\"tm1637_show_at\" gap=\"10\"><value name=\"POS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "tm1637_pins",
+            "setup_description": "FND 를 꽂은 CLK·DIO 핀(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. tm1637_show_at 의 칸은 1(왼쪽)~4(오른쪽)."
+          }
+        },
+        {
+          "id": "tm1637_action",
+          "label_ko": "🔢 FND %1",
+          "label_en": "🔢 FND %1",
+          "description": "FND를 지우거나, 숫자는 그대로 두고 콜론만 켜고 끄거나, 화면을 켜고 끕니다.",
+          "description_en": "Clears the FND, turns only the colon on or off without changing the digits, or turns the screen on or off.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "CLEAR",
+                "COLON_ON",
+                "COLON_OFF",
+                "ON",
+                "OFF"
+              ]
+            }
+          ],
+          "codePattern": "const fnd = Arduino._fndObj(generator);\r\n  const call = {\r\n    CLEAR: 'clear()', COLON_ON: 'colon(true)', COLON_OFF: 'colon(false)', ON: 'power(true)', OFF: 'power(false)'\r\n  }[block.getFieldValue('AC...",
+          "xmlExample": "<block type=\"tm1637_action\" gap=\"10\"/>",
+          "dependency": {
+            "requires_setup": "tm1637_pins",
+            "setup_description": "FND 를 꽂은 CLK·DIO 핀(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. tm1637_show_at 의 칸은 1(왼쪽)~4(오른쪽)."
+          }
+        },
+        {
+          "id": "tm1637_level",
+          "label_ko": "🔢 FND 밝기 %1 (0~7)",
+          "label_en": "🔢 FND brightness %1 (0~7)",
+          "description": "밝기를 0(가장 어둡게)~7(가장 밝게)로 정합니다. 가변저항 값 같은 변수도 쓸 수 있습니다.",
+          "description_en": "Sets the brightness from 0 (dimmest) to 7 (brightest). You can use a variable, such as a knob value.",
+          "inputs": [
+            {
+              "name": "LEVEL",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const fnd = Arduino._fndObj(generator);\r\n  const lv = generator.valueToCode(block, 'LEVEL', Arduino.ORDER_ATOMIC) || '7';\r\n  return fnd + '.level(' + lv + ');\\n';",
+          "xmlExample": "<block type=\"tm1637_level\" gap=\"10\"><value name=\"LEVEL\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "tm1637_pins",
+            "setup_description": "FND 를 꽂은 CLK·DIO 핀(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. tm1637_show_at 의 칸은 1(왼쪽)~4(오른쪽)."
+          }
         },
         {
           "id": "neopixel_setup",
@@ -3377,9 +3644,16 @@
             "required_in": "SETUP",
             "enables": [
               "neopixel_screen",
-              "neopixel_effect"
+              "neopixel_effect",
+              "neopixel_pins",
+              "neopixel_led",
+              "neopixel_all",
+              "neopixel_action",
+              "neopixel_level",
+              "neopixel_fx"
             ]
-          }
+          },
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_set_rgb",
@@ -3415,7 +3689,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const ledIndex = generator.valueToCode(block, 'LED_INDEX', Arduino.ORDER_ATOMIC) || '1';\r\n  const r = genera...",
-          "xmlExample": "<block type=\"neopixel_set_rgb\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LED_INDEX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_set_rgb\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LED_INDEX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_set_rgbw",
@@ -3456,7 +3731,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const ledIndex = generator.valueToCode(block, 'LED_INDEX', Arduino.ORDER_ATOMIC) || '1';\r\n  const r = genera...",
-          "xmlExample": "<block type=\"neopixel_set_rgbw\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LED_INDEX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"W\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_set_rgbw\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LED_INDEX\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"W\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_brightness",
@@ -3477,7 +3753,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const bri = generator.valueToCode(block, 'BRI', Arduino.ORDER_ATOMIC) || '50';\r\n  return 'neo' + stripNum + ...",
-          "xmlExample": "<block type=\"neopixel_brightness\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"BRI\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_brightness\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"BRI\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_show",
@@ -3494,7 +3771,7 @@
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  return 'neo' + stripNum + '.show();\\n';",
           "xmlExample": "<block type=\"neopixel_show\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "deprecated": "2026-10-10 메뉴 블록 `neopixel_screen` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `neopixel_screen` 의 드롭다운으로 같은 기능을 쓴다."
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_clear",
@@ -3511,7 +3788,7 @@
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  return 'neo' + stripNum + '.clear();\\n';",
           "xmlExample": "<block type=\"neopixel_clear\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "deprecated": "2026-10-10 메뉴 블록 `neopixel_screen` 으로 합쳐 툴박스에서 뺌. 쓰지 말 것 — `neopixel_screen` 의 드롭다운으로 같은 기능을 쓴다."
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_fill_rgb_all",
@@ -3542,7 +3819,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const r = generator.valueToCode(block, 'R', Arduino.ORDER_ATOMIC) || '0';\r\n  const g = generator.valueToCode...",
-          "xmlExample": "<block type=\"neopixel_fill_rgb_all\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_fill_rgb_all\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_anim_rainbow",
@@ -3568,7 +3846,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const wait = generator.valueToCode(block, 'WAIT', Arduino.ORDER_ATOMIC) || '20';\r\n  const loops = generator....",
-          "xmlExample": "<block type=\"neopixel_anim_rainbow\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"WAIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LOOPS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_anim_rainbow\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"WAIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"LOOPS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_anim_shift",
@@ -3602,7 +3881,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const dir = block.getFieldValue('DIR') || 'LEFT';\r\n  const steps = generator.valueToCode(block, 'STEPS', Ard...",
-          "xmlExample": "<block type=\"neopixel_anim_shift\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DIR\">LEFT</field><value name=\"STEPS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"WAIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+          "xmlExample": "<block type=\"neopixel_anim_shift\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"DIR\">LEFT</field><value name=\"STEPS\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"WAIT\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_anim_breathe",
@@ -3653,7 +3933,8 @@
             }
           ],
           "codePattern": "const stripNum = generator.valueToCode(block, 'STRIP_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const r = generator.valueToCode(block, 'R', Arduino.ORDER_ATOMIC) || '0';\r\n  const g = generator.valueToCode...",
-          "xmlExample": "<block type=\"neopixel_anim_breathe\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"MIN_BRI\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value na..."
+          "xmlExample": "<block type=\"neopixel_anim_breathe\"><value name=\"STRIP_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"MIN_BRI\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value na...",
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_screen",
@@ -3681,7 +3962,8 @@
           "dependency": {
             "requires_setup": "neopixel_setup",
             "setup_description": "네오픽셀 객체를 생성하고 begin/clear/show로 초기화합니다."
-          }
+          },
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
         },
         {
           "id": "neopixel_effect",
@@ -3740,6 +4022,197 @@
           "dependency": {
             "requires_setup": "neopixel_setup",
             "setup_description": "네오픽셀 객체를 생성하고 begin/clear/show로 초기화합니다."
+          },
+          "deprecated": "2026-12-03 네오픽셀 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — neopixel_pins · neopixel_led · neopixel_all · neopixel_action · neopixel_level · neopixel_fx 를 쓴다(색 = 색 블록, LED 번호 1부터, 내보내기 자동)."
+        },
+        {
+          "id": "neopixel_pins",
+          "label_ko": "💡 네오픽셀 핀 %1 LED %2개 종류 %3",
+          "label_en": "💡 NeoPixel pin %1 LEDs %2 type %3",
+          "description": "네오픽셀을 꽂은 핀과 LED 개수를 알려 줍니다. 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다. 종류는 대부분 GRB 입니다(색이 바뀌어 나오면 다른 종류를 고르세요).",
+          "description_en": "Tells the pin and the number of LEDs. Needed once; it can go in setup or loop. Most rings and strips are type GRB (if the colors come out wrong, pick another type).",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "COUNT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TYPE",
+              "type": "field_dropdown",
+              "options": [
+                "NEO_GRB + NEO_KHZ800",
+                "NEO_RGB + NEO_KHZ800",
+                "NEO_BRG + NEO_KHZ800",
+                "NEO_BGR + NEO_KHZ800",
+                "NEO_GRBW + NEO_KHZ800",
+                "NEO_RGBW + NEO_KHZ800"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._neoObj(generator);\r\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '6';\r\n  const count = generator.valueToCode(block, 'COUNT', Arduino.ORDER_ATOMIC) || '16';\r\n  co...",
+          "xmlExample": "<block type=\"neopixel_pins\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"COUNT\"><shadow type=\"math_number\"><field name=\"NUM\">16</field></shadow></value></block>",
+          "dependency": {
+            "role": "setup",
+            "required_in": "ANY",
+            "enables": [
+              "neopixel_led",
+              "neopixel_all",
+              "neopixel_action",
+              "neopixel_level",
+              "neopixel_fx"
+            ]
+          }
+        },
+        {
+          "id": "neopixel_led",
+          "label_ko": "💡 네오픽셀 %1번 LED %2",
+          "label_en": "💡 NeoPixel LED %1 color %2",
+          "description": "LED 하나를 고른 색으로 켭니다(1 = 첫 번째 LED). 바로 화면에 나옵니다. 검은색을 고르면 그 LED 만 꺼집니다.",
+          "description_en": "Lights one LED (1 = first LED) in a color. Shows right away. Pick black to turn just that LED off.",
+          "inputs": [
+            {
+              "name": "N",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "COLOR",
+              "type": "input_value",
+              "check": [
+                "Colour",
+                "String"
+              ]
+            }
+          ],
+          "codePattern": "const neo = Arduino._neoObj(generator);\r\n  const n = generator.valueToCode(block, 'N', Arduino.ORDER_ATOMIC) || '1';\r\n  return neo + '.led(' + n + ', ' + Arduino._neoColor(block, generator) + ');\\n' +...",
+          "xmlExample": "<block type=\"neopixel_led\"><value name=\"N\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"COLOR\"><shadow type=\"colour_picker_custom\"><field name=\"COLOUR\">#ff0000</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "neopixel_pins",
+            "setup_description": "네오픽셀 핀·LED 수(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. 색은 색 블록(colour_picker_custom·colour_rgb_custom), LED 번호는 1부터, 밝기 0~100 %(기본 30 %), 화면 내보내기는 자동."
+          }
+        },
+        {
+          "id": "neopixel_all",
+          "label_ko": "💡 네오픽셀 모두 %1",
+          "label_en": "💡 NeoPixel all LEDs %1",
+          "description": "모든 LED 를 같은 색으로 켭니다.",
+          "description_en": "Lights every LED in the same color.",
+          "inputs": [
+            {
+              "name": "COLOR",
+              "type": "input_value",
+              "check": [
+                "Colour",
+                "String"
+              ]
+            }
+          ],
+          "codePattern": "const neo = Arduino._neoObj(generator);\r\n  return neo + '.all(' + Arduino._neoColor(block, generator) + ');\\n' + Arduino._autoShowMark('NEOB', '0');",
+          "xmlExample": "<block type=\"neopixel_all\"><value name=\"COLOR\"><shadow type=\"colour_picker_custom\"><field name=\"COLOUR\">#0000ff</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "neopixel_pins",
+            "setup_description": "네오픽셀 핀·LED 수(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. 색은 색 블록(colour_picker_custom·colour_rgb_custom), LED 번호는 1부터, 밝기 0~100 %(기본 30 %), 화면 내보내기는 자동."
+          }
+        },
+        {
+          "id": "neopixel_action",
+          "label_ko": "💡 네오픽셀 %1",
+          "label_en": "💡 NeoPixel %1",
+          "description": "모든 LED 를 끄거나, 켜진 색을 한 칸씩 옆으로 옮깁니다(끝의 색은 반대쪽 끝으로). 옮기기를 기다리기와 함께 되풀이하면 나만의 움직임을 만들 수 있어요.",
+          "description_en": "Turns all LEDs off, or moves every color one LED along (the last one wraps around to the other end). Repeat the move with a wait to make your own animation.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "OFF",
+                "RIGHT",
+                "LEFT"
+              ]
+            }
+          ],
+          "codePattern": "const neo = Arduino._neoObj(generator);\r\n  const call = { OFF: 'off()', RIGHT: 'rotate(1)', LEFT: 'rotate(-1)' }[block.getFieldValue('ACTION')];\r\n  return call ? neo + '.' + call + ';\\n' + Arduino._au...",
+          "xmlExample": "<block type=\"neopixel_action\"/>",
+          "dependency": {
+            "requires_setup": "neopixel_pins",
+            "setup_description": "네오픽셀 핀·LED 수(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. 색은 색 블록(colour_picker_custom·colour_rgb_custom), LED 번호는 1부터, 밝기 0~100 %(기본 30 %), 화면 내보내기는 자동."
+          }
+        },
+        {
+          "id": "neopixel_level",
+          "label_ko": "💡 네오픽셀 밝기 %1 %",
+          "label_en": "💡 NeoPixel brightness %1 %",
+          "description": "밝기를 0~100 % 로 정합니다. 이 블록이 없으면 30 % 로 시작합니다(최대 밝기는 눈부시고 USB 전류를 많이 써요).",
+          "description_en": "Sets the brightness from 0 to 100 %. Without this block it starts at 30 % (full brightness is dazzling and uses a lot of USB current).",
+          "inputs": [
+            {
+              "name": "LEVEL",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const neo = Arduino._neoObj(generator);\r\n  const lv = generator.valueToCode(block, 'LEVEL', Arduino.ORDER_ATOMIC) || '30';\r\n  return neo + '.level(' + lv + ');\\n' + Arduino._autoShowMark('NEOB', '0');",
+          "xmlExample": "<block type=\"neopixel_level\"><value name=\"LEVEL\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "neopixel_pins",
+            "setup_description": "네오픽셀 핀·LED 수(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. 색은 색 블록(colour_picker_custom·colour_rgb_custom), LED 번호는 1부터, 밝기 0~100 %(기본 30 %), 화면 내보내기는 자동."
+          }
+        },
+        {
+          "id": "neopixel_fx",
+          "label_ko": "💡 네오픽셀 효과 %1 색 %2 속도 %3 ms 횟수 %4",
+          "label_en": "💡 NeoPixel effect %1 color %2 speed %3 ms times %4",
+          "description": "빛 효과를 보여 주고 끝날 때까지 기다립니다. 속도 = 한 단계마다 기다리는 시간(ms), 횟수 = 되풀이 수. 무지개는 색을 쓰지 않고, 색 돌리기는 지금 켜진 색들을 돌립니다.",
+          "description_en": "Plays a light effect and waits until it ends. Speed = wait per step (ms), times = how many times to repeat. Rainbow ignores the color; spin moves the colors that are already lit.",
+          "inputs": [
+            {
+              "name": "EFFECT",
+              "type": "field_dropdown",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11"
+              ]
+            },
+            {
+              "name": "COLOR",
+              "type": "input_value",
+              "check": [
+                "Colour",
+                "String"
+              ]
+            },
+            {
+              "name": "WAIT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "TIMES",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const neo = Arduino._neoObj(generator);\r\n  const id = parseInt(block.getFieldValue('EFFECT'), 10) || 0;\r\n  const wait = generator.valueToCode(block, 'WAIT', Arduino.ORDER_ATOMIC) || '100';\r\n  const ti...",
+          "xmlExample": "<block type=\"neopixel_fx\"><value name=\"COLOR\"><shadow type=\"colour_picker_custom\"><field name=\"COLOUR\">#00ff00</field></shadow></value><value name=\"WAIT\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value><value name=\"TIMES\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "neopixel_pins",
+            "setup_description": "네오픽셀 핀·LED 수(한 번, setup·loop 어디든). 없으면 컴파일 오류로 알려 준다. 색은 색 블록(colour_picker_custom·colour_rgb_custom), LED 번호는 1부터, 밝기 0~100 %(기본 30 %), 화면 내보내기는 자동."
           }
         },
         {
@@ -14135,12 +14608,15 @@
             }
           ],
           "codePattern": "Arduino._mbitInclude(generator);\n  var s = String(block.getFieldValue('LEDS') || '');\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      va...",
-          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"LEDS\">0101011111111110111000100</field></block>"
+          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"LEDS\">0101011111111110111000100</field></block>",
+          "label_en": "🟦 show LEDs %1"
         },
         {
           "id": "mbit_set_volume",
-          "label_ko": "🔊 set volume to %1",
-          "description": "Volume of the built-in speaker, 0 (silent) to 255 (loudest). It starts at 255.",
+          "label_ko": "🔊 음량을 %1 (으)로 정하기",
+          "label_en": "🔊 set volume to %1",
+          "description": "내장 스피커 음량 — 0(소리 없음) ~ 255(가장 크게). 처음은 255 예요.",
+          "description_en": "Volume of the built-in speaker, 0 (silent) to 255 (loudest). It starts at 255.",
           "inputs": [
             {
               "name": "VOL",
@@ -14153,8 +14629,10 @@
         },
         {
           "id": "mbit_set_tempo",
-          "label_ko": "🎵 set tempo to %1 bpm",
-          "description": "Speed of the note blocks in beats per minute (4~400). It starts at 120.",
+          "label_ko": "🎵 템포를 %1 bpm 으로 정하기",
+          "label_en": "🎵 set tempo to %1 bpm",
+          "description": "음표 블록의 빠르기(1분에 몇 박, 4~400). 처음은 120 이에요.",
+          "description_en": "Speed of the note blocks in beats per minute (4~400). It starts at 120.",
           "inputs": [
             {
               "name": "BPM",
@@ -14167,34 +14645,42 @@
         },
         {
           "id": "mbit_show_name",
-          "label_ko": "🟦 show my device name on the LED screen",
-          "description": "Scrolls this micro:bit's own 5-letter name (the same name as in MakeCode and Bluetooth).",
+          "label_ko": "🟦 LED 화면에 내 장치 이름 보이기",
+          "label_en": "🟦 show my device name on the LED screen",
+          "description": "이 마이크로비트만의 5글자 이름을 흘려 보여요(MakeCode·블루투스에 나오는 이름과 같아요).",
+          "description_en": "Scrolls this micro:bit's own 5-letter name (the same name as in MakeCode and Bluetooth).",
           "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::showDeviceName();\\n';",
-          "xmlExample": "<block type=\"mbit_show_name\"></block>"
+          "xmlExample": "<block type=\"mbit_show_name\"/>"
         },
         {
           "id": "mbit_volume",
-          "label_ko": "🔊 volume",
-          "description": "Current volume of the built-in speaker (0~255).",
+          "label_ko": "🔊 음량",
+          "label_en": "🔊 volume",
+          "description": "지금 내장 스피커 음량(0~255).",
+          "description_en": "Current volume of the built-in speaker (0~255).",
           "output": "Number",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::volume()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"mbit_volume\"></block>"
+          "xmlExample": "<block type=\"mbit_volume\"/>"
         },
         {
           "id": "mbit_tempo",
-          "label_ko": "🎵 tempo (bpm)",
-          "description": "Current tempo of the note blocks in beats per minute.",
+          "label_ko": "🎵 템포 (bpm)",
+          "label_en": "🎵 tempo (bpm)",
+          "description": "지금 음표 블록의 빠르기(1분에 몇 박).",
+          "description_en": "Current tempo of the note blocks in beats per minute.",
           "output": "Number",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::tempo()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"mbit_tempo\"></block>"
+          "xmlExample": "<block type=\"mbit_tempo\"/>"
         },
         {
           "id": "mbit_device_name",
-          "label_ko": "🟦 my device name",
-          "description": "This micro:bit's own 5-letter name, made from its chip serial number.",
+          "label_ko": "🟦 내 장치 이름",
+          "label_en": "🟦 my device name",
+          "description": "이 마이크로비트만의 5글자 이름(칩 고유번호로 만들어요).",
+          "description_en": "This micro:bit's own 5-letter name, made from its chip serial number.",
           "output": "String",
           "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::deviceName()', Arduino.ORDER_FUNCTION_CALL];",
-          "xmlExample": "<block type=\"mbit_device_name\"></block>"
+          "xmlExample": "<block type=\"mbit_device_name\"/>"
         }
       ]
     }

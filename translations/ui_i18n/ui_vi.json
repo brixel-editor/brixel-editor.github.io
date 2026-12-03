@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Thiết lập LCD I2C. Thường địa chỉ là 0x27 hoặc 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Di chuyển con trỏ tới hàng %2 cột %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Di chuyển con trỏ tới vị trí được chỉ định. (Hàng/Cột bắt đầu từ 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "xóa hàng %1",
+
+  "BKY_LCD_PRINT": "📺 LCD ghi %3 ở hàng %1 cột %2",
+
+  "BKY_LCD_PRINT_TIP": "Ghi chữ hoặc số vào một hàng và cột (cả hai đều tính từ 0). Chạy được mà không cần khối thiết lập (16×2, địa chỉ tự tìm). Nếu ghi ngắn hơn tại cùng chỗ, các ký tự thừa sẽ tự xóa. Phông chữ LCD không có tiếng Hàn nên tiếng Hàn hiện thành ?; các ký hiệu như ° và → vẫn hiện được.",
+
+  "BKY_LCD_TEXT_WARN": "Ký tự mà phông chữ LCD không có (như tiếng Hàn) sẽ hiện thành ?. Hãy dùng chữ cái tiếng Anh, chữ số và ký hiệu (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Xóa toàn bộ màn hình LCD hoặc một hàng, bật hoặc tắt đèn nền hay màn hình, hoặc dịch chữ sang bên một ô.",
+
+  "BKY_LCD_ACT_CLEAR": "xóa màn hình",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "bật đèn nền",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "tắt đèn nền",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "bật màn hình",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "tắt màn hình",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "dịch chữ sang trái",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "dịch chữ sang phải",
+
+  "BKY_LCD_SETUP": "📺 LCD kích thước %1 địa chỉ %2",
+
+  "BKY_LCD_SETUP_TIP": "Chỉ cần khi dùng LCD 20×4 hoặc tự đặt địa chỉ (nếu không có: 16×2, địa chỉ tự tìm). Có thể đặt trong setup hoặc loop.",
+
+  "BKY_LCD_ADDR_AUTO": "tự động",
   "BKY_LED_BREATHING": "Hiệu ứng thở",
   "BKY_LED_FLASHING": "Nhấp nháy",
   "BKY_LED_OFF": "TẮT",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "Vị trí 4 (phải)",
   "BKY_TM1637_SETUP": "🔟Cài đặt FND(TM1637) chân CLK %1 chân DATA %2",
   "BKY_TM1637_SETUP_TIP": "Khởi tạo màn hình TM1637 4 chữ số với các chân CLK và DATA",
+  "BKY_FND_PINS": "🔢 Chân FND CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Cho biết FND (7 đoạn 4 chữ số, TM1637) cắm vào những chân nào. Chỉ cần một lần và có thể đặt trong setup hoặc loop.",
+  "BKY_FND_SHOW": "🔢 FND hiển thị %1",
+  "BKY_FND_SHOW_TIP": "Hiển thị số hoặc chữ. Số được căn phải (12, -5); số thập phân được làm tròn thành số nguyên (25.5 → 26 — FND này không có dấu chấm thập phân, chỉ có dấu hai chấm ở giữa). Chữ tối đa 4 ký tự bắt đầu từ bên trái, chữ dài hơn sẽ chạy từng ô một. Số không vừa 4 chữ số sẽ hiện ----.",
+  "BKY_FND_TEXT_WARN": "FND chỉ hiển thị được chữ cái tiếng Anh, số và vài ký hiệu (° - :). Các ký tự khác (như tiếng Hàn) sẽ hiện thành ô trống.",
+  "BKY_FND_TIME": "🔢 FND đồng hồ %1 : %2",
+  "BKY_FND_TIME_TIP": "Hiển thị giờ và phút như 12:30 kèm dấu hai chấm. Muốn dấu hai chấm nhấp nháy, hãy dùng xen kẽ với «tắt dấu hai chấm».",
+  "BKY_FND_SHOW_AT": "🔢 FND hiển thị %2 ở ô %1",
+  "BKY_FND_SHOW_AT_TIP": "Chỉ đổi một ô (1 = trái … 4 = phải). Số hiện chữ số cuối, chữ hiện ký tự đầu.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Xóa FND, hoặc chỉ bật hay tắt dấu hai chấm mà không đổi các số, hoặc bật hay tắt màn hình.",
+  "BKY_FND_ACT_CLEAR": "xóa",
+  "BKY_FND_ACT_COLON_ON": "bật dấu hai chấm",
+  "BKY_FND_ACT_COLON_OFF": "tắt dấu hai chấm",
+  "BKY_FND_ACT_ON": "bật màn hình",
+  "BKY_FND_ACT_OFF": "tắt màn hình",
+  "BKY_FND_LEVEL": "🔢 FND độ sáng %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Đặt độ sáng từ 0 (tối nhất) đến 7 (sáng nhất). Bạn có thể dùng biến, như giá trị của núm xoay.",
   "BKY_TM1637_SHOW_MINUS": "Hiển thị dấu trừ",
   "BKY_TONE_OUT": "Phát âm thanh %2 Hz từ chân %1 trong %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Phát âm thanh với tần số cụ thể từ chân được chỉ định.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Tắt ngẫu nhiên từng đèn một",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Một đèn ngẫu nhiên nhấp nháy",
   "BKY_NEO_EFFECT_TIP": "Phát hiệu ứng ánh sáng: bật hoặc tắt từng đèn một, một đèn di chuyển (→ ← đi lại), bật hoặc tắt ngẫu nhiên, hoặc nhấp nháy ngẫu nhiên. Tốc độ là thời gian chờ mỗi bước (ms), Số lần là số lần lặp lại. Chờ đến khi hiệu ứng kết thúc.",
+  "BKY_NEOX_PINS": "💡 NeoPixel chân %1 LED %2 loại %3",
+  "BKY_NEOX_PINS_TIP": "Cho biết chân và số LED. Chỉ cần một lần, đặt trong setup hoặc loop đều được. Hầu hết vòng và dải là loại GRB (nếu màu ra sai, hãy chọn loại khác).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED số %1 màu %2",
+  "BKY_NEOX_LED_TIP": "Bật một LED (1 = LED đầu tiên) bằng một màu. Hiện ra ngay. Chọn màu đen để tắt riêng LED đó.",
+  "BKY_NEOX_ALL": "💡 NeoPixel tất cả LED %1",
+  "BKY_NEOX_ALL_TIP": "Bật tất cả LED cùng một màu.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Tắt tất cả LED hoặc dời mỗi màu sang một LED (màu cuối chạy sang đầu kia). Lặp lại việc dời cùng với chờ để tạo hiệu ứng của riêng bạn.",
+  "BKY_NEOX_ACT_OFF": "tắt hết",
+  "BKY_NEOX_ACT_RIGHT": "dời màu một bước →",
+  "BKY_NEOX_ACT_LEFT": "dời màu một bước ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel độ sáng %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Đặt độ sáng từ 0~100 %. Không có khối này thì bắt đầu ở 30 % (sáng tối đa rất chói và dùng nhiều dòng USB).",
+  "BKY_NEOX_FX": "💡 NeoPixel hiệu ứng %1 màu %2 tốc độ %3 ms số lần %4",
+  "BKY_NEOX_FX_TIP": "Chiếu một hiệu ứng ánh sáng và chờ đến khi xong. Tốc độ = thời gian chờ mỗi bước (ms), số lần = số lần lặp lại. Cầu vồng không dùng màu; xoay màu sẽ xoay các màu đang sáng.",
+  "BKY_NEOX_FX_RAINBOW": "Cầu vồng",
+  "BKY_NEOX_FX_BREATHE": "Thở (sáng dần rồi tối dần)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Xoay màu →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Xoay màu ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "I2C LCDを設定します。通常、アドレスは0x27または0x3Fです。",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: カーソルを %2 行 %3 列に移動",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "カーソルを指定された位置に移動します。（行/列は0から始まります）",
+  "BKY_LCD_ACT_CLEAR_ROW": "%1 行を消す",
+
+  "BKY_LCD_PRINT": "📺 LCD %1 行 %2 列に %3 を書く",
+
+  "BKY_LCD_PRINT_TIP": "行と列(どちらも0から)に文字や数字を書きます。設定ブロックがなくても使えます(16×2、アドレスは自動で探します)。同じ場所に短く書き直すと、余った文字は自動で消えます。LCDのフォントには韓国語がないので、韓国語は?と表示されます。°や→のような記号は表示できます。",
+
+  "BKY_LCD_TEXT_WARN": "LCDのフォントにない文字(韓国語など)は?と表示されます。英語・数字・記号(°)を使ってください。",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "LCDの画面全体や1行を消したり、バックライト・画面をオン/オフしたり、画面の文字を横に1マスずらしたりします。",
+
+  "BKY_LCD_ACT_CLEAR": "画面をクリア",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "バックライトオン",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "バックライトオフ",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "画面オン",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "画面オフ",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "文字を左に1マス",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "文字を右に1マス",
+
+  "BKY_LCD_SETUP": "📺 LCD サイズ %1 アドレス %2",
+
+  "BKY_LCD_SETUP_TIP": "20×4のLCDを使うときや、アドレスを自分で決めるときだけ必要です(なければ16×2、アドレスは自動で探します)。setupとloopのどちらに置いてもかまいません。",
+
+  "BKY_LCD_ADDR_AUTO": "自動",
   "BKY_LED_BREATHING": "呼吸エフェクト",
   "BKY_LED_FLASHING": "点滅",
   "BKY_LED_OFF": "OFF",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4番目（右）",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) セットアップ CLKピン %1 DATAピン %2",
   "BKY_TM1637_SETUP_TIP": "CLKとDATAピンでTM1637 4桁ディスプレイを初期化します",
+  "BKY_FND_PINS": "🔢 FNDのピン CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "FND(4桁7セグメント、TM1637)をつないだピンを知らせます。1回だけあればよく、setupでもloopでもどこに置いてもかまいません。",
+  "BKY_FND_SHOW": "🔢 FNDに %1 を表示",
+  "BKY_FND_SHOW_TIP": "数字や文字を表示します。数字は右にそろえ(12, -5)、小数は四捨五入して整数で表示します(25.5 → 26 — この FND には小数点がなく、真ん中のコロンだけです)。文字は4文字まで左から表示し、それより長いと1マスずつ流れます。4桁に入らない数字は----と表示されます。",
+  "BKY_FND_TEXT_WARN": "FNDは英語の文字・数字・記号(° - :)だけ表示できます。ハングルなど、ほかの文字は空白になります。",
+  "BKY_FND_TIME": "🔢 FND時計 %1 : %2",
+  "BKY_FND_TIME_TIP": "12:30のように時と分をコロンつきで表示します。コロンを点滅させるには、「コロンを消す」と交互に使ってください。",
+  "BKY_FND_SHOW_AT": "🔢 FNDの位置 %1 に %2 を表示",
+  "BKY_FND_SHOW_AT_TIP": "1つのけただけ変えます(1 = 左 … 4 = 右)。数字は一番下のけた、文字は最初の1文字を表示します。",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "FNDを消したり、数字はそのままでコロンだけをつけたり消したり、画面をつけたり消したりします。",
+  "BKY_FND_ACT_CLEAR": "消す",
+  "BKY_FND_ACT_COLON_ON": "コロンをつける",
+  "BKY_FND_ACT_COLON_OFF": "コロンを消す",
+  "BKY_FND_ACT_ON": "画面オン",
+  "BKY_FND_ACT_OFF": "画面オフ",
+  "BKY_FND_LEVEL": "🔢 FNDの明るさ %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "明るさを0(いちばん暗い)〜7(いちばん明るい)で決めます。つまみの値のような変数も使えます。",
   "BKY_TM1637_SHOW_MINUS": "マイナスを表示",
   "BKY_TONE_OUT": "ピン %1 から %2 Hz の音を %3 ms再生",
   "BKY_TONE_OUT_TOOLTIP": "指定したピンから特定の周波数の音を再生します。",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "ランダムに1つずつ消灯",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "ランダムに1つ点滅",
   "BKY_NEO_EFFECT_TIP": "光り方を選んで再生します。順番に点灯・消灯、1つだけ点灯して移動(→ ← 往復)、ランダムに1つずつ点灯・消灯、ランダム点滅。速さは1ステップの待ち時間(ms)、回数は繰り返す回数です。効果が終わるまで待ちます。",
+  "BKY_NEOX_PINS": "💡 ネオピクセル ピン %1 LED %2個 種類 %3",
+  "BKY_NEOX_PINS_TIP": "ネオピクセルをつないだピンと LED の数を教えます。1回だけあればよく、setup でも loop でもかまいません。種類はたいてい GRB です（色がちがって出たら、ほかの種類を選んでね）。",
+  "BKY_NEOX_LED": "💡 ネオピクセル %1番目の LED %2",
+  "BKY_NEOX_LED_TIP": "LED を1つ、選んだ色で光らせます（1 = 1番目の LED）。すぐに表示されます。黒を選ぶと、その LED だけ消えます。",
+  "BKY_NEOX_ALL": "💡 ネオピクセル すべて %1",
+  "BKY_NEOX_ALL_TIP": "すべての LED を同じ色で光らせます。",
+  "BKY_NEOX_ACTION": "💡 ネオピクセル %1",
+  "BKY_NEOX_ACTION_TIP": "すべての LED を消すか、光っている色を1つずつ横にずらします（はしの色は反対のはしへ）。ずらすのを待つ時間といっしょにくり返すと、自分だけの動きが作れます。",
+  "BKY_NEOX_ACT_OFF": "すべて消す",
+  "BKY_NEOX_ACT_RIGHT": "色を1つ →",
+  "BKY_NEOX_ACT_LEFT": "色を1つ ←",
+  "BKY_NEOX_LEVEL": "💡 ネオピクセル 明るさ %1 %",
+  "BKY_NEOX_LEVEL_TIP": "明るさを 0~100 % で決めます。このブロックがないと 30 % ではじまります（いちばん明るいとまぶしくて、USB の電気をたくさん使います）。",
+  "BKY_NEOX_FX": "💡 ネオピクセル 効果 %1 色 %2 速さ %3 ms 回数 %4",
+  "BKY_NEOX_FX_TIP": "光の効果を見せて、終わるまで待ちます。速さ = 1段階ごとに待つ時間（ms）、回数 = くり返す回数。にじは色を使わず、色まわしは今光っている色をまわします。",
+  "BKY_NEOX_FX_RAINBOW": "にじ",
+  "BKY_NEOX_FX_BREATHE": "息をする（ゆっくり明るく、暗く）",
+  "BKY_NEOX_FX_SPIN_RIGHT": "色まわし →",
+  "BKY_NEOX_FX_SPIN_LEFT": "色まわし ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

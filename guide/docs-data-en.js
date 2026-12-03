@@ -313,40 +313,31 @@ var DOCS_DATA = {
       {
         label: 'LCD Display (I2C)',
         blocks: [
-          { id: 'lcd_i2c_setup', name: 'LCD Init', params: ['LCD_NUM', 'ADDR', 'COLS', 'ROWS'], output: null, description: 'Initialize I2C LCD module (address, columns, rows)' },
-          { id: 'lcd_i2c_print', name: 'LCD Print Text', params: ['LCD_NUM', 'ROW', 'COL', 'TEXT'], output: null, description: 'Print text at specified position' },
-          { id: 'lcd_i2c_clear', name: 'LCD Clear', params: ['LCD_NUM'], output: null, description: 'Clear LCD screen' },
-          { id: 'lcd_i2c_set_cursor', name: 'LCD Move Cursor', params: ['LCD_NUM', 'ROW', 'COL'], output: null, description: 'Move cursor position' },
-          { id: 'lcd_i2c_onoff', name: 'LCD ( ): [Backlight/Screen/Cursor/Cursor blink] [ON/OFF]', params: ['LCD_NUM'], output: null, description: 'Turns the LCD backlight, screen, cursor or cursor blink on or off.' },
-          { id: 'lcd_i2c_scroll', name: 'LCD Scroll', params: ['LCD_NUM'], output: null, description: 'LCD screen left/right scroll' }
+          { id: 'lcd_print', name: 'LCD write ( ) at row ( ) col ( )', params: ['ROW', 'COL', 'TEXT'], output: null, description: 'Writes text or a number at a row and column (from 0). Works without a setup block (16×2, address found automatically); writing something shorter at the same place clears the leftover characters. Korean shows as ?, symbols like ° and → work.' },
+          { id: 'lcd_action', name: 'LCD [clear/clear row/backlight/screen/move text]', params: ['ACTION'], output: null, description: 'One menu for: clear screen · clear row 0-3 · backlight on/off · screen on/off · move text one space left/right.' },
+          { id: 'lcd_setup', name: 'LCD size [16×2] address [auto]', params: ['SIZE', 'ADDRESS'], output: null, description: 'Only needed for a 20×4 LCD or a fixed address. Without it: 16×2, address found automatically. It can go in setup or loop.' }
         ]
       },
       {
         label: '7-Segment (TM1637)',
         blocks: [
-          { id: 'tm1637_setup', name: 'TM1637 Init', params: ['CLK_PIN', 'DATA_PIN'], output: null, description: 'Initialize TM1637 4-digit display' },
-          { id: 'tm1637_display_number', name: 'Display Number', params: ['NUMBER'], output: null, description: 'Show 4-digit number' },
-          { id: 'tm1637_display_time', name: 'Display Time', params: ['HOUR', 'MINUTE'], output: null, description: 'Show HH:MM format' },
-          { id: 'tm1637_display_text', name: 'Display Text', params: ['TEXT'], output: null, description: 'Show text' },
-          { id: 'tm1637_display_digit', name: 'Display Digit', params: ['POSITION', 'VALUE'], output: null, description: 'Show individual digit at position' },
-          { id: 'tm1637_clear', name: 'Clear Display', params: null, output: null, description: 'Clear display' },
-          { id: 'tm1637_brightness', name: 'Set Brightness', params: null, output: null, description: 'Adjust brightness (0~7)' },
-          { id: 'tm1637_colon', name: 'Show Colon', params: null, output: null, description: 'Center colon (:) ON/OFF' }
+          { id: 'tm1637_pins', name: 'FND pins CLK ( ) DIO ( )', params: ['CLK', 'DIO'], output: null, description: 'Pins the FND (4-digit 7-segment, TM1637) is connected to. Needed once; it can go in setup or loop.' },
+          { id: 'tm1637_show', name: 'FND show ( )', params: ['VALUE'], output: null, description: 'Any number or text. Numbers are right-aligned (12, -5); decimals are rounded (25.5 → 26 — the Brixel FND has only the middle colon, no decimal points); text up to 4 letters starts at the left, longer text scrolls. Numbers that do not fit show ----.' },
+          { id: 'tm1637_time', name: 'FND clock ( ) : ( )', params: ['HOUR', 'MINUTE'], output: null, description: 'Shows a time like 12:30 with the colon on.' },
+          { id: 'tm1637_show_at', name: 'FND show ( ) at digit ( )', params: ['POS', 'VALUE'], output: null, description: 'Changes only one digit (1 = left … 4 = right).' },
+          { id: 'tm1637_action', name: 'FND [clear/colon on·off/screen on·off]', params: ['ACTION'], output: null, description: 'Clear · colon on/off without changing the digits (blinking clock) · screen on/off.' },
+          { id: 'tm1637_level', name: 'FND brightness ( ) (0~7)', params: ['LEVEL'], output: null, description: '0 (dimmest) to 7 (brightest). A variable, such as a knob value, works too.' }
         ]
       },
       {
         label: 'NeoPixel LED',
         blocks: [
-          { id: 'neopixel_setup', name: 'NeoPixel Init', params: ['PIN', 'LED_COUNT', 'TYPE'], output: null, description: 'Initialize NeoPixel LED strip' },
-          { id: 'neopixel_set_rgb', name: 'Set RGB Color', params: ['STRIP_NUM', 'LED_INDEX', 'R', 'G', 'B'], output: null, description: 'Set RGB color of specific LED' },
-          { id: 'neopixel_set_rgbw', name: 'Set RGBW Color', params: ['STRIP_NUM', 'LED_INDEX', 'R', 'G', 'B', 'W'], output: null, description: 'Set RGBW color of specific LED (with White)' },
-          { id: 'neopixel_screen', name: 'NeoPixel [Show/Clear all] | STRIP ( )', params: ['STRIP_NUM'], output: null, description: 'Shows the colors you set on the NeoPixel strip, or turns all LEDs off.' },
-          { id: 'neopixel_brightness', name: 'Set Brightness', params: ['STRIP_NUM', 'BRI'], output: null, description: 'Adjust overall brightness' },
-          { id: 'neopixel_fill_rgb_all', name: 'Fill All Color', params: ['STRIP_NUM', 'R', 'G', 'B'], output: null, description: 'Set all LEDs to same color' },
-          { id: 'neopixel_anim_rainbow', name: 'Rainbow Animation', params: ['STRIP_NUM', 'WAIT', 'LOOPS'], output: null, description: 'Rainbow color cycle effect' },
-          { id: 'neopixel_anim_shift', name: 'Shift Animation', params: ['STRIP_NUM', 'STEPS', 'WAIT'], output: null, description: 'Rotate LED colors left/right' },
-          { id: 'neopixel_anim_breathe', name: 'Breathe Animation', params: ['STRIP_NUM', 'R', 'G', 'B'], output: null, description: 'Brightness pulse (breathing) effect' },
-          { id: 'neopixel_effect', name: 'NeoPixel effect: [light up one by one / turn off one by one / one light moves → / one light moves ← / one light bounces back and forth / light up randomly one by one / turn off randomly one by one / random one blinks]', params: ['STRIP_NUM', 'R', 'G', 'B', 'WAIT', 'REPEAT'], output: null, description: 'Plays a light effect on the strip. Speed (ms) is the wait per step; Times is how many times to repeat. Waits until the effect finishes.' }
+          { id: 'neopixel_pins', name: 'NeoPixel pin ( ) LEDs ( ) type [GRB]', params: ['PIN', 'COUNT', 'TYPE'], output: null, description: 'Pin and number of LEDs. Needed once; it can go in setup or loop. Most are type GRB.' },
+          { id: 'neopixel_led', name: 'NeoPixel LED ( ) color [ ]', params: ['N', 'COLOR'], output: null, description: 'Lights one LED in a color from a color block (1 = first LED). Shows right away. Black = that LED off.' },
+          { id: 'neopixel_all', name: 'NeoPixel all LEDs [color]', params: ['COLOR'], output: null, description: 'Every LED in the same color.' },
+          { id: 'neopixel_action', name: 'NeoPixel [turn all off/move colors one step →/←]', params: ['ACTION'], output: null, description: 'Turn all off · move every color one LED along (wraps around) — repeat with a wait for your own animation.' },
+          { id: 'neopixel_level', name: 'NeoPixel brightness ( ) %', params: ['LEVEL'], output: null, description: '0 to 100 %. Without this block it starts at 30 % (full brightness is dazzling and draws a lot of USB current).' },
+          { id: 'neopixel_fx', name: 'NeoPixel effect [ ] color [ ] speed ( ) ms times ( )', params: ['EFFECT', 'COLOR', 'WAIT', 'TIMES'], output: null, description: 'Light up/turn off one by one · one light moves (→ ← back and forth) · random on/off/blink · rainbow · breathe · spin colors (→ ←). Waits until it ends.' }
         ]
       }
     ],

@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Richtet I2C LCD ein. Normalerweise ist die Adresse 0x27 oder 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Cursor zu Zeile %2 Spalte %3 bewegen",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Bewegt Cursor zu angegebener Position. (Zeile/Spalte beginnt bei 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "Zeile %1 löschen",
+
+  "BKY_LCD_PRINT": "📺 LCD schreibe %3 in Zeile %1 Spalte %2",
+
+  "BKY_LCD_PRINT_TIP": "Schreibt Text oder eine Zahl in eine Zeile und Spalte (beide ab 0). Funktioniert ohne Setup-Block (16×2, Adresse wird automatisch gefunden). Wird an derselben Stelle etwas Kürzeres geschrieben, werden die übrigen Zeichen gelöscht. Die LCD-Schrift hat kein Koreanisch, daher erscheint Koreanisch als ?; Symbole wie ° und → funktionieren.",
+
+  "BKY_LCD_TEXT_WARN": "Zeichen, die die LCD-Schrift nicht hat (z. B. Koreanisch), erscheinen als ?. Benutze englische Buchstaben, Zahlen und Symbole (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Löscht das ganze LCD oder eine Zeile, schaltet Hintergrundbeleuchtung oder Anzeige ein oder aus oder verschiebt den Text um eine Stelle zur Seite.",
+
+  "BKY_LCD_ACT_CLEAR": "Anzeige löschen",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "Hintergrundbeleuchtung an",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "Hintergrundbeleuchtung aus",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "Anzeige an",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "Anzeige aus",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "Text nach links",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "Text nach rechts",
+
+  "BKY_LCD_SETUP": "📺 LCD Größe %1 Adresse %2",
+
+  "BKY_LCD_SETUP_TIP": "Nur nötig für ein 20×4-LCD oder eine feste Adresse (ohne: 16×2, Adresse wird automatisch gefunden). Der Block kann in setup oder loop stehen.",
+
+  "BKY_LCD_ADDR_AUTO": "automatisch",
   "BKY_LED_BREATHING": "Atmungseffekt",
   "BKY_LED_FLASHING": "Blinken",
   "BKY_LED_OFF": "AUS",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4. (rechts)",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) einrichten CLK-Pin %1 DATA-Pin %2",
   "BKY_TM1637_SETUP_TIP": "Initialisiere TM1637 4-stelliges Display mit CLK- und DATA-Pins",
+  "BKY_FND_PINS": "🔢 FND-Pins CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Sagt, an welchen Pins die FND (4-stellige 7-Segment-Anzeige, TM1637) angeschlossen ist. Wird nur einmal gebraucht und kann in setup oder loop stehen.",
+  "BKY_FND_SHOW": "🔢 FND zeigt %1",
+  "BKY_FND_SHOW_TIP": "Zeigt eine Zahl oder einen Text. Zahlen stehen rechtsbündig (12, -5); Dezimalzahlen werden auf ganze Zahlen gerundet (25.5 → 26 — dieses FND hat keine Dezimalpunkte, nur den Doppelpunkt in der Mitte). Text mit bis zu 4 Buchstaben beginnt links, längerer Text läuft Stelle für Stelle durch. Zahlen, die nicht in 4 Stellen passen, erscheinen als ----.",
+  "BKY_FND_TEXT_WARN": "Die FND kann nur englische Buchstaben, Zahlen und einige Zeichen (° - :) anzeigen. Andere Zeichen (z. B. Koreanisch) erscheinen als Leerstellen.",
+  "BKY_FND_TIME": "🔢 FND Uhr %1 : %2",
+  "BKY_FND_TIME_TIP": "Zeigt Stunden und Minuten wie 12:30 mit Doppelpunkt. Damit der Doppelpunkt blinkt, wechsle mit «Doppelpunkt aus» ab.",
+  "BKY_FND_SHOW_AT": "🔢 FND zeigt %2 an Stelle %1",
+  "BKY_FND_SHOW_AT_TIP": "Ändert nur eine Stelle (1 = links … 4 = rechts). Eine Zahl zeigt ihre letzte Ziffer, ein Text seinen ersten Buchstaben.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Löscht die FND, schaltet nur den Doppelpunkt ein oder aus, ohne die Ziffern zu ändern, oder schaltet die Anzeige ein oder aus.",
+  "BKY_FND_ACT_CLEAR": "löschen",
+  "BKY_FND_ACT_COLON_ON": "Doppelpunkt an",
+  "BKY_FND_ACT_COLON_OFF": "Doppelpunkt aus",
+  "BKY_FND_ACT_ON": "Anzeige an",
+  "BKY_FND_ACT_OFF": "Anzeige aus",
+  "BKY_FND_LEVEL": "🔢 FND Helligkeit %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Stellt die Helligkeit von 0 (am dunkelsten) bis 7 (am hellsten) ein. Du kannst auch eine Variable verwenden, z. B. den Wert eines Drehreglers.",
   "BKY_TM1637_SHOW_MINUS": "Minus anzeigen",
   "BKY_TONE_OUT": "%2 Hz Ton von Pin %1 für %3 ms abspielen",
   "BKY_TONE_OUT_TOOLTIP": "Spielt Ton mit bestimmter Frequenz vom angegebenen Pin ab.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Zufällig nacheinander ausschalten",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Zufällige LED blinkt",
   "BKY_NEO_EFFECT_TIP": "Spielt einen Lichteffekt ab: nacheinander ein- oder ausschalten, ein wanderndes Licht (→ ← hin und her), zufällig ein- oder ausschalten oder zufälliges Funkeln. Tempo ist die Wartezeit pro Schritt (ms), Mal ist die Anzahl der Wiederholungen. Wartet, bis der Effekt beendet ist.",
+  "BKY_NEOX_PINS": "💡 NeoPixel Pin %1 LED-Anzahl %2 Typ %3",
+  "BKY_NEOX_PINS_TIP": "Sagt, an welchem Pin die NeoPixel stecken und wie viele LED es sind. Wird nur einmal gebraucht und kann in setup oder loop stehen. Die meisten Ringe und Streifen haben den Typ GRB (kommen die Farben falsch heraus, wähle einen anderen Typ).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED Nr. %1 Farbe %2",
+  "BKY_NEOX_LED_TIP": "Schaltet eine LED in einer Farbe an (1 = erste LED). Zeigt sich sofort. Wähle Schwarz, um nur diese LED auszuschalten.",
+  "BKY_NEOX_ALL": "💡 NeoPixel alle LED %1",
+  "BKY_NEOX_ALL_TIP": "Schaltet jede LED in derselben Farbe an.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Schaltet alle LED aus oder schiebt jede Farbe um eine LED weiter (die letzte springt ans andere Ende). Wiederhole das Schieben mit einer Pause, um deine eigene Animation zu bauen.",
+  "BKY_NEOX_ACT_OFF": "alle ausschalten",
+  "BKY_NEOX_ACT_RIGHT": "Farben einen Schritt →",
+  "BKY_NEOX_ACT_LEFT": "Farben einen Schritt ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel Helligkeit %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Stellt die Helligkeit von 0~100 % ein. Ohne diesen Block startet sie bei 30 % (volle Helligkeit blendet und braucht viel USB-Strom).",
+  "BKY_NEOX_FX": "💡 NeoPixel Effekt %1 Farbe %2 Tempo %3 ms Mal %4",
+  "BKY_NEOX_FX_TIP": "Zeigt einen Lichteffekt und wartet, bis er zu Ende ist. Tempo = Wartezeit pro Schritt (ms), Mal = wie oft wiederholt wird. Regenbogen ignoriert die Farbe; Farben drehen bewegt die Farben, die schon leuchten.",
+  "BKY_NEOX_FX_RAINBOW": "Regenbogen",
+  "BKY_NEOX_FX_BREATHE": "Atmen (langsam heller und dunkler)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Farben drehen →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Farben drehen ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

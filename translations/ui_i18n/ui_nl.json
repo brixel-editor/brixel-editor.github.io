@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "Stelt I2C LCD in. Meestal is het adres 0x27 of 0x3F.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Verplaats Cursor naar Rij %2 Kolom %3",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Verplaatst de cursor naar de opgegeven positie. (Rij/Kolom begint bij 0)",
+  "BKY_LCD_ACT_CLEAR_ROW": "rij %1 wissen",
+
+  "BKY_LCD_PRINT": "📺 LCD schrijf %3 op rij %1 kolom %2",
+
+  "BKY_LCD_PRINT_TIP": "Schrijft tekst of een getal op een rij en kolom (allebei vanaf 0). Werkt zonder instelblok (16×2, adres wordt automatisch gevonden). Als je op dezelfde plek iets korters schrijft, worden de overgebleven tekens gewist. Het LCD-lettertype heeft geen Koreaans, dus Koreaans verschijnt als ?; symbolen zoals ° en → werken wel.",
+
+  "BKY_LCD_TEXT_WARN": "Tekens die het LCD-lettertype niet heeft (zoals Koreaans) verschijnen als ?. Gebruik Engelse letters, cijfers en symbolen (°).",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Wist het hele LCD of één rij, zet de achtergrondverlichting of het scherm aan of uit, of schuift de tekst één plek opzij.",
+
+  "BKY_LCD_ACT_CLEAR": "scherm wissen",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "achtergrondverlichting aan",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "achtergrondverlichting uit",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "scherm aan",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "scherm uit",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "tekst naar links",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "tekst naar rechts",
+
+  "BKY_LCD_SETUP": "📺 LCD formaat %1 adres %2",
+
+  "BKY_LCD_SETUP_TIP": "Alleen nodig voor een 20×4-LCD of een vast adres (zonder: 16×2, adres wordt automatisch gevonden). Het mag in setup of loop staan.",
+
+  "BKY_LCD_ADDR_AUTO": "automatisch",
   "BKY_LED_BREATHING": "Ademend Effect",
   "BKY_LED_FLASHING": "Knipperend",
   "BKY_LED_OFF": "UIT",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4e (rechts)",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) instellen CLK-pin %1 DATA-pin %2",
   "BKY_TM1637_SETUP_TIP": "Initialiseer TM1637 4-cijferig display met CLK- en DATA-pinnen",
+  "BKY_FND_PINS": "🔢 FND-pinnen CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "Geeft aan op welke pinnen de FND (7-segment met 4 cijfers, TM1637) is aangesloten. Je hebt dit maar één keer nodig en het mag in setup of loop staan.",
+  "BKY_FND_SHOW": "🔢 FND toon %1",
+  "BKY_FND_SHOW_TIP": "Toont een getal of tekst. Getallen staan rechts uitgelijnd (12, -5); decimale getallen worden afgerond op hele getallen (25.5 → 26 — deze FND heeft geen decimale punten, alleen de dubbele punt in het midden). Tekst tot 4 letters begint links en langere tekst schuift één plek per keer door. Getallen die niet in 4 cijfers passen, verschijnen als ----.",
+  "BKY_FND_TEXT_WARN": "De FND kan alleen Engelse letters, cijfers en een paar tekens (° - :) tonen. Andere tekens (zoals Koreaans) verschijnen als lege plekken.",
+  "BKY_FND_TIME": "🔢 FND klok %1 : %2",
+  "BKY_FND_TIME_TIP": "Toont uren en minuten zoals 12:30 met de dubbele punt aan. Laat de dubbele punt knipperen door af te wisselen met «dubbele punt uit».",
+  "BKY_FND_SHOW_AT": "🔢 FND toon %2 op plek %1",
+  "BKY_FND_SHOW_AT_TIP": "Verandert maar één plek (1 = links … 4 = rechts). Een getal toont zijn laatste cijfer; tekst toont zijn eerste letter.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "Wist de FND, zet alleen de dubbele punt aan of uit zonder de cijfers te veranderen, of zet het scherm aan of uit.",
+  "BKY_FND_ACT_CLEAR": "wissen",
+  "BKY_FND_ACT_COLON_ON": "dubbele punt aan",
+  "BKY_FND_ACT_COLON_OFF": "dubbele punt uit",
+  "BKY_FND_ACT_ON": "scherm aan",
+  "BKY_FND_ACT_OFF": "scherm uit",
+  "BKY_FND_LEVEL": "🔢 FND helderheid %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Stelt de helderheid in van 0 (donkerst) tot 7 (helderst). Je kunt ook een variabele gebruiken, zoals de waarde van een draaiknop.",
   "BKY_TM1637_SHOW_MINUS": "Minteken weergeven",
   "BKY_TONE_OUT": "Speel %2 Hz Geluid af van Pin %1 gedurende %3 ms",
   "BKY_TONE_OUT_TOOLTIP": "Speelt geluid af met een specifieke frequentie vanaf de opgegeven pin.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Willekeurig een voor een uitzetten",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Willekeurig lampje knippert",
   "BKY_NEO_EFFECT_TIP": "Speelt een lichteffect af: een voor een aan- of uitzetten, één bewegend lichtje (→ ← heen en weer), willekeurig aan- of uitzetten of een willekeurige flits. Snelheid is de wachttijd per stap (ms), Keer is het aantal herhalingen. Wacht tot het effect klaar is.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 type %3",
+  "BKY_NEOX_PINS_TIP": "Vertelt de pin en het aantal LED. Je hebt dit maar één keer nodig, in setup of loop. De meeste ringen en strips zijn type GRB (komen de kleuren fout uit, kies dan een ander type).",
+  "BKY_NEOX_LED": "💡 NeoPixel LED %1 kleur %2",
+  "BKY_NEOX_LED_TIP": "Zet één LED aan (1 = eerste LED) in een kleur. Je ziet het meteen. Kies zwart om alleen die LED uit te zetten.",
+  "BKY_NEOX_ALL": "💡 NeoPixel alle LED %1",
+  "BKY_NEOX_ALL_TIP": "Zet alle LED aan in dezelfde kleur.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Zet alle LED uit of schuift elke kleur één LED op (de laatste gaat naar het andere uiteinde). Herhaal het schuiven met een pauze om je eigen animatie te maken.",
+  "BKY_NEOX_ACT_OFF": "alles uit",
+  "BKY_NEOX_ACT_RIGHT": "kleuren één stap →",
+  "BKY_NEOX_ACT_LEFT": "kleuren één stap ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel helderheid %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Stelt de helderheid in van 0~100 %. Zonder dit blok begint het bij 30 % (volle helderheid verblindt en gebruikt veel USB-stroom).",
+  "BKY_NEOX_FX": "💡 NeoPixel effect %1 kleur %2 snelheid %3 ms keer %4",
+  "BKY_NEOX_FX_TIP": "Laat een lichteffect zien en wacht tot het klaar is. Snelheid = wachttijd per stap (ms), keer = hoe vaak herhaald wordt. Regenboog negeert de kleur; kleuren draaien verplaatst de kleuren die al branden.",
+  "BKY_NEOX_FX_RAINBOW": "Regenboog",
+  "BKY_NEOX_FX_BREATHE": "Ademen (langzaam helderder en donkerder)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Kleuren draaien →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Kleuren draaien ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",

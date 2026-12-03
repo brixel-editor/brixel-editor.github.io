@@ -668,6 +668,40 @@
   "BKY_LCD_I2C_SETUP_TOOLTIP": "I2C LCDni sozlaydi. Odatda manzil 0x27 yoki 0x3F bo'ladi.",
   "BKY_LCD_I2C_SET_CURSOR": "📺 LCD %1: Kursorni %2-qator %3-ustunga ko'chirish",
   "BKY_LCD_I2C_SET_CURSOR_TOOLTIP": "Kursorni belgilangan pozitsiyaga ko'chiradi. (Qator/Ustun 0 dan boshlanadi)",
+  "BKY_LCD_ACT_CLEAR_ROW": "%1-qatorni tozalash",
+
+  "BKY_LCD_PRINT": "📺 LCD %3 ni %1-qator %2-ustunga yozish",
+
+  "BKY_LCD_PRINT_TIP": "Matn yoki sonni qator va ustunga yozadi (ikkalasi ham 0 dan boshlanadi). Sozlash bloksiz ham ishlaydi (16×2, manzil o'zi topiladi). Xuddi shu joyga qisqaroq narsa yozsangiz, qolgan belgilar o'zi o'chadi. LCD shriftida koreys harflari yo'q, shuning uchun koreyscha ? bo'lib ko'rinadi; ° va → kabi belgilar chiqadi.",
+
+  "BKY_LCD_TEXT_WARN": "LCD shriftida yo'q belgilar (koreys harflari va boshqalar) ? bo'lib ko'rinadi. Ingliz harflari, raqamlar va belgilardan (°) foydalaning.",
+
+  "BKY_LCD_ACTION": "📺 LCD %1",
+
+  "BKY_LCD_ACTION_TIP": "Butun LCD ni yoki bitta qatorni tozalaydi, orqa yorug'lik yoki ekranni yoqadi yoki o'chiradi, yoki matnni bir katak yonga suradi.",
+
+  "BKY_LCD_ACT_CLEAR": "ekranni tozalash",
+
+  "BKY_LCD_ACT_BACKLIGHT_ON": "orqa yorug'likni yoqish",
+
+  "BKY_LCD_ACT_BACKLIGHT_OFF": "orqa yorug'likni o'chirish",
+
+  "BKY_LCD_ACT_DISPLAY_ON": "ekranni yoqish",
+
+  "BKY_LCD_ACT_DISPLAY_OFF": "ekranni o'chirish",
+
+
+
+
+  "BKY_LCD_ACT_SCROLL_LEFT": "matnni chapga surish",
+
+  "BKY_LCD_ACT_SCROLL_RIGHT": "matnni o'ngga surish",
+
+  "BKY_LCD_SETUP": "📺 LCD hajmi %1 manzil %2",
+
+  "BKY_LCD_SETUP_TIP": "Faqat 20×4 LCD uchun yoki manzilni o'zingiz belgilaganda kerak (bo'lmasa: 16×2, manzil o'zi topiladi). Uni setup yoki loop ichiga qo'yish mumkin.",
+
+  "BKY_LCD_ADDR_AUTO": "avto",
   "BKY_LED_BREATHING": "Nafas Olish Effekti",
   "BKY_LED_FLASHING": "Miltillash",
   "BKY_LED_OFF": "O'CHIRISH",
@@ -1349,6 +1383,24 @@
   "BKY_TM1637_POSITION_4": "4-chi (o‘ng)",
   "BKY_TM1637_SETUP": "🔟FND(TM1637) sozlash CLK pin %1 DATA pin %2",
   "BKY_TM1637_SETUP_TIP": "CLK va DATA pinlari bilan TM1637 4-raqamli displeyni ishga tushirish",
+  "BKY_FND_PINS": "🔢 FND pinlari CLK %1 DIO %2",
+  "BKY_FND_PINS_TIP": "FND (4 xonali 7 segmentli, TM1637) qaysi pinlarga ulanganini bildiradi. Bir marta kerak, setup yoki loop ichida bo'lishi mumkin.",
+  "BKY_FND_SHOW": "🔢 FND ko'rsat %1",
+  "BKY_FND_SHOW_TIP": "Raqam yoki matnni ko'rsatadi. Raqamlar o'ngga tekislanadi (12, -5); o'nli kasrlar butun songa yaxlitlanadi (25.5 → 26 — bu FNDda o'nli nuqta yo'q, faqat o'rtadagi ikki nuqta bor). 4 harfgacha matn chapdan boshlanadi, uzunroq matn esa bir katakdan siljiydi. 4 xonaga sig'maydigan raqamlar ---- bo'lib ko'rinadi.",
+  "BKY_FND_TEXT_WARN": "FND faqat ingliz harflari, raqamlar va bir nechta belgini (° - :) ko'rsata oladi. Boshqa belgilar (masalan, koreys) bo'sh ko'rinadi.",
+  "BKY_FND_TIME": "🔢 FND soat %1 : %2",
+  "BKY_FND_TIME_TIP": "Soat va daqiqani 12:30 kabi ikki nuqta bilan ko'rsatadi. Ikki nuqtani miltillatish uchun «ikki nuqtani o'chirish» bilan navbatma-navbat ishlating.",
+  "BKY_FND_SHOW_AT": "🔢 FND %1-xonada %2 ko'rsat",
+  "BKY_FND_SHOW_AT_TIP": "Faqat bitta xonani o'zgartiradi (1 = chap … 4 = o'ng). Raqam oxirgi raqamini, matn birinchi harfini ko'rsatadi.",
+  "BKY_FND_ACTION": "🔢 FND %1",
+  "BKY_FND_ACTION_TIP": "FNDni tozalaydi, raqamlarni o'zgartirmay faqat ikki nuqtani yoqadi yoki o'chiradi, yoki ekranni yoqadi yoki o'chiradi.",
+  "BKY_FND_ACT_CLEAR": "tozalash",
+  "BKY_FND_ACT_COLON_ON": "ikki nuqtani yoqish",
+  "BKY_FND_ACT_COLON_OFF": "ikki nuqtani o'chirish",
+  "BKY_FND_ACT_ON": "ekranni yoqish",
+  "BKY_FND_ACT_OFF": "ekranni o'chirish",
+  "BKY_FND_LEVEL": "🔢 FND yorqinligi %1 (0~7)",
+  "BKY_FND_LEVEL_TIP": "Yorqinlikni 0 (eng xira) dan 7 (eng yorqin) gacha belgilaydi. Tutqich qiymati kabi o'zgaruvchidan ham foydalanish mumkin.",
   "BKY_TM1637_SHOW_MINUS": "Minus belgisini ko‘rsatish",
   "BKY_TONE_OUT": "Pin %1 dan %2 Gts tovushni %3 ms davomida ijro etish",
   "BKY_TONE_OUT_TOOLTIP": "Belgilangan chastotali tovushni belgilangan pindan ijro etadi.",
@@ -2056,6 +2108,25 @@
   "BKY_NEO_EFFECT_RANDOM_OFF": "Tasodifiy birma-bir o'chirish",
   "BKY_NEO_EFFECT_RANDOM_BLINK": "Tasodifiy bitta LED miltillaydi",
   "BKY_NEO_EFFECT_TIP": "Yorug'lik effektini ijro etadi: birma-bir yoqish yoki o'chirish, harakatlanuvchi bitta chiroq (→ ← borib-kelish), tasodifiy yoqish yoki o'chirish yoki tasodifiy miltillash. Tezlik — har bir qadam uchun kutish vaqti (ms), Marta — takrorlash soni. Effekt tugaguncha kutadi.",
+  "BKY_NEOX_PINS": "💡 NeoPixel pin %1 LED %2 turi %3",
+  "BKY_NEOX_PINS_TIP": "Pin va LED sonini aytadi. Bir marta kerak, setup yoki loop ichida bo'lishi mumkin. Ko'pchilik halqa va lentalar GRB turida (ranglar noto'g'ri chiqsa, boshqa turni tanlang).",
+  "BKY_NEOX_LED": "💡 NeoPixel %1-LED rang %2",
+  "BKY_NEOX_LED_TIP": "Bitta LED'ni (1 = birinchi LED) tanlangan rangda yoqadi. Darrov ko'rinadi. Faqat shu LED'ni o'chirish uchun qora rangni tanlang.",
+  "BKY_NEOX_ALL": "💡 NeoPixel barcha LED %1",
+  "BKY_NEOX_ALL_TIP": "Barcha LED'larni bir xil rangda yoqadi.",
+  "BKY_NEOX_ACTION": "💡 NeoPixel %1",
+  "BKY_NEOX_ACTION_TIP": "Barcha LED'larni o'chiradi yoki har bir rangni bitta LED yonga siljitadi (oxirgisi narigi uchiga o'tadi). O'z animatsiyangizni yasash uchun siljitishni kutish bilan takrorlang.",
+  "BKY_NEOX_ACT_OFF": "hammasini o'chirish",
+  "BKY_NEOX_ACT_RIGHT": "ranglarni bir qadam →",
+  "BKY_NEOX_ACT_LEFT": "ranglarni bir qadam ←",
+  "BKY_NEOX_LEVEL": "💡 NeoPixel yorqinlik %1 %",
+  "BKY_NEOX_LEVEL_TIP": "Yorqinlikni 0~100 % oralig'ida belgilaydi. Bu blok bo'lmasa 30 % dan boshlanadi (to'liq yorqinlik ko'zni qamashtiradi va USB tokini ko'p sarflaydi).",
+  "BKY_NEOX_FX": "💡 NeoPixel effekt %1 rang %2 tezlik %3 ms marta %4",
+  "BKY_NEOX_FX_TIP": "Yorug'lik effektini ko'rsatadi va tugaguncha kutadi. Tezlik = har qadamda kutish (ms), marta = necha marta takrorlanishi. Kamalak rangdan foydalanmaydi; ranglarni aylantirish yonib turgan ranglarni aylantiradi.",
+  "BKY_NEOX_FX_RAINBOW": "Kamalak",
+  "BKY_NEOX_FX_BREATHE": "Nafas olish (sekin yorishadi va xiralashadi)",
+  "BKY_NEOX_FX_SPIN_RIGHT": "Ranglarni aylantirish →",
+  "BKY_NEOX_FX_SPIN_LEFT": "Ranglarni aylantirish ←",
   "circuitPanelTab": "Circuit",
   "circuitPanelTitle": "Connection circuit",
   "circuitPanelOpen": "Show connection circuit",
