@@ -1,10 +1,10 @@
 {
-  "version": "3.23.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 725종 기준 — categories = AI 가 쓸 수 있는 블록(462)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.24.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 754종 기준 — categories = AI 가 쓸 수 있는 블록(491)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-03",
   "editor_version": "1.4",
-  "totalBlocks": 725,
-  "totalUsableBlocks": 462,
+  "totalBlocks": 754,
+  "totalUsableBlocks": 491,
   "totalDeprecatedBlocks": 228,
   "totalCategories": 27,
   "nav_structure": [
@@ -9703,6 +9703,33 @@
           }
         },
         {
+          "id": "bmp280_cal",
+          "label_ko": "BMP280 %1 %2",
+          "description": "Makes «altitude» right. Without calibration it assumes sea-level pressure is 1013.25 hPa, which can be tens of metres off depending on the weather. Here = 0 m: this place becomes 0 m. Current height: type the real height of this place (for example from a map). Saved on the board. Use it once (for example when a button is pressed).",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ZERO",
+                "SET",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const m = table[block.getFieldValue('ACTION')] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueToCode(block, 'VALUE', ...",
+          "xmlExample": "<block type=\"bmp280_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "bmp280_setup",
+            "setup_description": "Setup BMP280 pressure and altitude sensor."
+          }
+        },
+        {
           "id": "mlx90614_get",
           "label_ko": "🌡️ MLX90614 %1",
           "label_en": "🌡️ MLX90614 %1",
@@ -9744,6 +9771,32 @@
           "output": "Number",
           "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
           "xmlExample": "<block type=\"vl53l0x_get\"/>",
+          "dependency": {
+            "requires_setup": "vl53l0x_setup",
+            "setup_description": "Wire.begin(); vl53.begin(address); (예: 0x29)"
+          }
+        },
+        {
+          "id": "vl53l0x_cal",
+          "label_ko": "VL53L0X %1 %2 mm",
+          "description": "Put an object at a distance you measured with a ruler (for example 100 mm) and set the current distance to it. The sensor measures 5 times and adds the difference to every value from now on (up to ±200 mm). Each module reads a few mm short, more so below 3 cm — calibrate at the distance you use most. Saved on the board. Use it once.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "SET",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const m = table[block.getFieldValue('ACTION')] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueToCode(block, 'VALUE', ...",
+          "xmlExample": "<block type=\"vl53l0x_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "vl53l0x_setup",
             "setup_description": "Wire.begin(); vl53.begin(address); (예: 0x29)"
@@ -9823,6 +9876,28 @@
           "xmlExample": "<block type=\"color_sensor_is\"/>"
         },
         {
+          "id": "color_sensor_cal",
+          "label_ko": "color sensor %1 %2",
+          "description": "Hold white paper in front of the sensor under the light you will use and run this once. Red and blue are scaled so that white reads equal — sensors usually see too much green, so yellow can look green. Red, green, blue, hue, saturation and «sees color?» all use it. Saved on the board. Nothing changes if it is too dark.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "WHITE",
+                "RESET"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const m = table[block.getFieldValue('ACTION')] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueToCode(block, 'VALUE', ...",
+          "xmlExample": "<block type=\"color_sensor_cal\"/>"
+        },
+        {
           "id": "sgp30_get",
           "label_ko": "SGP30 air quality %1",
           "description": "eCO2 or TVOC from the SGP30. No setup block needed: it measures once per second by itself. For about 15 seconds after power-on it gives 400 ppm and 0 ppb (warming up). Its baseline is saved on the board after 12 hours of running and used again next time. Without a sensor it gives -1.",
@@ -9842,6 +9917,781 @@
           "dependency": {
             "requires_setup": "sgp30_setup",
             "setup_description": "Setup SGP30 air quality sensor."
+          }
+        },
+        {
+          "id": "bx_mpu_get",
+          "label_ko": "gyro sensor %1",
+          "description": "Tilt, acceleration or rotation from the MPU6050. No setup or update block needed: it measures every time it is read. The first read zeroes the gyro for about 0.5 s — keep the sensor still. Turn angle Z slowly drifts over time. Address 0x68 or 0x69 is found automatically. Without a sensor it keeps its last value.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "ANGLE_X",
+                "ANGLE_Y",
+                "ANGLE_Z",
+                "ACC_X",
+                "ACC_Y",
+                "ACC_Z",
+                "GYRO_X",
+                "GYRO_Y",
+                "GYRO_Z",
+                "TEMP_C"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const fn = table[block.getFieldValue('WHAT')] || table[Object.keys(table)[0]];\r\n    return [obj + '.' + fn + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_mpu_get\"/>"
+        },
+        {
+          "id": "bx_mpu_cal",
+          "label_ko": "gyro sensor %1 %2",
+          "description": "Turn angle Z to 0: from now on Z counts from here (use it before each «turn 90°»; tilt X and Y follow gravity and stay as they are). Re-zero: keep the sensor still for about 0.5 s while it finds the gyro zero again, then all angles start from 0 — use it when Z drifts a lot. Nothing is saved on the board.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "ZERO_Z",
+                "RECAL"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sbObj(generator, dev);\r\n    const m = table[block.getFieldValue('ACTION')] || table.RESET;\r\n    if (m.indexOf('%v') >= 0) {\r\n      const v = generator.valueToCode(block, 'VALUE', ...",
+          "xmlExample": "<block type=\"bx_mpu_cal\"/>"
+        },
+        {
+          "id": "bx_buzzer_config",
+          "label_ko": "Buzzer pin %1 tempo %2 BPM",
+          "description": "Write the board pin the buzzer's S pin is plugged into, and the tempo (beats per minute — 120 is normal; bigger = faster). Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "BPM",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || String(Arduino.outputDefaultPins(board).buzzer);\n  const bpm = generato...",
+          "xmlExample": "<block type=\"bx_buzzer_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"BPM\"><shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_buzzer_play",
+          "label_ko": "Buzzer play %1 for %2",
+          "description": "Plays one note (from C4 to C6, two octaves) and waits until it ends. A quarter note = one beat at the tempo of the buzzer pin block. Rest = silence for that long. Use a passive buzzer (one that can play different notes).",
+          "inputs": [
+            {
+              "name": "NOTE",
+              "type": "field_dropdown",
+              "options": [
+                "262",
+                "277",
+                "294",
+                "311",
+                "330",
+                "349",
+                "370",
+                "392",
+                "415",
+                "440",
+                "466",
+                "494",
+                "523",
+                "554",
+                "587",
+                "622",
+                "659",
+                "698",
+                "740",
+                "784",
+                "831",
+                "880",
+                "932",
+                "988",
+                "1047",
+                "0"
+              ]
+            },
+            {
+              "name": "BEAT",
+              "type": "field_dropdown",
+              "options": [
+                "1",
+                "0.5",
+                "0.25",
+                "1.5",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ],
+          "codePattern": "const obj = Arduino._buzzerObj(generator);\n  const note = /^\\d+$/.test(block.getFieldValue('NOTE')) ? block.getFieldValue('NOTE') : '262';\n  const beat = /^[\\d.]+$/.test(block.getFieldValue('BEAT')) ?...",
+          "xmlExample": "<block type=\"bx_buzzer_play\"><field name=\"NOTE\">262</field><field name=\"BEAT\">1</field></block>"
+        },
+        {
+          "id": "bx_sd_config",
+          "label_ko": "SD card pins SI %1 SO %2 SCK %3 CS %4",
+          "description": "Write the board pins where the module's SI, SO, SCK and CS pins are plugged in (the names printed on the module). The board's SPI header has the same order, so one 6-pin cable fits. On Uno/Nano (SI 11, SO 12, SCK 13), Mega (51, 50, 52) and micro:bit (15, 14, 13) only CS can be another pin. Needed once; it can go in setup or loop. Without a card the program does not stop.",
+          "inputs": [
+            {
+              "name": "SI",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SO",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SCK",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "CS",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const dp = Arduino.outputDefaultPins(board).sd;\n  const v = ['SI', 'SO', 'SCK', 'CS'].map(function (n, i) { return generator.valueToCode(block, ...",
+          "xmlExample": "<block type=\"bx_sd_config\"><value name=\"SI\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"SO\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"SCK\"><shadow type=\"math_number\"><field name=\"NUM\">13</field></shadow></value><value name=\"CS\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_sd_write",
+          "label_ko": "SD file %1 add line %2",
+          "description": "Adds one line at the end of the file (the file is made if it does not exist). The block opens and closes the file by itself, so the lines stay on the card even if the power is cut. Tip: join values with a comma (temperature,humidity) to open the file in a spreadsheet. Without a card nothing is written; the card is looked for again every 10 seconds.",
+          "inputs": [
+            {
+              "name": "FILE",
+              "type": "input_value",
+              "check": [
+                "String",
+                "Number"
+              ]
+            },
+            {
+              "name": "TEXT",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const obj = Arduino._sdObj(generator);\n  const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_NONE) || '\"\"';\n  return obj + '.writeLine(' + Arduino._sdFile(block, generator) + ', String(' +...",
+          "xmlExample": "<block type=\"bx_sd_write\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">hello</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_sd_get",
+          "label_ko": "SD file %1 %2",
+          "description": "Reads from the file. Content = the first 200 letters; last line = the newest line written (handy for logs). If the file does not exist: text is empty and numbers are 0. Without a card: numbers are -1.",
+          "inputs": [
+            {
+              "name": "FILE",
+              "type": "input_value",
+              "check": [
+                "String",
+                "Number"
+              ]
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "CONTENT",
+                "LAST",
+                "LINES",
+                "SIZE"
+              ]
+            }
+          ],
+          "output": "String",
+          "codePattern": "const obj = Arduino._sdObj(generator);\n  const m = { CONTENT: 'content', LAST: 'lastLine', LINES: 'lines', SIZE: 'size' }[block.getFieldValue('WHAT')] || 'content';\n  return [obj + '.' + m + '(' + Ard...",
+          "xmlExample": "<block type=\"bx_sd_get\"><field name=\"WHAT\">LAST</field><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_sd_exists",
+          "label_ko": "SD file %1 exists?",
+          "description": "True if the file (or folder) is on the card. False if it is not there or there is no card.",
+          "inputs": [
+            {
+              "name": "FILE",
+              "type": "input_value",
+              "check": [
+                "String",
+                "Number"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "const obj = Arduino._sdObj(generator);\n  return [obj + '.exists(' + Arduino._sdFile(block, generator) + ')', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_sd_exists\"><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_sd_do",
+          "label_ko": "💾 SD %1 %2",
+          "label_en": "💾 SD %1 %2",
+          "description": "Delete file = removes the file from the card (it cannot be undone). Make folder = makes a folder; write into it with a name like logs/data.txt.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "REMOVE",
+                "MKDIR"
+              ]
+            },
+            {
+              "name": "FILE",
+              "type": "input_value",
+              "check": [
+                "String",
+                "Number"
+              ]
+            }
+          ],
+          "codePattern": "const obj = Arduino._sdObj(generator);\n  const m = block.getFieldValue('ACTION') === 'MKDIR' ? 'makeDir' : 'remove';\n  return obj + '.' + m + '(' + Arduino._sdFile(block, generator) + ');\\n';",
+          "xmlExample": "<block type=\"bx_sd_do\"><field name=\"ACTION\">REMOVE</field><value name=\"FILE\"><shadow type=\"text\"><field name=\"TEXT\">data.txt</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_mp3_config",
+          "label_ko": "MP3 pins TX %1 RX %2",
+          "description": "Write the board pin numbers where the module's TX and RX pins are plugged in (the names printed on the module). The block crosses TX/RX for you. Needed once; it can go in setup or loop. It does not change the serial monitor speed.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, 'mp3');\n  Arduino._mp3Obj(generator);\n  // 칸 = 모듈 글자(TX · RX) — 모듈 TX 가 꽂힌 핀 = 보드가 받는 핀(rx)\n  Arduino._serConfig(generator, block, 'mp3', Ar...",
+          "xmlExample": "<block type=\"bx_mp3_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_mp3_play",
+          "label_ko": "MP3 play track %1",
+          "description": "Plays a song on the microSD card. Track number = the order the files were copied to the card (name them 0001.mp3, 0002.mp3 … and copy them in order). It does not wait for the song to end.",
+          "inputs": [
+            {
+              "name": "TRACK",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._mp3Obj(generator);\n  const track = generator.valueToCode(block, 'TRACK', Arduino.ORDER_NONE) || '1';\n  return obj + '.play(' + track + ');\\n';",
+          "xmlExample": "<block type=\"bx_mp3_play\"><value name=\"TRACK\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_mp3_do",
+          "label_ko": "MP3 %1 %2 %",
+          "description": "Controls the player. Volume is 0–100 % (it starts at about 67 %). Repeat all = plays every song on the card over and over.",
+          "inputs": [
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "NEXT",
+                "PREV",
+                "PAUSE",
+                "RESUME",
+                "LOOP_ALL",
+                "VOL"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const obj = Arduino._mp3Obj(generator);\n  const a = block.getFieldValue('ACTION');\n  if (a === 'VOL') return obj + '.volume(' + (generator.valueToCode(block, 'VALUE', Arduino.ORDER_NONE) || '50') + ')...",
+          "xmlExample": "<block type=\"bx_mp3_do\"><field name=\"ACTION\">NEXT</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "apds9960_get",
+          "label_ko": "gesture sensor %1",
+          "description": "Closeness of a hand (0 far – 255 very close), brightness or color light from the APDS9960. No setup block needed: the needed functions turn on by themselves. Without a sensor it gives -1.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "PROX",
+                "AMBIENT",
+                "RED",
+                "GREEN",
+                "BLUE"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "Arduino._sbApds(generator, false);\r\n  const fn = { PROX: 'proximity', AMBIENT: 'ambient', RED: 'red', GREEN: 'green', BLUE: 'blue' }[block.getFieldValue('WHAT')] || 'proximity';\r\n  return ['gestureSen...",
+          "xmlExample": "<block type=\"apds9960_get\"/>",
+          "dependency": {
+            "requires_setup": "apds9960_setup",
+            "setup_description": "APDS9960 제스처/근접/조도 센서를 초기화합니다."
+          }
+        },
+        {
+          "id": "apds9960_gesture",
+          "label_ko": "gesture sensor: swiped %1 ?",
+          "description": "True once when a hand swipe in that direction was seen. A swipe is remembered for 1 s and only the block for its direction takes it, so you can check up, down, left and right one after another. Reading a swipe waits while the hand passes. False without a sensor.",
+          "inputs": [
+            {
+              "name": "DIR",
+              "type": "field_dropdown",
+              "options": [
+                "UP",
+                "DOWN",
+                "LEFT",
+                "RIGHT",
+                "NEAR",
+                "FAR"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "Arduino._sbApds(generator, true);\r\n  const d = { UP: 'UP', DOWN: 'DOWN', LEFT: 'LEFT', RIGHT: 'RIGHT', NEAR: 'NEAR', FAR: 'FAR' }[block.getFieldValue('DIR')] || 'UP';\r\n  return ['gestureSensor.gesture...",
+          "xmlExample": "<block type=\"apds9960_gesture\"/>",
+          "dependency": {
+            "requires_setup": "apds9960_setup",
+            "setup_description": "APDS9960 제스처/근접/조도 센서를 초기화합니다."
+          }
+        },
+        {
+          "id": "max30105_get",
+          "label_ko": "heart sensor %1",
+          "description": "Heart rate or SpO2 from the MAX30102/MAX30105 with a finger on it. No setup block needed. It processes every sample the sensor stored, so keep waits in the loop under 0.5 s. SpO2 is calculated from the pulse (needs 4 s, then updates every second) and does not fit on UNO or Nano. 0 without a finger, -1 without a sensor. Not a medical device.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "BPM",
+                "SPO2",
+                "TEMP_C",
+                "RED",
+                "IR"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const what = block.getFieldValue('WHAT');\r\n  Arduino._sbHeart(generator, what === 'SPO2');\r\n  const fn = { BPM: 'bpm', SPO2: 'spo2', TEMP_C: 'celsius', RED: 'red', IR: 'ir' }[what] || 'bpm';\r\n  return...",
+          "xmlExample": "<block type=\"max30105_get\"/>"
+        },
+        {
+          "id": "max30105_sense",
+          "label_ko": "heart sensor %1",
+          "description": "Finger on sensor: true while a finger covers it. Beat just now: true once for each heartbeat. False without a sensor.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "FINGER",
+                "BEAT"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "Arduino._sbHeart(generator, false);\r\n  return ['heartSensor.' + (block.getFieldValue('WHAT') === 'BEAT' ? 'beat' : 'finger') + '()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"max30105_sense\"/>"
+        },
+        {
+          "id": "geekservo_drive",
+          "label_ko": "Geek Servo two wheels %1 %2 left pin %3 speed %4 % right pin %5 speed %6 %",
+          "description": "Drives a two-wheel car with two Geek Servos at once (green Geek Servo DC, or the blue-and-white 5 kg Geek Servo in wheel mode). Give the left and right wheels different speeds to drive straight or in a curve. It keeps moving until you choose stop.",
+          "inputs": [
+            {
+              "name": "KIND",
+              "type": "field_dropdown",
+              "options": [
+                "GREEN",
+                "GEEK5KG"
+              ]
+            },
+            {
+              "name": "MOVE",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "BACK",
+                "LEFT",
+                "RIGHT",
+                "STOP"
+              ]
+            },
+            {
+              "name": "PIN_L",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED_L",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "PIN_R",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "SPEED_R",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var green = block.getFieldValue('KIND') !== 'GEEK5KG';\r\n  var kind = green ? 'BRX_SERVO_WHEEL' : 'BRX_SERVO_GEEK360';\r\n  var pinOf = function (name, def) { return String(generator.valueToCode(block, n...",
+          "xmlExample": "<block type=\"geekservo_drive\"><field name=\"KIND\">GREEN</field><field name=\"MOVE\">FWD</field><value name=\"PIN_L\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"SPEED_L\"><shadow type=\"math_number\"><field name=\"NUM\">60</field></shadow></value><value name=\"PIN_R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"SPEED_R\"><shadow type=\"math_number\"><field name=\"NUM\">60</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "geekservo_setup",
+            "setup_description": "Initialize GeekServo on pin (angle: 500-2500μs, motor: 3000-5000μs)"
+          }
+        },
+        {
+          "id": "dcmotor_config",
+          "label_ko": "DC fan motor %1 pins INA %2 INB %3",
+          "description": "Tells which pins DC fan motor number 1, 2 … (L9110 module) is on — INA and INB as printed on the module. Needed once for each motor; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "PIN_A",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "PIN_B",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._mdDcObj(block, generator, true);\r\n  return '';",
+          "xmlExample": "<block type=\"dcmotor_config\"><field name=\"NUM\">1</field><value name=\"PIN_A\"><shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow></value><value name=\"PIN_B\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "dcmotor_setup",
+            "setup_description": "Setup DC motor with L9110 driver."
+          }
+        },
+        {
+          "id": "dcmotor_set",
+          "label_ko": "DC fan motor %1 %2 speed %3 %",
+          "description": "Turns DC fan motor number 1, 2 … forward or reverse at a speed of 0–100 % (a minus speed turns the other way), or stops it. Brake = stops at once, coast = rolls to a stop. A very low speed may not be enough to start the motor.",
+          "inputs": [
+            {
+              "name": "NUM",
+              "type": "field_number",
+              "default": 1
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "REV",
+                "BRAKE",
+                "COAST"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "return Arduino._mdAction(block, generator, Arduino._mdDcObj(block, generator, false), '');",
+          "xmlExample": "<block type=\"dcmotor_set\"><field name=\"NUM\">1</field><field name=\"ACTION\">FWD</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "dcmotor_setup",
+            "setup_description": "Setup DC motor with L9110 driver."
+          }
+        },
+        {
+          "id": "pca9685_dcmotor_config",
+          "label_ko": "DC motor driver (I2C) address %1",
+          "description": "Only needed if the driver's I2C address is not 0x40. It can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "ADDR",
+              "type": "field_dropdown",
+              "options": [
+                "0x40",
+                "0x41",
+                "0x42",
+                "0x43",
+                "0x44",
+                "0x45",
+                "0x46",
+                "0x47"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._mdDriver(block, generator);\r\n  return '';",
+          "xmlExample": "<block type=\"pca9685_dcmotor_config\"><field name=\"ADDR\">0x40</field></block>"
+        },
+        {
+          "id": "pca9685_dcmotor_set",
+          "label_ko": "Motor %1 %2 speed %3 %",
+          "description": "Turns motor A, B or both on the I2C motor driver forward or reverse at 0–100 %, or stops them. Motor B turns the other way on purpose (it is the wheel on the other side), so 'both forward' drives a car straight ahead. Starts the driver by itself.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "AB",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "name": "ACTION",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "REV",
+                "BRAKE",
+                "COAST"
+              ]
+            },
+            {
+              "name": "VALUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var which = { A: 'BRX_MOTOR_A', B: 'BRX_MOTOR_B', AB: 'BRX_MOTOR_AB' }[block.getFieldValue('WHICH')] || 'BRX_MOTOR_AB';\r\n  return Arduino._mdAction(block, generator, Arduino._mdDriver(block, generator...",
+          "xmlExample": "<block type=\"pca9685_dcmotor_set\"><field name=\"WHICH\">AB</field><field name=\"ACTION\">FWD</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "n20_config",
+          "label_ko": "🔵 N20 wheel %1 encoder A %2 B %3 gear %4 wheel %5 mm %6 PPR %7 gear ratio %8",
+          "description": "Sets up an N20 encoder motor plugged into Motor A or B of the I2C motor driver. Write the board pins where the encoder's yellow (A) and green (B) wires go — A must be an interrupt pin (Uno/Nano: 2 or 3). Pick the gear printed on the motor (rpm = rated speed) and the wheel size. If the motor goes the wrong way when moving to an angle, pick 'reversed'. Needed once for each wheel; it can go in setup or loop. Run and stop the motor with the 🚗 Motor block.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "name": "ENC_A",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "ENC_B",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "GEAR",
+              "type": "field_dropdown",
+              "options": [
+                "10",
+                "30",
+                "50",
+                "100",
+                "150",
+                "210",
+                "298",
+                "380",
+                "CUSTOM"
+              ]
+            },
+            {
+              "name": "DIA",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "DIR",
+              "type": "field_dropdown",
+              "options": [
+                "FWD",
+                "INV"
+              ]
+            },
+            {
+              "name": "PPR",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RATIO",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var w = block.getFieldValue('WHICH') === 'B' ? 'B' : 'A';\r\n  var board = String(Arduino.selectedBoard || 'uno');\r\n  var dp = Arduino.n20DefaultPins(board)[w];\r\n  var pa = generator.valueToCode(block, ...",
+          "xmlExample": "<block type=\"n20_config\"><field name=\"WHICH\">A</field><value name=\"ENC_A\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"ENC_B\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value><field name=\"GEAR\">30</field><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">65</field></shadow></value><value name=\"PPR\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RATIO\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "n20_setup",
+            "setup_description": "N20 엔코더 모터를 설정합니다."
+          }
+        },
+        {
+          "id": "n20_go",
+          "label_ko": "🔵 N20 %1 %2 speed %3 % for %4 %5",
+          "description": "Moves the wheels by a distance (mm), number of turns or degrees, then brakes. It waits until they arrive (at most 30 seconds — if the encoder is not wired the motor stops after 30 s). Both wheels start together, so the car goes straight; turn left/right spins in place. Speed 0–100 % — a very low speed may not move the motor.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "AB",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "name": "MOVE",
+              "type": "field_dropdown",
+              "options": [
+                "F",
+                "B",
+                "L",
+                "R"
+              ]
+            },
+            {
+              "name": "SPEED",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "AMOUNT",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "UNIT",
+              "type": "field_dropdown",
+              "options": [
+                "MM",
+                "ROT",
+                "DEG"
+              ]
+            }
+          ],
+          "codePattern": "var which = block.getFieldValue('WHICH') || 'AB';\r\n  var d = Arduino._N20_MOVE[block.getFieldValue('MOVE')] || Arduino._N20_MOVE.F;\r\n  var speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_N...",
+          "xmlExample": "<block type=\"n20_go\"><field name=\"WHICH\">AB</field><field name=\"MOVE\">F</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow></value><field name=\"UNIT\">MM</field></block>",
+          "dependency": {
+            "requires_setup": "n20_setup",
+            "setup_description": "N20 엔코더 모터를 설정합니다."
+          }
+        },
+        {
+          "id": "n20_angle",
+          "label_ko": "🔵 N20 wheel %1 angle %2 ° %3 force %4 %",
+          "description": "Turns the motor shaft to an angle counted from position 0, like a servo (it can go past 360°). Go to = waits until it arrives. Hold = put it in a repeat loop — it keeps pushing back to the angle without waiting. Force 0–100 % is the most power it uses; keep it about 30 % so the small gears do not break.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "name": "ANGLE",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "MODE",
+              "type": "field_dropdown",
+              "options": [
+                "GO",
+                "HOLD"
+              ]
+            },
+            {
+              "name": "FORCE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "var o = Arduino._n20Obj(generator, block.getFieldValue('WHICH') === 'B' ? 'B' : 'A', block);\r\n  var angle = generator.valueToCode(block, 'ANGLE', Arduino.ORDER_NONE) || '90';\r\n  var force = generator....",
+          "xmlExample": "<block type=\"n20_angle\"><field name=\"WHICH\">A</field><value name=\"ANGLE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value><field name=\"MODE\">GO</field><value name=\"FORCE\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
+          "dependency": {
+            "requires_setup": "n20_setup",
+            "setup_description": "N20 엔코더 모터를 설정합니다."
+          }
+        },
+        {
+          "id": "n20_get",
+          "label_ko": "🔵 N20 wheel %1 %2",
+          "description": "How far the wheel has gone since position 0 (minus = backward). Speed (rpm) measures for 0.1 second, so the program waits that long. Count = the raw encoder number.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "MM",
+                "ROT",
+                "DEG",
+                "RPM",
+                "COUNT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "var o = Arduino._n20Obj(generator, block.getFieldValue('WHICH') === 'B' ? 'B' : 'A', block);\r\n  return [o + '.value(' + (Arduino._N20_WHAT[block.getFieldValue('WHAT')] || 'BRX_N20_MM') + ')', Arduino....",
+          "xmlExample": "<block type=\"n20_get\"><field name=\"WHICH\">A</field><field name=\"WHAT\">MM</field></block>",
+          "dependency": {
+            "requires_setup": "n20_setup",
+            "setup_description": "N20 엔코더 모터를 설정합니다."
+          }
+        },
+        {
+          "id": "n20_zero",
+          "label_ko": "🔵 N20 %1 set position to 0",
+          "description": "Makes where the wheel is now position 0 — distance, turns and angle are counted from here.",
+          "inputs": [
+            {
+              "name": "WHICH",
+              "type": "field_dropdown",
+              "options": [
+                "AB",
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "codePattern": "var which = block.getFieldValue('WHICH') || 'AB', code = '';\r\n  if (which !== 'B') code += Arduino._n20Obj(generator, 'A', block) + '.zero();\\n';\r\n  if (which !== 'A') code += Arduino._n20Obj(generato...",
+          "xmlExample": "<block type=\"n20_zero\"><field name=\"WHICH\">AB</field></block>",
+          "dependency": {
+            "requires_setup": "n20_setup",
+            "setup_description": "N20 엔코더 모터를 설정합니다."
           }
         }
       ]
@@ -10045,7 +10895,8 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "bmp280_get"
+              "bmp280_get",
+              "bmp280_cal"
             ]
           }
         },
@@ -10511,7 +11362,8 @@
             "role": "setup",
             "required_in": "SETUP",
             "enables": [
-              "vl53l0x_get"
+              "vl53l0x_get",
+              "vl53l0x_cal"
             ]
           }
         },
@@ -10936,7 +11788,9 @@
             "required_in": "SETUP",
             "enables": [
               "apds9960_read_proximity",
-              "apds9960_read"
+              "apds9960_read",
+              "apds9960_get",
+              "apds9960_gesture"
             ]
           },
           "xmlExample": "<block type=\"apds9960_setup\"></block>"
@@ -11626,7 +12480,8 @@
             "enables": [
               "geekservo_angle_360",
               "geekservo_wheel",
-              "geekservo_stop"
+              "geekservo_stop",
+              "geekservo_drive"
             ]
           },
           "deprecated": "모터 단순화(2026-12-03) — 새 블록 geekservo_360_set 로 합침"
@@ -11967,7 +12822,9 @@
             "required_in": "SETUP",
             "enables": [
               "dcmotor_run",
-              "dcmotor_stop"
+              "dcmotor_stop",
+              "dcmotor_config",
+              "dcmotor_set"
             ]
           },
           "description_en": "Sets DC motor to specific pins. This block includes DCmotor.h library."
@@ -12945,7 +13802,12 @@
               "n20_move",
               "n20_move_both",
               "n20_read",
-              "n20_reset"
+              "n20_reset",
+              "n20_config",
+              "n20_go",
+              "n20_angle",
+              "n20_get",
+              "n20_zero"
             ]
           }
         },

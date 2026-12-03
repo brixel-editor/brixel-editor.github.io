@@ -731,19 +731,17 @@ var DOCS_DATA = {
         ]
       },
       {
-        label: 'DC Motor',
+        label: 'DC Fan Motor (L9110)',
         blocks: [
-          { id: 'dcmotor_setup', name: 'DC Motor Init', params: ['PIN_A', 'PIN_B'], output: null, description: 'Setup L9110 DC motor driver' },
-          { id: 'dcmotor_run', name: 'DC Motor Run', params: ['SPEED', 'DIR'], output: null, description: 'Set direction and speed' },
-          { id: 'dcmotor_stop', name: 'DC Motor Stop', params: null, output: null, description: 'Stop motor' }
+          { id: 'dcmotor_config', name: 'DC fan motor ( ) pins INA ( ) INB ( )', params: ['NUM', 'PIN_A', 'PIN_B'], output: null, description: 'Tells which pins DC fan motor number 1, 2 … (L9110 module) is on — INA and INB as printed on the module. Needed once for each motor; it can go in setup or loop.' },
+          { id: 'dcmotor_set', name: 'DC fan motor ( ) [forward/reverse/stop (brake)/stop (coast)] speed ( ) %', params: ['NUM', 'ACTION', 'VALUE'], output: null, description: 'Turns DC fan motor number 1, 2 … forward or reverse at a speed of 0–100 % (a minus speed turns the other way), or stops it. Brake = stops at once, coast = rolls to a stop. A very low speed may not be enough to start the motor.' }
         ]
       },
       {
-        label: 'PCA9685 DC Motor Driver',
+        label: 'DC Motor Driver (I2C · motor A/B)',
         blocks: [
-          { id: 'pca9685_dcmotor_setup', name: 'PCA9685 DC Motor Setup', params: ['NUM', 'ADDRESS'], output: null, description: 'PCA9685 DC motor driver I2C setup' },
-          { id: 'pca9685_dcmotor_wheel', name: 'Motor Driver ( ) Wheel [A/B] Direction ( ) Speed ( ) %', params: ['NUM', 'DIR', 'SPEED'], output: null, description: 'Drives wheel A or B of the PCA9685 motor driver. Direction 0/1, speed 0~100%.' },
-          { id: 'pca9685_dcmotor_stop', name: 'Motor Stop', params: ['NUM'], output: null, description: 'Stop all PCA9685 motors' }
+          { id: 'pca9685_dcmotor_config', name: 'DC motor driver (I2C) address [0x40]', params: ['ADDR'], output: null, description: 'Only needed if the driver\'s I2C address is not 0x40. It can go in setup or loop.' },
+          { id: 'pca9685_dcmotor_set', name: 'Motor [A·B both/A/B] [forward/reverse/stop (brake)/stop (coast)] speed ( ) %', params: ['WHICH', 'ACTION', 'VALUE'], output: null, description: 'Turns motor A, B or both on the I2C motor driver forward or reverse at 0–100 %, or stops them. Motor B turns the other way on purpose (it is the wheel on the other side), so \'both forward\' drives a car straight ahead. Starts the driver by itself.' }
         ]
       },
       {

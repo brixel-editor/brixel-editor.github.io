@@ -730,19 +730,17 @@ var DOCS_DATA = {
         ]
       },
       {
-        label: 'DC 모터',
+        label: 'DC 팬 모터 (L9110)',
         blocks: [
-          { id: 'dcmotor_setup', name: 'DC 모터 초기화', params: ['PIN_A', 'PIN_B'], output: null, description: 'L9110 DC 모터 드라이버 설정' },
-          { id: 'dcmotor_run', name: 'DC 모터 구동', params: ['SPEED', 'DIR'], output: null, description: '방향과 속도 설정' },
-          { id: 'dcmotor_stop', name: 'DC 모터 정지', params: null, output: null, description: '모터 정지' }
+          { id: 'dcmotor_config', name: 'DC 팬 모터 ( ) 번 핀 INA ( ) INB ( )', params: ['NUM', 'PIN_A', 'PIN_B'], output: null, description: 'DC 팬 모터(L9110 모듈) 1번, 2번 … 을 꽂은 핀을 모듈에 적힌 대로(INA · INB) 알려 줍니다. 모터마다 한 번만 있으면 되고 setup·loop 어디에 두어도 됩니다.' },
+          { id: 'dcmotor_set', name: 'DC 팬 모터 ( ) 번 [정방향/역방향/멈춤 (브레이크)/멈춤 (관성)] 속도 ( ) %', params: ['NUM', 'ACTION', 'VALUE'], output: null, description: 'DC 팬 모터 1번, 2번 … 을 정방향 또는 역방향으로 속도 0~100 % 로 돌리거나(음수면 반대로) 멈춥니다. 브레이크 = 바로 섬, 관성 = 굴러가다 섬. 속도가 너무 낮으면 모터가 출발하지 못할 수 있습니다.' }
         ]
       },
       {
-        label: 'PCA9685 DC 모터 드라이버',
+        label: 'DC 모터 드라이버 (I2C · 모터 A/B)',
         blocks: [
-          { id: 'pca9685_dcmotor_setup', name: 'PCA9685 DC모터 설정', params: ['NUM', 'ADDRESS'], output: null, description: 'PCA9685 DC 모터 드라이버 I2C 설정' },
-          { id: 'pca9685_dcmotor_wheel', name: '모터 드라이버 ( ) [A/B]바퀴 방향 ( ) 속도 ( ) %', params: ['NUM', 'DIR', 'SPEED'], output: null, description: 'PCA9685 모터 드라이버의 A 또는 B 바퀴를 돌립니다. 방향 0/1, 속도 0~100%' },
-          { id: 'pca9685_dcmotor_stop', name: '모터 정지', params: ['NUM'], output: null, description: 'PCA9685 모터 전체 정지' }
+          { id: 'pca9685_dcmotor_config', name: 'DC 모터 드라이버(I2C) 주소 [0x40]', params: ['ADDR'], output: null, description: '드라이버의 I2C 주소가 0x40 이 아닐 때만 필요합니다. setup·loop 어디에 두어도 됩니다.' },
+          { id: 'pca9685_dcmotor_set', name: '모터 [A·B 둘 다/A/B] [정방향/역방향/멈춤 (브레이크)/멈춤 (관성)] 속도 ( ) %', params: ['WHICH', 'ACTION', 'VALUE'], output: null, description: 'I2C 모터 드라이버의 모터 A · B · 둘 다를 정방향 또는 역방향으로 속도 0~100 % 로 돌리거나 멈춥니다. 모터 B 는 일부러 반대로 돕니다(자동차의 반대쪽 바퀴) — «둘 다 정방향» 이면 자동차가 앞으로 똑바로 갑니다. 드라이버는 스스로 시작합니다.' }
         ]
       },
       {
