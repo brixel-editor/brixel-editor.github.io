@@ -1,10 +1,10 @@
 {
-  "version": "3.25.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-04 재생성(웹 에디터 1.4): 등록 블록 774종 기준 — categories = AI 가 쓸 수 있는 블록(511)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.26.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-04 재생성(웹 에디터 1.4): 등록 블록 788종 기준 — categories = AI 가 쓸 수 있는 블록(525)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-04",
   "editor_version": "1.4",
-  "totalBlocks": 774,
-  "totalUsableBlocks": 511,
+  "totalBlocks": 788,
+  "totalUsableBlocks": 525,
   "totalDeprecatedBlocks": 228,
   "totalCategories": 28,
   "nav_structure": [
@@ -460,7 +460,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "let timerNum = generator.valueToCode(block, 'TIMER_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  let timerVar = 'timer' + timerNum;\r\n  return timerVar + ' = millis();\\n';",
+          "codePattern": "let timerNum = generator.valueToCode(block, 'TIMER_NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  let timerVar = 'timer' + timerNum;\r\n  if (/^[0-9]+$/.test(String(timerNum).trim())) {\r\n    generator.definitio...",
           "xmlExample": "<block type=\"timer_reset\"><value name=\"TIMER_NUM\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description_en": "Resets specified number non-blocking timer."
         },
@@ -608,7 +608,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "var delay_time = generator.valueToCode(block, 'DELAY_TIME', Arduino.ORDER_ATOMIC) || '1';\r\n  return 'delay((' + delay_time + ') * 1000);\\n';",
+          "codePattern": "var delay_time = generator.valueToCode(block, 'DELAY_TIME', Arduino.ORDER_ATOMIC) || '1';\r\n  return 'delay((unsigned long)((' + delay_time + ') * 1000UL));\\n';",
           "xmlExample": "<block type=\"delay_ms\"><value name=\"DELAY_TIME\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "description_en": "Waits for specified time (seconds)."
         },
@@ -869,7 +869,7 @@
         {
           "id": "logic_null",
           "description": "null 값",
-          "codePattern": "return ['NULL', Arduino.ORDER_ATOMIC];",
+          "codePattern": "return ['0', Arduino.ORDER_ATOMIC];",
           "label_ko": "null",
           "label_en": "null",
           "output": "null",
@@ -879,7 +879,7 @@
         {
           "id": "logic_ternary",
           "description": "삼항 연산자",
-          "codePattern": "var value_if = generator.valueToCode(block, 'IF', Arduino.ORDER_CONDITIONAL) || 'false';\r\n  var value_then = generator.valueToCode(block, 'THEN', Arduino.ORDER_CONDITIONAL) || 'null';\r\n  var value_els...",
+          "codePattern": "var value_if = generator.valueToCode(block, 'IF', Arduino.ORDER_CONDITIONAL) || 'false';\r\n  var value_then = generator.valueToCode(block, 'THEN', Arduino.ORDER_CONDITIONAL) || '0';\r\n  var value_else =...",
           "label_ko": "조건식 (삼항)",
           "label_en": "if/else",
           "output": "Any",
@@ -1088,7 +1088,7 @@
         {
           "id": "math_modulo",
           "description": "나머지 연산",
-          "codePattern": "var arg0 = generator.valueToCode(block, 'DIVIDEND', Arduino.ORDER_MODULUS) || '0';\r\n  var arg1 = generator.valueToCode(block, 'DIVISOR', Arduino.ORDER_MODULUS) || '1';\r\n  return [arg0 + ' % ' + arg1, ...",
+          "codePattern": "var arg0 = generator.valueToCode(block, 'DIVIDEND', Arduino.ORDER_MODULUS) || '0';\r\n  var arg1 = generator.valueToCode(block, 'DIVISOR', Arduino.ORDER_MODULUS) || '1';\r\n  return ['((long)(' + arg0 + '...",
           "label_ko": "나머지",
           "label_en": "remainder",
           "output": "Number",
@@ -1384,7 +1384,7 @@
         {
           "id": "text_changeCase",
           "description": "대소문자 변환",
-          "codePattern": "const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const caseType = block.getFieldValue('CASE');\r\n\r\n  let code;\r\n  if (caseType === 'UPPERCASE') {\r\n    code = '(String...",
+          "codePattern": "const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const caseType = block.getFieldValue('CASE');\r\n\r\n  let code;\r\n  if (caseType === 'UPPERCASE') {\r\n    generator.defin...",
           "label_ko": "대소문자 변환",
           "label_en": "change case",
           "output": "String",
@@ -1409,7 +1409,7 @@
         {
           "id": "text_trim",
           "description": "공백 제거",
-          "codePattern": "const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const mode = block.getFieldValue('MODE');\r\n\r\n  let code;\r\n  if (mode === 'BOTH') {\r\n    code = '(String(' + text + '...",
+          "codePattern": "const text = generator.valueToCode(block, 'TEXT', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const mode = block.getFieldValue('MODE');\r\n\r\n  let code;\r\n  if (mode === 'BOTH') {\r\n    generator.definitions_['func...",
           "label_ko": "공백 제거",
           "label_en": "trim",
           "output": "String",
@@ -1434,7 +1434,7 @@
         {
           "id": "text_isEmpty",
           "description": "빈 문자열 여부",
-          "codePattern": "const text = generator.valueToCode(block, 'VALUE', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const code = '(' + text + '.length() == 0)';\r\n  return [code, Arduino.ORDER_EQUALITY];",
+          "codePattern": "const text = generator.valueToCode(block, 'VALUE', Arduino.ORDER_MEMBER) || '\"\"';\r\n  const code = '(String(' + text + ').length() == 0)';\r\n  return [code, Arduino.ORDER_EQUALITY];",
           "label_ko": "비어있나?",
           "label_en": "is empty",
           "output": "Boolean",
@@ -10237,6 +10237,279 @@
           ],
           "codePattern": "const obj = Arduino._mp3Obj(generator);\n  const a = block.getFieldValue('ACTION');\n  if (a === 'VOL') return obj + '.volume(' + (generator.valueToCode(block, 'VALUE', Arduino.ORDER_NONE) || '50') + ')...",
           "xmlExample": "<block type=\"bx_mp3_do\"><field name=\"ACTION\">NEXT</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_ir_config",
+          "label_ko": "📡 IR remote receiver pin %1",
+          "description": "Write the board pin the IR receiver's S pin is plugged into. Needed once; it can go in setup or loop. It keeps listening even while the program waits.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const pin = Arduino._commPinOf(generator, block, 'PIN', Arduino.commDefaultPins(board).irRx);\n  Arduino._irObj(generator);\n  generator.definitio...",
+          "xmlExample": "<block type=\"bx_ir_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_ir_pressed",
+          "label_ko": "📡 IR remote button %1 pressed?",
+          "description": "True when that button was pressed. You can ask about several buttons in the same loop round — they all see the same press (one press = one round). Holding the button counts as one press. «any» = any button.",
+          "inputs": [
+            {
+              "name": "BUTTON",
+              "type": "field_dropdown",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "20",
+                "21",
+                "22",
+                "30",
+                "31",
+                "32",
+                "100",
+                "200",
+                "999"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "const b = block.getFieldValue('BUTTON') || '1';\n  return [Arduino._irObj(generator) + '.pressed(' + (b === '999' ? 'BRX_IR_ANY' : b) + ')', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_ir_pressed\"><field name=\"BUTTON\">1</field></block>"
+        },
+        {
+          "id": "bx_ir_value",
+          "label_ko": "📡 IR remote %1",
+          "description": "Button number of the press in this loop round (-1 if nothing was pressed). CH- = 10, CH = 11, CH+ = 12, Prev = 20, Next = 21, Play = 22, Vol- = 30, Vol+ = 31, EQ = 32. Raw code = the 32-bit code of any remote (0 if nothing) — the same number on every board.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "BUTTON",
+                "RAW"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const obj = Arduino._irObj(generator);\n  return [obj + (block.getFieldValue('WHAT') === 'RAW' ? '.raw()' : '.button()'), Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_ir_value\"><field name=\"WHAT\">BUTTON</field></block>"
+        },
+        {
+          "id": "bx_irtx_config",
+          "label_ko": "📡 IR sender pin %1",
+          "description": "Write the board pin the IR sender (LED) is plugged into. On Uno/Nano it is always pin 3 and on Mega pin 9 (set by the timer). Needed once; it can go in setup or loop.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  const fixed = Arduino._irTxFixed(board);\n  const pin = fixed !== null ? fixed : Arduino._commPinOf(generator, block, 'PIN', Arduino.commDefaultP...",
+          "xmlExample": "<block type=\"bx_irtx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_irtx_send",
+          "label_ko": "📡 IR send button %1",
+          "description": "Sends the same signal as that button of the kit remote. A board with an IR receiver reads it as if the button was pressed. Point the sender at the receiver (a few meters).",
+          "inputs": [
+            {
+              "name": "BUTTON",
+              "type": "field_dropdown",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "20",
+                "21",
+                "22",
+                "30",
+                "31",
+                "32",
+                "100",
+                "200"
+              ]
+            }
+          ],
+          "codePattern": "return Arduino._irTxObj(generator) + '.send(' + (block.getFieldValue('BUTTON') || '0') + ');\\n';",
+          "xmlExample": "<block type=\"bx_irtx_send\"><field name=\"BUTTON\">5</field></block>"
+        },
+        {
+          "id": "bx_rf_tx_config",
+          "label_ko": "📻 RF433 sender pin %1",
+          "description": "Write the board pin the 433MHz sender module's DATA pin is plugged into. Needed once; it can go in setup or loop. Works on Uno, Nano, Mega and ESP32. On Uno/Nano it cannot be used together with servos (they need the same timer).",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._rfObj(generator, block); Arduino._commClash(generator, block); return '';",
+          "xmlExample": "<block type=\"bx_rf_tx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_rf_rx_config",
+          "label_ko": "📻 RF433 receiver pin %1",
+          "description": "Write the board pin the 433MHz receiver module's DATA pin is plugged into. Needed once; it can go in setup or loop. It keeps listening even while the program waits.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._rfObj(generator, block); Arduino._commClash(generator, block); return '';",
+          "xmlExample": "<block type=\"bx_rf_rx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_rf_send",
+          "label_ko": "📻 RF433 send %1",
+          "description": "Sends text or a number by radio and waits until it is sent. Keep it short (up to about 27 letters on Uno). English letters and numbers only.",
+          "inputs": [
+            {
+              "name": "MESSAGE",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const msg = generator.valueToCode(block, 'MESSAGE', Arduino.ORDER_NONE) || '\"\"';\n  return Arduino._rfObj(generator, block, 'tx') + '.send(String(' + msg + '));\\n';",
+          "xmlExample": "<block type=\"bx_rf_send\"><value name=\"MESSAGE\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_rf_received",
+          "label_ko": "📻 RF433 message received?",
+          "description": "True when a new message arrived in this loop round (asking again in the same round gives the same answer).",
+          "output": "Boolean",
+          "codePattern": "return [Arduino._rfObj(generator, block, 'rx') + '.received()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_rf_received\"/>"
+        },
+        {
+          "id": "bx_rf_message",
+          "label_ko": "📻 RF433 received message",
+          "description": "The last message received (it stays until a new one comes). Empty text until the first message. Use «text to number» to get a number back.",
+          "output": "String",
+          "codePattern": "return [Arduino._rfObj(generator, block, 'rx') + '.message()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_rf_message\"/>"
+        },
+        {
+          "id": "bx_gps_config",
+          "label_ko": "🛰️ GPS pins TX %1 RX %2",
+          "description": "Write the board pin numbers where the module's TX and RX pins are plugged in (the names printed on the module). The block crosses TX/RX for you. Needed once; it can go in setup or loop. It does not use the serial monitor pins, and it keeps reading even while the program waits.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "const dp = Arduino.serialDefaultPins(Arduino.selectedBoard, 'gps');\n  Arduino.commPoll_ = true;\n  Arduino._serConfig(generator, block, 'gps', Arduino._serPin(generator, block, 'TX_PIN', dp[0]), Arduin...",
+          "xmlExample": "<block type=\"bx_gps_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_gps_get",
+          "label_ko": "🛰️ GPS %1",
+          "label_en": "🛰️ GPS %1",
+          "description": "Reads the GPS. Time and date are Korean time. Location text = «latitude,longitude» with 6 decimals (paste it into a map app). Printing a latitude number shows only 2 decimals — use location text to see it all. Values are 0 until the GPS finds its position (outdoors, can take a minute).",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "LAT",
+                "LNG",
+                "TEXT",
+                "SPEED",
+                "ALT",
+                "COURSE",
+                "SATS",
+                "YEAR",
+                "MONTH",
+                "DAY",
+                "HOUR",
+                "MIN",
+                "SEC"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "const m = { LAT: 'lat()', LNG: 'lng()', TEXT: 'text()', SPEED: 'speed()', ALT: 'altitude()', COURSE: 'course()', SATS: 'satellites()',\n    YEAR: 'year()', MONTH: 'month()', DAY: 'day()', HOUR: 'hour()...",
+          "xmlExample": "<block type=\"bx_gps_get\"><field name=\"WHAT\">LAT</field></block>"
+        },
+        {
+          "id": "bx_gps_found",
+          "label_ko": "🛰️ GPS position found?",
+          "description": "True when the GPS knows where it is and the position is fresh (received in the last 3 seconds). Indoors it usually stays false.",
+          "output": "Boolean",
+          "codePattern": "return [Arduino._gpsObj(generator) + '.found()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_gps_found\"/>"
+        },
+        {
+          "id": "bx_gps_between",
+          "label_ko": "🛰️ GPS %1 from lat %2 lng %3 to lat %4 lng %5",
+          "description": "Distance (meters) or direction from the first point to the second. Direction in degrees: 0 = north, 90 = east, 180 = south, 270 = west. Put «GPS latitude/longitude» in the first point to measure from where you are.",
+          "inputs": [
+            {
+              "name": "WHAT",
+              "type": "field_dropdown",
+              "options": [
+                "DIST",
+                "COURSE",
+                "DIR"
+              ]
+            },
+            {
+              "name": "LAT1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "LNG1",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "LAT2",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "LNG2",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "output": "Number",
+          "codePattern": "generator.definitions_['include_BrixelGPS.h'] = '#include <BrixelGPS.h>';\n  const a = ['LAT1', 'LNG1', 'LAT2', 'LNG2'].map(function (n) { return generator.valueToCode(block, n, Arduino.ORDER_COMMA) ||...",
+          "xmlExample": "<block type=\"bx_gps_between\"><field name=\"WHAT\">DIST</field><value name=\"LAT1\"><shadow type=\"math_number\"><field name=\"NUM\">37.5665</field></shadow></value><value name=\"LNG1\"><shadow type=\"math_number\"><field name=\"NUM\">126.9780</field></shadow></value><value name=\"LAT2\"><shadow type=\"math_number\"><field name=\"NUM\">35.1796</field></shadow></value><value name=\"LNG2\"><shadow type=\"math_number\"><field name=\"NUM\">129.0756</field></shadow></value></block>"
         },
         {
           "id": "apds9960_get",
