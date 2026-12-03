@@ -1,10 +1,10 @@
 {
-  "version": "3.10.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-02 재생성(웹 에디터 1.4): 등록 블록 628종 기준 — categories = AI 가 쓸 수 있는 블록(523)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
-  "generated_at": "2026-12-02",
+  "version": "3.11.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-03 재생성(웹 에디터 1.4): 등록 블록 634종 기준 — categories = AI 가 쓸 수 있는 블록(529)과 deprecated 표시 블록(70, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "generated_at": "2026-12-03",
   "editor_version": "1.4",
-  "totalBlocks": 628,
-  "totalUsableBlocks": 523,
+  "totalBlocks": 634,
+  "totalUsableBlocks": 529,
   "totalDeprecatedBlocks": 70,
   "totalCategories": 27,
   "nav_structure": [
@@ -1288,7 +1288,7 @@
         {
           "id": "text_append",
           "description": "문자열 추가",
-          "codePattern": "let varName = block.getFieldValue('VAR');  // getVariableName 제거\r\n\r\n  // 한글 변수명 로마자 변환\r\n  if (window.IDEUtils && window.IDEUtils.romanizeKorean) {\r\n    varName = window.IDEUtils.romanizeKorean(varName...",
+          "codePattern": "// (2026-12-02) VAR 칸의 값은 변수 «ID»(예: ssMVvb9:]Au…)다 — 예전엔 그 ID 를 그대로 코드에 써서 컴파일이 깨졌다.\r\n  //   다른 변수 블록(07_variables.js)처럼 이름을 찾아 쓰고, 처음 보는 변수면 문자(String) 변수로 선언한다.\r\n  const varId = block.getFieldValue...",
           "label_ko": "텍스트 이어붙이기",
           "label_en": "append text",
           "inputs": [
@@ -9141,7 +9141,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  return 'servo_' + pinVar + '.writeGeekWheel(0, true);\\n';",
+          "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  Arduino._geekServoDefs(generator);\r\n  return 'brxGeekWheel(servo_' + pinVar + ', 0,...",
           "xmlExample": "<block type=\"geekservo_stop\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "geekservo_setup",
@@ -9238,7 +9238,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  return 'servo_' + pinVar + '.writeGreenWheel(0, true);\\n';",
+          "codePattern": "var pin = generator.valueToCode(block, 'PIN', Arduino.ORDER_ATOMIC) || '9';\r\n  var pinVar = pin.replace('A', '');\r\n  Arduino._geekServoDefs(generator);\r\n  return 'brxGreenWheel(servo_' + pinVar + ', 0...",
           "xmlExample": "<block type=\"green_geekservo_stop\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "description": "그린긱서보 모터 정지 (1500μs 중립). 연결은 유지됩니다.",
           "description_en": "Stop Green GeekServo motor (1500μs neutral). Connection maintained."
@@ -9360,7 +9360,7 @@
               ]
             }
           ],
-          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const addr = block.getFieldValue('ADDR') || '0x40';\n\n  // 같은 칩에 서보(50Hz)가 섞이면 프리스케일러가 하나뿐이라 한쪽이 조용히 망가진다\n  if (Arduino....",
+          "codePattern": "const num = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const addr = block.getFieldValue('ADDR') || '0x40';\r\n\r\n  // 같은 칩에 서보(50Hz)가 섞이면 프리스케일러가 하나뿐이라 한쪽이 조용히 망가진다\r\n  if (Ardui...",
           "xmlExample": "<block type=\"pca9685_dcmotor_setup\"><field name=\"ADDR\">0x40</field><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
@@ -10167,7 +10167,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const addr = block.getFieldValue('ADDR') || '0x40';\n  const encA = generator.valueToCode(block, 'ENC_A', Arduino.ORDER_ATOMIC) || (m === '1' ? '32' : '...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const addr = block.getFieldValue('ADDR') || '0x40';\r\n  const encA = generator.valueToCode(block, 'ENC_A', Arduino.ORDER_ATOMIC) || (m === '1' ? '32' :...",
           "xmlExample": "<block type=\"n20_setup\"><value name=\"ENC_A\"><shadow type=\"math_number\"><field name=\"NUM\">32</field></shadow></value><value name=\"ENC_B\"><shadow type=\"math_number\"><field name=\"NUM\">33</field></shadow></value></block>",
           "dependency": {
             "role": "setup",
@@ -10216,7 +10216,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const ppr = generator.valueToCode(block, 'PPR', Arduino.ORDER_ATOMIC) || '2';\n  const gear = generator.valueToCode(block, 'GEAR', Arduino.ORDER_ATOMIC)...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const ppr = generator.valueToCode(block, 'PPR', Arduino.ORDER_ATOMIC) || '2';\r\n  const gear = generator.valueToCode(block, 'GEAR', Arduino.ORDER_ATOMI...",
           "xmlExample": "<block type=\"n20_spec\"><value name=\"PPR\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"GEAR\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">65</field></shadow></value></block>"
         },
         {
@@ -10254,7 +10254,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const ratio = block.getFieldValue('RATIO') || '380';\n  const dia = generator.valueToCode(block, 'DIA', Arduino.ORDER_ATOMIC) || '65';\n\n  Arduino._n20Ru...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const ratio = block.getFieldValue('RATIO') || '380';\r\n  const dia = generator.valueToCode(block, 'DIA', Arduino.ORDER_ATOMIC) || '65';\r\n\r\n  Arduino._n...",
           "xmlExample": "<block type=\"n20_gear\"><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">65</field></shadow></value></block>"
         },
         {
@@ -10281,7 +10281,7 @@
               ]
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const inv = block.getFieldValue('INV') || '0';\n  Arduino._n20Runtime(generator);\n  return `_n20_home(${m}, ${inv});\\n`;",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const inv = block.getFieldValue('INV') || '0';\r\n  Arduino._n20Runtime(generator);\r\n  return `_n20_home(${m}, ${inv});\\n`;",
           "xmlExample": "<block type=\"n20_home\"></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10314,7 +10314,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const angle = generator.valueToCode(block, 'ANGLE', Arduino.ORDER_ATOMIC) || '90';\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const angle = generator.valueToCode(block, 'ANGLE', Arduino.ORDER_ATOMIC) || '90';\r\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDE...",
           "xmlExample": "<block type=\"n20_goto\"><value name=\"ANGLE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10342,7 +10342,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const force = generator.valueToCode(block, 'FORCE', Arduino.ORDER_ATOMIC) || '30';\n  Arduino._n20Runtime(generator);\n  return `_n20_hold(${m}, ${force}...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const force = generator.valueToCode(block, 'FORCE', Arduino.ORDER_ATOMIC) || '30';\r\n  Arduino._n20Runtime(generator);\r\n  return `_n20_hold(${m}, ${for...",
           "xmlExample": "<block type=\"n20_hold\"><value name=\"FORCE\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10378,7 +10378,7 @@
               "check": "Number"
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const dir = block.getFieldValue('DIR') || '0';\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '50';\n\n  Arduino._n20Runt...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const dir = block.getFieldValue('DIR') || '0';\r\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '50';\r\n\r\n  Arduino._n20...",
           "xmlExample": "<block type=\"n20_run\"><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10410,7 +10410,7 @@
               ]
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '0';\n  const mode = block.getFieldValue('MODE') || 'BRAKE';\n  const fn = (mode === 'BRAKE') ? '_n20_brake' : '_n20_coast';\n\n  Arduino._n20Runtime(generator);\n...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '0';\r\n  const mode = block.getFieldValue('MODE') || 'BRAKE';\r\n  const fn = (mode === 'BRAKE') ? '_n20_brake' : '_n20_coast';\r\n\r\n  Arduino._n20Runtime(generato...",
           "xmlExample": "<block type=\"n20_stop\"></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10460,7 +10460,7 @@
               ]
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const dir = block.getFieldValue('DIR') || '0';\n  const unit = block.getFieldValue('UNIT') || 'ROT';\n  const speed = generator.valueToCode(block, 'SPEED...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const dir = block.getFieldValue('DIR') || '0';\r\n  const unit = block.getFieldValue('UNIT') || 'ROT';\r\n  const speed = generator.valueToCode(block, 'SP...",
           "xmlExample": "<block type=\"n20_move\"><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10504,7 +10504,7 @@
               ]
             }
           ],
-          "codePattern": "const move = block.getFieldValue('MOVE') || 'F';\n  const unit = block.getFieldValue('UNIT') || 'MM';\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '50';\n  const amount...",
+          "codePattern": "const move = block.getFieldValue('MOVE') || 'F';\r\n  const unit = block.getFieldValue('UNIT') || 'MM';\r\n  const speed = generator.valueToCode(block, 'SPEED', Arduino.ORDER_ATOMIC) || '50';\r\n  const amo...",
           "xmlExample": "<block type=\"n20_move_both\"><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow></value></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10539,7 +10539,7 @@
             }
           ],
           "output": "Number",
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\n  const type = block.getFieldValue('TYPE') || 'COUNT';\n\n  Arduino._n20Runtime(generator);\n\n  let code;\n  if (type === 'COUNT') code = `_n20_count(${m})`;...",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '1';\r\n  const type = block.getFieldValue('TYPE') || 'COUNT';\r\n\r\n  Arduino._n20Runtime(generator);\r\n\r\n  let code;\r\n  if (type === 'COUNT') code = `_n20_count($...",
           "xmlExample": "<block type=\"n20_read\"></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -10563,7 +10563,7 @@
               ]
             }
           ],
-          "codePattern": "const m = block.getFieldValue('MOTOR') || '0';\n  Arduino._n20Runtime(generator);\n  return `_n20_clear(${m});\\n`;",
+          "codePattern": "const m = block.getFieldValue('MOTOR') || '0';\r\n  Arduino._n20Runtime(generator);\r\n  return `_n20_clear(${m});\\n`;",
           "xmlExample": "<block type=\"n20_reset\"></block>",
           "dependency": {
             "requires_setup": "n20_setup",
@@ -14130,108 +14130,71 @@
           "description_en": "Click the squares to choose which LEDs light up (red = on). The picture stays until something else is shown.",
           "inputs": [
             {
-              "name": "L00",
-              "type": "field_input"
-            },
-            {
-              "name": "L01",
-              "type": "field_input"
-            },
-            {
-              "name": "L02",
-              "type": "field_input"
-            },
-            {
-              "name": "L03",
-              "type": "field_input"
-            },
-            {
-              "name": "L04",
-              "type": "field_input"
-            },
-            {
-              "name": "L10",
-              "type": "field_input"
-            },
-            {
-              "name": "L11",
-              "type": "field_input"
-            },
-            {
-              "name": "L12",
-              "type": "field_input"
-            },
-            {
-              "name": "L13",
-              "type": "field_input"
-            },
-            {
-              "name": "L14",
-              "type": "field_input"
-            },
-            {
-              "name": "L20",
-              "type": "field_input"
-            },
-            {
-              "name": "L21",
-              "type": "field_input"
-            },
-            {
-              "name": "L22",
-              "type": "field_input"
-            },
-            {
-              "name": "L23",
-              "type": "field_input"
-            },
-            {
-              "name": "L24",
-              "type": "field_input"
-            },
-            {
-              "name": "L30",
-              "type": "field_input"
-            },
-            {
-              "name": "L31",
-              "type": "field_input"
-            },
-            {
-              "name": "L32",
-              "type": "field_input"
-            },
-            {
-              "name": "L33",
-              "type": "field_input"
-            },
-            {
-              "name": "L34",
-              "type": "field_input"
-            },
-            {
-              "name": "L40",
-              "type": "field_input"
-            },
-            {
-              "name": "L41",
-              "type": "field_input"
-            },
-            {
-              "name": "L42",
-              "type": "field_input"
-            },
-            {
-              "name": "L43",
-              "type": "field_input"
-            },
-            {
-              "name": "L44",
+              "name": "LEDS",
               "type": "field_input"
             }
           ],
-          "codePattern": "Arduino._mbitInclude(generator);\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      var on = block.getFieldValue('L' + y + x) === 'TRUE';\n ...",
-          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"L01\">TRUE</field><field name=\"L03\">TRUE</field><field name=\"L10\">TRUE</field><field name=\"L11\">TRUE</field><field name=\"L12\">TRUE</field><field name=\"L13\">TRUE</field><field name=\"L14\">TRUE</field><field name=\"L20\">TRUE</field><field name=\"L21\">TRUE</field><field name=\"L22\">TRUE</field><field name=\"L23\">TRUE</field><field name=\"L24\">TRUE</field><field name=\"L31\">TRUE</field><field name=\"L32\">TRUE</field><field name=\"L33\">TRUE</field><field name=\"L42\">TRUE</field></block>"
+          "codePattern": "Arduino._mbitInclude(generator);\n  var s = String(block.getFieldValue('LEDS') || '');\n  var m = 0, rows = [];\n  for (var y = 0; y < 5; y++) {\n    var r = '';\n    for (var x = 0; x < 5; x++) {\n      va...",
+          "xmlExample": "<block type=\"mbit_show_leds\"><field name=\"LEDS\">0101011111111110111000100</field></block>"
+        },
+        {
+          "id": "mbit_set_volume",
+          "label_ko": "🔊 set volume to %1",
+          "description": "Volume of the built-in speaker, 0 (silent) to 255 (loudest). It starts at 255.",
+          "inputs": [
+            {
+              "name": "VOL",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::setVolume(' + (generator.valueToCode(block, 'VOL', Arduino.ORDER_NONE) || '255') + ');\\n';",
+          "xmlExample": "<block type=\"mbit_set_volume\"><value name=\"VOL\"><shadow type=\"math_number\"><field name=\"NUM\">127</field></shadow></value></block>"
+        },
+        {
+          "id": "mbit_set_tempo",
+          "label_ko": "🎵 set tempo to %1 bpm",
+          "description": "Speed of the note blocks in beats per minute (4~400). It starts at 120.",
+          "inputs": [
+            {
+              "name": "BPM",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::setTempo(' + (generator.valueToCode(block, 'BPM', Arduino.ORDER_NONE) || '120') + ');\\n';",
+          "xmlExample": "<block type=\"mbit_set_tempo\"><value name=\"BPM\"><shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow></value></block>"
+        },
+        {
+          "id": "mbit_show_name",
+          "label_ko": "🟦 show my device name on the LED screen",
+          "description": "Scrolls this micro:bit's own 5-letter name (the same name as in MakeCode and Bluetooth).",
+          "codePattern": "Arduino._mbitInclude(generator);\n  return 'bmb::showDeviceName();\\n';",
+          "xmlExample": "<block type=\"mbit_show_name\"></block>"
+        },
+        {
+          "id": "mbit_volume",
+          "label_ko": "🔊 volume",
+          "description": "Current volume of the built-in speaker (0~255).",
+          "output": "Number",
+          "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::volume()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"mbit_volume\"></block>"
+        },
+        {
+          "id": "mbit_tempo",
+          "label_ko": "🎵 tempo (bpm)",
+          "description": "Current tempo of the note blocks in beats per minute.",
+          "output": "Number",
+          "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::tempo()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"mbit_tempo\"></block>"
+        },
+        {
+          "id": "mbit_device_name",
+          "label_ko": "🟦 my device name",
+          "description": "This micro:bit's own 5-letter name, made from its chip serial number.",
+          "output": "String",
+          "codePattern": "Arduino._mbitInclude(generator);\n  return ['bmb::deviceName()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"mbit_device_name\"></block>"
         }
       ]
     }
