@@ -169,6 +169,7 @@
   "ws_microbitUsbFail": "⚠️ Could not flash directly — downloading the hex file instead:",
   "ws_familyNotDeployed": "🕒 The browser compiler for this board is not ready yet (being uploaded to the server). Please compile with the Brixel local agent for now.",
   "ws_compilerSwitchedRetry": "The board is switching, so nothing was compiled. Please try again in a moment.",
+  "ws_needReload": "The browser compiler is not ready yet — please reload the page (F5) and try again.",
   "ws_switchKept": "🔁 Switching to the browser compiler that is already running (no reload):",
   "ws_compilerEvicted": "🧹 Closed a browser compiler not used for a while, to save memory:",
   "ws_switchCompiler": "🔄 Board type changed — switching the browser compiler:",

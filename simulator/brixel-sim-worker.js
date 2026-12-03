@@ -1,5 +1,5 @@
 (() => {
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/interrupt.js
   function avrInterrupt(cpu, addr) {
     const sp = cpu.dataView.getUint16(93, true);
     cpu.data[sp] = cpu.pc & 255;
@@ -13,7 +13,7 @@
     cpu.pc = addr;
   }
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/cpu.js
   var registerSpace = 256;
   var MAX_INTERRUPTS = 128;
   var CPU = class {
@@ -205,7 +205,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/cpu/instruction.js
   function isTwoWordInstruction(opcode) {
     return (
       /* LDS */
@@ -852,7 +852,7 @@
     cpu.cycles++;
   }
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/adc.js
   var ADCReference;
   (function(ADCReference2) {
     ADCReference2[ADCReference2["AVCC"] = 0] = "AVCC";
@@ -1040,7 +1040,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/eeprom.js
   var EEPROMMemoryBackend = class {
     constructor(size) {
       this.memory = new Uint8Array(size);
@@ -1139,7 +1139,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/gpio.js
   var INT0 = {
     EICR: 105,
     EIMSK: 61,
@@ -1550,7 +1550,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/spi.js
   var SPCR_SPIE = 128;
   var SPCR_SPE = 64;
   var SPCR_DORD = 32;
@@ -1666,7 +1666,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer.js
   var timer01Dividers = {
     0: 0,
     1: 1,
@@ -2260,7 +2260,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/timer-attiny.js
   var CTC1 = 1 << 7;
   var PWM1A = 1 << 6;
   var PWM1B_BIT = 1 << 6;
@@ -2310,7 +2310,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/twi.js
   var TWCR_TWINT = 128;
   var TWCR_TWEA = 64;
   var TWCR_TWSTA = 32;
@@ -2460,7 +2460,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usart.js
   var usart0Config = {
     rxCompleteInterrupt: 36,
     dataRegisterEmptyInterrupt: 38,
@@ -2683,7 +2683,7 @@
     }
   };
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/usi.js
   var USIDC = 1 << 4;
   var USIPF = 1 << 5;
   var USIOIF = 1 << 6;
@@ -2697,7 +2697,7 @@
   var USIOIE = 1 << 6;
   var USISIE = 1 << 7;
 
-  // ../../00_5project_Final/02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
+  // ../../02_brixel-editor_V2/12_simulator/node_modules/avr8js/dist/esm/peripherals/watchdog.js
   var WDTCSR_WDP3 = 32;
   var WDTCSR_WDE = 8;
   var WDTCSR_WDP2 = 4;

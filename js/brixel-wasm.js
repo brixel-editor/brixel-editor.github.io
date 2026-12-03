@@ -355,7 +355,8 @@ export class BrixelWasmCompiler {
           await new Promise((r) => setTimeout(r, 300));
         }
       }
-      const rcM = await this._waitFor(/BRIXEL_DONE (\d+)/, 180000);
+      // 2026-12-03: 180초 → 600초 — 한글 OLED 처럼 큰 라이브러리를 쓰는 코드의 첫 컴파일이 이 PC 에서도 98초였다(느린 학교 PC 는 180초를 넘김 — 운영자 실기)
+      const rcM = await this._waitFor(/BRIXEL_DONE (\d+)/, 600000);
       const wallMs = Math.round(performance.now() - t0);
       const m = this._captureBuf;
       const rc = rcM ? parseInt(rcM[1], 10) : -1;
