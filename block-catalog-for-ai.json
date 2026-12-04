@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-04 · 웹 에디터 1.4.27). categories = 도구 상자에 보이는 블록(363) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-04 · 웹 에디터 1.4.28). categories = 도구 상자에 보이는 블록(364) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
   "generated_at": "2026-12-04",
-  "editor_version": "1.4.27",
+  "editor_version": "1.4.28",
   "boards": [
     "uno",
     "nano",
@@ -18,9 +18,9 @@
     "pico2",
     "pico2w"
   ],
-  "totalBlocks": 805,
-  "totalUsableBlocks": 363,
-  "totalDeprecatedBlocks": 406,
+  "totalBlocks": 807,
+  "totalUsableBlocks": 364,
+  "totalDeprecatedBlocks": 407,
   "totalInternalBlocks": 36,
   "totalCategories": 27,
   "categories": {
@@ -208,58 +208,6 @@
           "xmlExample": "<block type=\"set_pwm_pin\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow></value><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value></block>",
           "codeBoard": "uno",
           "codePattern": "  pinMode(5, OUTPUT);\n  analogWrite(5, 255);"
-        },
-        {
-          "id": "tone_out",
-          "label_ko": "%1번 핀에서 %2 Hz 소리 %3 밀리초 동안 재생",
-          "label_en": "Play %2 Hz Sound from Pin %1 for %3 ms",
-          "description": "지정한 핀에서 특정 주파수의 소리를 재생합니다.",
-          "description_en": "Plays sound of specific frequency from specified pin.",
-          "inputs": [
-            {
-              "name": "PIN",
-              "type": "input_value",
-              "check": "Number"
-            },
-            {
-              "name": "FREQUENCY",
-              "type": "input_value",
-              "check": "Number"
-            },
-            {
-              "name": "DURATION",
-              "type": "input_value",
-              "check": "Number"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"tone_out\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"FREQUENCY\"><shadow type=\"math_number\"><field name=\"NUM\">262</field></shadow></value><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">1000</field></shadow></value></block>",
-          "codeBoard": "uno",
-          "codePattern": "  tone(8, 262, 1000);"
-        },
-        {
-          "id": "no_tone",
-          "label_ko": "%1번 핀 소리 멈추기",
-          "label_en": "Stop Sound from Pin %1",
-          "description": "tone()으로 나던 소리를 멈춥니다.",
-          "description_en": "Stops sound made by tone().",
-          "inputs": [
-            {
-              "name": "PIN",
-              "type": "input_value",
-              "check": "Number"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"no_tone\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value></block>",
-          "codeBoard": "uno",
-          "codePattern": "  noTone(8);"
         }
       ]
     },
@@ -496,7 +444,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done__K__gHF_qIzgJ_Z___pJ = false;\n    static NonBlockTimer __timeout__K__gHF_qIzgJ_Z___pJ;\n    if (!__timeout_done__K__gHF_qIzgJ_Z___pJ && __timeout__K__gHF_qIzgJ_Z___pJ.check(3000)) {\n      __timeout_done__K__gHF_qIzgJ_Z___pJ = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done__0c_O2Ga_1_o_ZG3kvl6 = false;\n    static NonBlockTimer __timeout__0c_O2Ga_1_o_ZG3kvl6;\n    if (!__timeout_done__0c_O2Ga_1_o_ZG3kvl6 && __timeout__0c_O2Ga_1_o_ZG3kvl6.check(3000)) {\n      __timeout_done__0c_O2Ga_1_o_ZG3kvl6 = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -854,11 +802,11 @@
           "codePattern": "  if (sqrt(9) == 0) {"
         },
         {
-          "id": "math_trig",
-          "label_ko": "%1 %2",
-          "label_en": "%1 %2",
-          "description": "각도의 사인 값을 반환합니다. (라디안이 아님)",
-          "description_en": "Return the sine of a degree (not radian).",
+          "id": "brixel_trig_deg",
+          "label_ko": "📐 %1 %2 도",
+          "label_en": "📐 %1 %2 °",
+          "description": "각도를 도(°)로 넣습니다 — 사인 45 → 0.707. 아크사인·아크코사인·아크탄젠트는 거꾸로 결과가 도로 나옵니다. (옛 삼각함수 블록은 라디안이라 사인 45 가 0.85 였습니다.)",
+          "description_en": "Angles are in degrees: sin 45 gives 0.707. asin, acos and atan work the other way round and give the angle back in degrees. (The old trig block used radians, so sin 45 gave 0.85.)",
           "inputs": [
             {
               "name": "OP",
@@ -872,12 +820,12 @@
                 "ATAN"
               ],
               "labels": [
-                "sin",
-                "cos",
-                "tan",
-                "asin",
-                "acos",
-                "atan"
+                "사인 sin",
+                "코사인 cos",
+                "탄젠트 tan",
+                "아크사인 asin",
+                "아크코사인 acos",
+                "아크탄젠트 atan"
               ]
             },
             {
@@ -891,9 +839,9 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"math_trig\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">45</field></shadow></value></block>",
+          "xmlExample": "<block type=\"brixel_trig_deg\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">45</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "  if (sin(45) == 0) {"
+          "codePattern": "  if (sin(45 * M_PI / 180.0) == 0) {"
         },
         {
           "id": "math_constant",
@@ -2611,7 +2559,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_u__B_JyAOM63zf_dvM__;\n  if (__mavg_u__B_JyAOM63zf_dvM__.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_ps4C_hynL_mhDUe_T6u0;\n  if (__mavg_ps4C_hynL_mhDUe_T6u0.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -5527,7 +5475,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 4, 16, 22, 7);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 4, 17, 37, 49);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -7981,6 +7929,58 @@
           }
         },
         {
+          "id": "tone_out",
+          "label_ko": "%1번 핀에서 %2 Hz 소리 %3 밀리초 동안 재생",
+          "label_en": "Play %2 Hz Sound from Pin %1 for %3 ms",
+          "description": "지정한 핀에서 특정 주파수의 소리를 재생합니다.",
+          "description_en": "Plays sound of specific frequency from specified pin.",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "FREQUENCY",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "DURATION",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "shape": "statement",
+          "boards": [
+            "all"
+          ],
+          "xmlExample": "<block type=\"tone_out\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"FREQUENCY\"><shadow type=\"math_number\"><field name=\"NUM\">262</field></shadow></value><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">1000</field></shadow></value></block>",
+          "codeBoard": "uno",
+          "codePattern": "  tone(7, 262, 1000);"
+        },
+        {
+          "id": "no_tone",
+          "label_ko": "%1번 핀 소리 멈추기",
+          "label_en": "Stop Sound from Pin %1",
+          "description": "tone()으로 나던 소리를 멈춥니다.",
+          "description_en": "Stops sound made by tone().",
+          "inputs": [
+            {
+              "name": "PIN",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "shape": "statement",
+          "boards": [
+            "all"
+          ],
+          "xmlExample": "<block type=\"no_tone\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
+          "codeBoard": "uno",
+          "codePattern": "  noTone(7);"
+        },
+        {
           "id": "bx_mp3_config",
           "label_ko": "🎵 MP3 핀 TX %1 RX %2",
           "label_en": "🎵 MP3 pins TX %1 RX %2",
@@ -9579,6 +9579,20 @@
           "xmlExample": "<block type=\"esp32s3cam_setup\"><value name=\"JPEG_QUALITY\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CONTRAST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SATURATION\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "esp32s3",
           "codePattern": "// [카메라] ESP32S3-CAM 핀맵\n#include \"esp_camera.h\"\n#include \"img_converters.h\"\n#include <WiFi.h>\n#include <WiFiUdp.h>\n#include \"esp_wifi.h\"        // 802.11b(1~11Mbps) 저속 빼기 — BrixelAI 펌웨어 3.5\n// ESP32S3-CAM (N8R8 + OV3660/GC2145, Freenove ESP32-S3 CAM) — ESP32S3_EYE 핀맵\n#define PWDN_GPIO_NUM     -1\n#define RESET_GPIO_NUM    -1\n#define XCLK_GPIO_NUM     15\n#define SIOD_GPIO_NUM      4\n#define SIOC_GPIO_NUM      5\n#define Y9_GPIO_NUM       16\n#define Y8_GPIO_NUM       17\n#define Y7_GPIO_NUM       18\n#define Y6_GPIO_NUM       12\n#define Y5_GPIO_NUM       10\n#define Y4_GPIO_NUM        8\n…"
+        },
+        {
+          "id": "esp32s3cam_webrtc",
+          "label_ko": "📷 S3 카메라 WebRTC 영상 시작",
+          "label_en": "📷 Start S3 camera WebRTC video",
+          "description": "ESP32-S3 카메라 영상을 WebRTC 로 보내요. MJPEG 보다 와이파이를 적게 써서 교실에서 여러 대를 쓰기 좋아요. 업로드한 뒤 카메라 에이전트에서 [연결] 을 한 번 누르면 와이파이와 PC 가 카메라에 저장돼요. 카메라 초기화·UDP 영상 전송 블록과는 같이 쓰지 않아요.",
+          "description_en": "Sends ESP32-S3 camera video over WebRTC. It uses less Wi-Fi than MJPEG, so a classroom can run more cameras. After uploading, press [Connect] once in the Camera Agent to save the Wi-Fi and PC in the camera. Do not use it with the camera init or UDP video blocks.",
+          "shape": "statement",
+          "boards": [
+            "esp32s3"
+          ],
+          "xmlExample": "<block type=\"esp32s3cam_webrtc\"/>",
+          "codeBoard": "esp32s3",
+          "codePattern": "#include <BrixelCamRTC.h>\n    camRTC.begin();   // 카메라 + WebRTC 영상 — 와이파이·PC 는 카메라 에이전트의 [연결] 로 저장"
         }
       ]
     },
@@ -10721,7 +10735,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_CvlfFBzM6kObBC = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_CvlfFBzM6kObBC == 0) {\n    }\n    _mbitEv_CvlfFBzM6kObBC = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_gWJE1OGODUaWU6e = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_gWJE1OGODUaWU6e == 0) {\n    }\n    _mbitEv_gWJE1OGODUaWU6e = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10767,7 +10781,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_SAutzoLso8Ncq = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_SAutzoLso8Ncq == 0) {\n    }\n    _mbitEv_SAutzoLso8Ncq = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_HoBUoFgnyy37ci = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_HoBUoFgnyy37ci == 0) {\n    }\n    _mbitEv_HoBUoFgnyy37ci = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10843,7 +10857,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_Kw3oZKwo2vC3 = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_Kw3oZKwo2vC3 == 0) {\n    }\n    _mbitEv_Kw3oZKwo2vC3 = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_7o6kS6gRVDTHKY = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_7o6kS6gRVDTHKY == 0) {\n    }\n    _mbitEv_7o6kS6gRVDTHKY = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10918,7 +10932,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_pA9XF62chY4Wb = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_pA9XF62chY4Wb == 0xFFFFFFFFUL) _mbitCnt_pA9XF62chY4Wb = _c;\n    if (_c != _mbitCnt_pA9XF62chY4Wb) {\n      _mbitCnt_pA9XF62chY4Wb = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_kt7EXvzBTi = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_kt7EXvzBTi == 0xFFFFFFFFUL) _mbitCnt_kt7EXvzBTi = _c;\n    if (_c != _mbitCnt_kt7EXvzBTi) {\n      _mbitCnt_kt7EXvzBTi = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -11014,7 +11028,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_tPh2C6Y3XiVG1Rje = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_tPh2C6Y3XiVG1Rje == 0xFFFFFFFFUL) _mbitCnt_tPh2C6Y3XiVG1Rje = _c;\n    if (_c != _mbitCnt_tPh2C6Y3XiVG1Rje) {\n      _mbitCnt_tPh2C6Y3XiVG1Rje = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_2jfqq3X6SCh7CPYS = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_2jfqq3X6SCh7CPYS == 0xFFFFFFFFUL) _mbitCnt_2jfqq3X6SCh7CPYS = _c;\n    if (_c != _mbitCnt_2jfqq3X6SCh7CPYS) {\n      _mbitCnt_2jfqq3X6SCh7CPYS = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",
@@ -12499,6 +12513,10 @@
     {
       "id": "logic_null",
       "label_ko": "null"
+    },
+    {
+      "id": "math_trig",
+      "label_ko": "%1 %2"
     },
     {
       "id": "max30105_beat_detected",
