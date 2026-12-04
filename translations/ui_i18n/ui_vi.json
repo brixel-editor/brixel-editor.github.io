@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "Đặt khối này đầu tiên — tên Bluetooth của bo mạch sẽ là «BRX-mã» (dòng ESP32 · Pico W). Cả lớp dùng Bluetooth cùng lúc, nên hãy viết một mã không bạn nào dùng (ví dụ 1248), rồi chọn tên đó trong thẻ Web Bluetooth của BrixelAI hoặc chương trình trên máy tính / điện thoại. Nếu để trống, quá trình biên dịch sẽ dừng kèm một thông báo.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Module Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 tốc độ %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Module Bluetooth cắm vào hai chân (mọi bo mạch). TX = chân của bo mạch này nơi cắm TX của module, RX = chân cắm RX của module. Module thường là 9600. HM-10 và JDY-33 kết nối với thẻ Web Bluetooth của BrixelAI, còn HC-06 (Bluetooth cổ điển) chỉ kết nối với ứng dụng điện thoại.",
+  "BKY_LINK_ESP12_CONFIG": "📶 Module WiFi (ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "WiFi cho Uno, Nano và Mega: module WiFi ESP-12E (firmware AT) nối vào hai chân. TX = chân của bo mạch nối với TX của module, RX = chân nối với RX của module. Hãy thêm cả khối tên và mật khẩu WiFi. Dùng được MQTT, không dùng được WebSocket. Module mới ở 115200 sẽ tự chuyển sang 9600.",
   "BKY_LINK_WIFI_CONFIG": "📶 Tên WiFi %1 mật khẩu %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "Kết nối WiFi này ở chế độ nền (dòng ESP32 · Pico W · Pico 2 W). Chương trình không chờ — động cơ vẫn tiếp tục chạy. Nếu không kết nối được hoặc bị ngắt, nó thử lại sau mỗi 10 giây. Chỉ dùng được WiFi 2.4 GHz.",
   "BKY_LINK_WS_CONFIG": "📶 Cổng WebSocket %1",

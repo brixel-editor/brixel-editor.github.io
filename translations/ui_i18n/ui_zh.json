@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "请把这个积木放在最前面——开发板的蓝牙名称会变成“BRX-代码”（ESP32系列 · Pico W）。全班同时使用蓝牙，所以请写一个同学没用过的代码（例如 1248），然后在BrixelAI的Web Bluetooth卡片或电脑 / 手机程序里选择这个名称来连接。留空的话，编译会停下并给出提示。",
   "BKY_LINK_BTMOD_CONFIG": "🔵 蓝牙模块（HM-10 · JDY-33 · HC-06）TX %1 RX %2 速度 %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "接在两个引脚上的蓝牙模块（所有开发板）。TX = 模块TX所接的本开发板引脚，RX = 模块RX所接的引脚。模块通常是9600。HM-10和JDY-33可用BrixelAI的Web Bluetooth卡片连接，HC-06（经典蓝牙）只能用手机应用连接。",
+  "BKY_LINK_ESP12_CONFIG": "📶 WiFi 模块（ESP-12E）TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "Uno、Nano、Mega 的 WiFi：接在两个引脚上的 ESP-12E WiFi 模块（AT 固件）。TX = 模块 TX 所接的本板引脚，RX = 模块 RX 所接的引脚。还要放入 WiFi 名称和密码积木。可以用 MQTT，不能用 WebSocket。出厂为 115200 的新模块会自动改为 9600。",
   "BKY_LINK_WIFI_CONFIG": "📶 WiFi名称 %1 密码 %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "在后台连接这个WiFi（ESP32系列 · Pico W · Pico 2 W）。程序不会等待——电机会继续转动。连不上或断开时，每10秒重试一次。只支持2.4 GHz的WiFi。",
   "BKY_LINK_WS_CONFIG": "📶 WebSocket端口 %1",

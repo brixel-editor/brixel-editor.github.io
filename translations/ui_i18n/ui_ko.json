@@ -852,6 +852,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "가장 먼저 넣는 블록 — 보드의 블루투스 이름이 «BRX-보드코드»가 돼요(ESP32 계열 · 피코 W). 한 학급이 함께 쓰니 친구와 겹치지 않는 코드(예 1248)를 적고, 브릭셀AI «웹 블루투스» 카드나 PC·폰 프로그램에서 그 이름을 골라 연결하세요. 비워 두면 컴파일이 안내와 함께 멈춰요.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 블루투스 모듈(HM-10 · JDY-33 · HC-06) TX %1 RX %2 속도 %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "핀 두 개에 꽂는 블루투스 모듈(모든 보드). TX = 모듈 TX 가 꽂힌 이 보드의 핀, RX = 모듈 RX 가 꽂힌 핀. 모듈은 보통 9600. HM-10 · JDY-33 은 브릭셀AI 웹 블루투스 카드로, HC-06(클래식)은 폰 앱으로만 이어요.",
+  "BKY_LINK_ESP12_CONFIG": "📶 WiFi 모듈(ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "우노·나노·메가의 WiFi: 핀 두 개에 꽂는 ESP-12E WiFi 모듈(AT 펌웨어). TX = 모듈 TX 가 꽂힌 이 보드의 핀, RX = 모듈 RX 가 꽂힌 핀. WiFi 이름·비밀번호 블록도 넣어요. MQTT 는 되고 웹소켓은 안 돼요. 115200 으로 나온 새 모듈은 저절로 9600 으로 바꿔요.",
   "BKY_LINK_WIFI_CONFIG": "📶 WiFi 이름 %1 비밀번호 %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "이 WiFi 에 뒤에서 붙어요(ESP32 계열 · 피코 W · 피코 2 W). 프로그램은 기다리지 않아요 — 모터는 계속 돌아요. 안 붙거나 끊기면 10초마다 다시 해요. 2.4 GHz WiFi 만 돼요.",
   "BKY_LINK_WS_CONFIG": "📶 웹소켓 포트 %1",

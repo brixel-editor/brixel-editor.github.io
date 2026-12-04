@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "Bu blokni birinchi qo'ying — plataning Bluetooth nomi «BRX-kod» bo'ladi (ESP32 platalari · Pico W). Butun sinf bir vaqtda Bluetooth ishlatadi, shuning uchun do'stlaringiz ishlatmaydigan kod yozing (masalan 1248), so'ng shu nomni BrixelAI'ning Web Bluetooth kartasida yoki kompyuter / telefon dasturida tanlang. Bo'sh qoldirilsa, kompilyatsiya xabar bilan to'xtaydi.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth moduli (HM-10 · JDY-33 · HC-06) TX %1 RX %2 tezlik %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Ikkita pinga ulanadigan Bluetooth moduli (barcha platalar). TX = modulning TX i ulangan plata pini, RX = modulning RX i ulangan pin. Modullar odatda 9600. HM-10 va JDY-33 BrixelAI'ning Web Bluetooth kartasiga ulanadi; HC-06 (klassik Bluetooth) faqat telefon ilovalariga.",
+  "BKY_LINK_ESP12_CONFIG": "📶 WiFi moduli (ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "Uno, Nano va Mega uchun WiFi: ikki pinga ulanadigan ESP-12E WiFi moduli (AT proshivka). TX = modul TX ulangan plata pini, RX = uning RX ulangan pini. WiFi nomi va paroli blokini ham qo'ying. MQTT ishlaydi, WebSocket ishlamaydi. 115200 dagi yangi modul o'zi 9600 ga o'tkaziladi.",
   "BKY_LINK_WIFI_CONFIG": "📶 WiFi nomi %1 parol %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "Shu WiFi'ga orqa fonda ulanadi (ESP32 platalari, Pico W, Pico 2 W). Dastur kutmaydi — motorlar ishlashda davom etadi. Ulanmasa yoki uzilib qolsa, har 10 soniyada qayta urinadi. Faqat 2.4 GHz WiFi ishlaydi.",
   "BKY_LINK_WS_CONFIG": "📶 WebSocket porti %1",

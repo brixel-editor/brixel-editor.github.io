@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "いちばん最初に入れるブロックです。ボードのBluetooth名が「BRX-コード」になります（ESP32系・Pico W）。クラス全員が同時にBluetoothを使うので、友だちと重ならないコード（例 1248）を書いて、BrixelAIのWeb Bluetoothカードやパソコン・スマホのプログラムでその名前を選んでつないでください。空のままだと、メッセージが出てコンパイルが止まります。",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetoothモジュール（HM-10 · JDY-33 · HC-06）TX %1 RX %2 速度 %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "2本のピンにつなぐBluetoothモジュールです（すべてのボード）。TX = モジュールのTXをつないだこのボードのピン、RX = モジュールのRXをつないだピン。モジュールはふつう9600です。HM-10とJDY-33はBrixelAIのWeb Bluetoothカードで、HC-06（クラシック）はスマホアプリだけでつなげます。",
+  "BKY_LINK_ESP12_CONFIG": "📶 WiFiモジュール（ESP-12E）TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "Uno・Nano・Mega の WiFi：2本のピンにつなぐ ESP-12E WiFi モジュール（AT ファームウェア）。TX = モジュールの TX をつないだこのボードのピン、RX = モジュールの RX をつないだピン。WiFi 名とパスワードのブロックも入れてください。MQTT は使えますが、WebSocket は使えません。115200 で出荷された新しいモジュールは自動で 9600 に切り替えます。",
   "BKY_LINK_WIFI_CONFIG": "📶 WiFiの名前 %1 パスワード %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "このWiFiに裏側でつなぎます（ESP32系 · Pico W · Pico 2 W）。プログラムは待たないので、モーターは回り続けます。つながらないときや切れたときは10秒ごとにやり直します。2.4 GHzのWiFiだけ使えます。",
   "BKY_LINK_WS_CONFIG": "📶 WebSocketのポート %1",

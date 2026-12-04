@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "Bu bloğu en başa koyun — kartın Bluetooth adı «BRX-kod» olur (ESP32 kartları · Pico W). Bütün sınıf aynı anda Bluetooth kullanır, bu yüzden hiçbir arkadaşın kullanmadığı bir kod yazın (örn. 1248), sonra BrixelAI'nin Web Bluetooth kartında veya bilgisayar / telefon programında bu adı seçin. Boş bırakılırsa derleme bir mesajla durur.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth modülü (HM-10 · JDY-33 · HC-06) TX %1 RX %2 hız %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "İki pine takılan Bluetooth modülü (tüm kartlar). TX = modülün TX'inin takıldığı kart pini, RX = modülün RX'inin takıldığı pin. Modüller genelde 9600'dür. HM-10 ve JDY-33, BrixelAI'nin Web Bluetooth kartına bağlanır; HC-06 (klasik Bluetooth) yalnızca telefon uygulamalarına bağlanır.",
+  "BKY_LINK_ESP12_CONFIG": "📶 WiFi modülü (ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "Uno, Nano ve Mega için WiFi: iki pine bağlanan ESP-12E WiFi modülü (AT yazılımı). TX = modülün TX'inin bağlandığı kart pini, RX = RX'inin bağlandığı pin. WiFi adı ve şifre bloğunu da ekleyin. MQTT çalışır, WebSocket çalışmaz. 115200 ile gelen yeni modül kendiliğinden 9600'e geçirilir.",
   "BKY_LINK_WIFI_CONFIG": "📶 WiFi adı %1 şifre %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "Bu WiFi'ye arka planda bağlanır (ESP32 kartları, Pico W, Pico 2 W). Program beklemez — motorlar çalışmaya devam eder. Bağlanamazsa veya kopsa her 10 saniyede bir yeniden dener. Yalnızca 2.4 GHz WiFi çalışır.",
   "BKY_LINK_WS_CONFIG": "📶 WebSocket portu %1",

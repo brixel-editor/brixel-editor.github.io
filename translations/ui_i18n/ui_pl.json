@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "Umieść ten blok jako pierwszy — nazwa Bluetooth płytki zmieni się w «BRX-kod» (płytki ESP32 · Pico W). Cała klasa używa Bluetooth naraz, więc wpisz kod, którego nie używa żaden kolega (np. 1248), a potem wybierz tę nazwę w karcie Web Bluetooth w BrixelAI lub w programie na komputerze / telefonie. Puste pole zatrzyma kompilację z komunikatem.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 moduł Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 prędkość %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Moduł Bluetooth na dwóch pinach (wszystkie płytki). TX = pin tej płytki, do którego podłączony jest TX modułu, RX = pin, do którego podłączony jest jego RX. Większość modułów używa 9600. HM-10 i JDY-33 łączą się z kartą Web Bluetooth w BrixelAI; HC-06 (klasyczny Bluetooth) tylko z aplikacjami na telefon.",
+  "BKY_LINK_ESP12_CONFIG": "📶 moduł WiFi (ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "WiFi dla Uno, Nano i Mega: moduł WiFi ESP-12E (firmware AT) na dwóch pinach. TX = pin płytki, do którego idzie TX modułu, RX = pin dla jego RX. Dodaj też blok nazwy i hasła WiFi. MQTT działa, WebSocket nie. Nowy moduł z prędkością 115200 sam przełącza się na 9600.",
   "BKY_LINK_WIFI_CONFIG": "📶 nazwa WiFi %1 hasło %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "Łączy się z tym WiFi w tle (płytki ESP32, Pico W, Pico 2 W). Program nie czeka — silniki dalej się kręcą. Jeśli się nie uda lub połączenie spadnie, próbuje ponownie co 10 sekund. Tylko WiFi 2.4 GHz.",
   "BKY_LINK_WS_CONFIG": "📶 port WebSocket %1",

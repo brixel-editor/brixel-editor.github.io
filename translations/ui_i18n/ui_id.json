@@ -390,6 +390,8 @@
   "BKY_LINK_BLE_CONFIG_TIP": "Taruh blok ini paling awal — nama Bluetooth papan menjadi «BRX-kode» (papan ESP32 · Pico W). Satu kelas memakai Bluetooth bersamaan, jadi tulis kode yang tidak dipakai teman (misalnya 1248), lalu pilih nama itu di kartu Web Bluetooth BrixelAI atau di program PC / ponselmu. Jika dikosongkan, kompilasi berhenti dengan pesan.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 modul Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 kecepatan %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Modul Bluetooth yang dicolok ke dua pin (semua papan). TX = pin papan tempat TX modul dicolokkan, RX = pin tempat RX modul dicolokkan. Kebanyakan modul 9600. HM-10 dan JDY-33 tersambung ke kartu Web Bluetooth BrixelAI; HC-06 (Bluetooth klasik) hanya ke aplikasi ponsel.",
+  "BKY_LINK_ESP12_CONFIG": "📶 modul WiFi (ESP-12E) TX %1 RX %2",
+  "BKY_LINK_ESP12_CONFIG_TIP": "WiFi untuk Uno, Nano, dan Mega: modul WiFi ESP-12E (firmware AT) di dua pin. TX = pin papan tempat TX modul terpasang, RX = pin tempat RX-nya terpasang. Pasang juga blok nama dan kata sandi WiFi. MQTT bisa, WebSocket tidak. Modul baru dengan 115200 otomatis diubah ke 9600.",
   "BKY_LINK_WIFI_CONFIG": "📶 nama WiFi %1 kata sandi %2",
   "BKY_LINK_WIFI_CONFIG_TIP": "Bergabung ke WiFi ini di latar belakang (papan ESP32, Pico W, Pico 2 W). Program tidak menunggu — motor tetap berjalan. Jika gagal atau terputus, akan dicoba lagi setiap 10 detik. Hanya WiFi 2.4 GHz.",
   "BKY_LINK_WS_CONFIG": "📶 port WebSocket %1",
