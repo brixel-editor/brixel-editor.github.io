@@ -1,10 +1,10 @@
 {
-  "version": "3.26.0-AI",
-  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-04 재생성(웹 에디터 1.4): 등록 블록 788종 기준 — categories = AI 가 쓸 수 있는 블록(525)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
+  "version": "3.27.0-AI",
+  "description": "Brixel Editor AI 코딩 도우미용 블록 카탈로그 (V3 - 실제 Blockly 등록 ID 기반, 상세 필드 정보 포함) | 2026-12-04 재생성(웹 에디터 1.4): 등록 블록 804종 기준 — categories = AI 가 쓸 수 있는 블록(541)과 deprecated 표시 블록(228, AI 에게 숨김), internalBlocks = 등록은 됐지만 단독으로 쓰지 않는 블록(35)",
   "generated_at": "2026-12-04",
   "editor_version": "1.4",
-  "totalBlocks": 788,
-  "totalUsableBlocks": 525,
+  "totalBlocks": 804,
+  "totalUsableBlocks": 541,
   "totalDeprecatedBlocks": 228,
   "totalCategories": 28,
   "nav_structure": [
@@ -6092,7 +6092,9 @@
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const eye = block.getFieldValue('EYE') || 'face_eye_normal';\r\n  generator.definitions_['include_bitmaps'] = '#include \"bi...",
           "xmlExample": "<block type=\"oled_face_eye_left\" gap=\"10\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동)."
+          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동).",
+          "label_en": "OLED %1 left eye expression %2",
+          "description_en": "Draws the left eye expression at the top left of the OLED (40×32, at 10,10)."
         },
         {
           "id": "oled_face_eye_right",
@@ -6123,7 +6125,9 @@
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const eye = block.getFieldValue('EYE') || 'face_eye_normal';\r\n  generator.definitions_['include_bitmaps'] = '#include \"bi...",
           "xmlExample": "<block type=\"oled_face_eye_right\" gap=\"10\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동)."
+          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동).",
+          "label_en": "OLED %1 right eye expression %2",
+          "description_en": "Draws the right eye expression at the top right of the OLED (40×32, at 78,10)."
         },
         {
           "id": "oled_face_mouth",
@@ -6150,7 +6154,9 @@
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const mouth = block.getFieldValue('MOUTH') || 'face_mouth_smile';\r\n  generator.definitions_['include_bitmaps'] = '#includ...",
           "xmlExample": "<block type=\"oled_face_mouth\" gap=\"10\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동)."
+          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동).",
+          "label_en": "OLED %1 mouth expression %2",
+          "description_en": "Draws the mouth expression at the bottom of the OLED (64×16, at 32,46)."
         },
         {
           "id": "oled_face_compose",
@@ -6209,7 +6215,9 @@
           ],
           "codePattern": "const n = generator.valueToCode(block, 'NUM', Arduino.ORDER_ATOMIC) || '1';\r\n  const eyeL = block.getFieldValue('EYE_L') || 'face_eye_normal';\r\n  const eyeR = block.getFieldValue('EYE_R') || 'face_eye...",
           "xmlExample": "<block type=\"oled_face_compose\" gap=\"10\"><value name=\"NUM\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동)."
+          "deprecated": "2026-12-03 디스플레이B 단순화로 툴박스에서 뺌(옛 작품 호환용으로만 남김). 쓰지 말 것 — OLED = oled_print(글자) · oled_canvas(그림판) · oled_shape(점 두 개 도형) · oled_image(그림) · oled_face(로봇 얼굴) · oled_action(지우기·반전·밝기·흐르기) · oled_setup(선택: 1.3″) / 한글 OLED = oledhan_print(글자·큰 숫자) · oledhan_bar · oledhan_action · oledhan_setup(선택) / 도트 매트릭스 = matrix_picture · matrix_scroll · matrix_shape · matrix_action · matrix_setup(선택). 화면 표시 블록은 필요 없다(자동).",
+          "label_en": "OLED %1 face (clear screen, then draw) left eye %2 right eye %3 mouth %4",
+          "description_en": "Draws both eyes and the mouth at once and refreshes the screen (clearDisplay → drawBitmap×3 → display)."
         },
         {
           "id": "oled_setup",
@@ -10510,6 +10518,108 @@
           "output": "Number",
           "codePattern": "generator.definitions_['include_BrixelGPS.h'] = '#include <BrixelGPS.h>';\n  const a = ['LAT1', 'LNG1', 'LAT2', 'LNG2'].map(function (n) { return generator.valueToCode(block, n, Arduino.ORDER_COMMA) ||...",
           "xmlExample": "<block type=\"bx_gps_between\"><field name=\"WHAT\">DIST</field><value name=\"LAT1\"><shadow type=\"math_number\"><field name=\"NUM\">37.5665</field></shadow></value><value name=\"LNG1\"><shadow type=\"math_number\"><field name=\"NUM\">126.9780</field></shadow></value><value name=\"LAT2\"><shadow type=\"math_number\"><field name=\"NUM\">35.1796</field></shadow></value><value name=\"LNG2\"><shadow type=\"math_number\"><field name=\"NUM\">129.0756</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_usb_config",
+          "label_ko": "📡 USB serial speed %1",
+          "description": "Speed of the USB cable to the computer. Optional — without this block it is 115200 (the same as BrixelAI's Web Serial card). Pick the same speed on the computer.",
+          "inputs": [
+            {
+              "name": "BAUD",
+              "type": "field_dropdown",
+              "options": [
+                "115200",
+                "57600",
+                "38400",
+                "19200",
+                "9600"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._linkObj(generator, block, 'usb'); return '';",
+          "xmlExample": "<block type=\"bx_link_usb_config\"><field name=\"BAUD\">115200</field></block>"
+        },
+        {
+          "id": "bx_link_pin_config",
+          "label_ko": "📡 Pin serial (other board · device) TX %1 RX %2 speed %3",
+          "description": "Talk to another board or a serial device through two pins. TX = the board pin the other side's TX wire goes into, RX = the pin its RX wire goes into (TX to RX is crossed for you). Both sides must use the same speed. Grounds (GND) must be connected.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "BAUD",
+              "type": "field_dropdown",
+              "options": [
+                "115200",
+                "57600",
+                "38400",
+                "19200",
+                "9600"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._linkSerConfig(block, generator, 'link'); return '';",
+          "xmlExample": "<block type=\"bx_link_pin_config\"><field name=\"BAUD\">9600</field><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_wifi_config",
+          "label_ko": "📶 WiFi name %1 password %2",
+          "description": "Joins this WiFi in the background (ESP32 boards, Pico W, Pico 2 W). The program does not wait for it — motors keep running. If it fails or drops, it tries again every 10 seconds. 2.4 GHz WiFi only.",
+          "inputs": [
+            {
+              "name": "SSID",
+              "type": "input_value"
+            },
+            {
+              "name": "PASS",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "const board = String(Arduino.selectedBoard || 'uno');\n  generator.definitions_['include_BrixelLink.h'] = '#include <BrixelLink.h>';\n  if (!Arduino._linkIsWifiBoard(board)) {\n    Arduino._linkErr(gener...",
+          "xmlExample": "<block type=\"bx_link_wifi_config\"><value name=\"SSID\"><shadow type=\"text\"><field name=\"TEXT\">SSID</field></shadow></value><value name=\"PASS\"><shadow type=\"text\"><field name=\"TEXT\">PASSWORD</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_ws_config",
+          "label_ko": "📶 WebSocket port %1",
+          "description": "Port of the board's WebSocket server. Optional — without this block it is 8080 (the same as BrixelAI's WiFi card). Phone apps and computers on the same WiFi connect to ws://<board IP>:8080/. BrixelAI opened from https cannot use this — use MQTT.",
+          "inputs": [
+            {
+              "name": "PORT",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "codePattern": "Arduino._linkObj(generator, block, 'ws'); return '';",
+          "xmlExample": "<block type=\"bx_link_ws_config\"><value name=\"PORT\"><shadow type=\"math_number\"><field name=\"NUM\">8080</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_mqtt_config",
+          "label_ko": "📶 MQTT room %1",
+          "description": "Talk through the internet with BrixelAI's «MQTT messages» card. Write the same room name as BrixelAI. Sending «t:25,h:60» (or values added with names) goes to topics t and h; other lines go to topic «board». Received lines look like «topic:value» — read them with «value named». Up to 10 messages per second.",
+          "inputs": [
+            {
+              "name": "ROOM",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "Arduino._linkObj(generator, block, 'mqtt');\n  const room = generator.valueToCode(block, 'ROOM', Arduino.ORDER_NONE) || '\"\"';\n  if (Arduino._linkIsWifiBoard(String(Arduino.selectedBoard || ''))) Arduin...",
+          "xmlExample": "<block type=\"bx_link_mqtt_config\"><value name=\"ROOM\"><shadow type=\"text\"><field name=\"TEXT\">class1</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_wifi_ip",
+          "label_ko": "📶 WiFi address (IP)",
+          "description": "The board's address on the WiFi (for example 192.168.0.23). 0.0.0.0 while it is not connected.",
+          "output": "String",
+          "codePattern": "if (!Arduino._linkIsWifiBoard(String(Arduino.selectedBoard || 'uno'))) {\n    Arduino._linkErr(generator, 'bx_link_wifi_board', 'This board has no WiFi (use ESP32, Pico W or Pico 2 W) - 이 보드에는 WiFi 가 없...",
+          "xmlExample": "<block type=\"bx_link_wifi_ip\"/>"
         },
         {
           "id": "apds9960_get",
@@ -15797,7 +15907,7 @@
           "description": "블루투스 연결 상태 확인",
           "description_en": "Check Bluetooth connection status",
           "output": "Boolean",
-          "codePattern": "// ESP32 BLE: connected() 메서드 / JDY-33: 항상 true\n  return ['true', Arduino.ORDER_ATOMIC];",
+          "codePattern": "// ESP32 BLE: connected() 메서드 / JDY-33: 연결을 알 수 없어 항상 true\n  // 2026-12-04: 예전엔 ESP32 보드 안 블루투스도 늘 true 였다 → 그 설정 블록이 있으면 진짜 연결 상태\n  var ws = block && block.workspace;\n  var esp = ws && ws.getBlocksBy...",
           "xmlExample": "<block type=\"bt_connected\"></block>"
         },
         {
@@ -16134,6 +16244,214 @@
           "output": "Number",
           "codePattern": "var picked = spec.pick(function (name) { return block.getFieldValue(name); });\n    var oldGen = Arduino.forBlock[picked[0]];\n    if (typeof oldGen !== 'function') {\n      return '// [메뉴 블록 ' + spec.ty...",
           "xmlExample": "<block type=\"comm_convert\"><value name=\"VALUE\"><shadow type=\"text\"><field name=\"TEXT\">123</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_ble_config",
+          "label_ko": "🔵 Bluetooth board code %1",
+          "description": "Put this block first — the board's Bluetooth name becomes «BRX-code» (ESP32 boards · Pico W). The whole class uses Bluetooth at once, so write a code no classmate uses (e.g. 1248), then pick that name in BrixelAI's Web Bluetooth card or your PC / phone program. Left empty, the compile stops with a message.",
+          "inputs": [
+            {
+              "name": "NAME",
+              "type": "input_value"
+            }
+          ],
+          "codePattern": "Arduino._linkObj(generator, block, 'ble');\n  const name = generator.valueToCode(block, 'NAME', Arduino.ORDER_NONE) || '\"\"';\n  const lit = block.getInputTargetBlock('NAME');\n  // 마이크로비트는 보드마다 이름이 이미 다르...",
+          "xmlExample": "<block type=\"bx_link_ble_config\"><value name=\"NAME\"><shadow type=\"text\"><field name=\"TEXT\"/></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_btmod_config",
+          "label_ko": "🔵 Bluetooth module (HM-10 · JDY-33 · HC-06) TX %1 RX %2 speed %3",
+          "description": "A Bluetooth module on two pins (all boards). TX = the board pin the module's TX goes into, RX = the pin its RX goes into. Most modules are 9600. HM-10 and JDY-33 connect to BrixelAI's Web Bluetooth card; HC-06 (classic Bluetooth) only to phone apps.",
+          "inputs": [
+            {
+              "name": "TX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RX_PIN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "BAUD",
+              "type": "field_dropdown",
+              "options": [
+                "115200",
+                "57600",
+                "38400",
+                "19200",
+                "9600"
+              ]
+            }
+          ],
+          "codePattern": "Arduino._linkSerConfig(block, generator, 'btmod'); return '';",
+          "xmlExample": "<block type=\"bx_link_btmod_config\"><field name=\"BAUD\">9600</field><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_connected",
+          "label_ko": "%1 connected?",
+          "description": "True when the other side is there: Bluetooth connected · a WebSocket client connected · MQTT broker connected · USB port opened by the computer (on boards that can tell; others always true). Pin serial and Bluetooth modules are always true.",
+          "inputs": [
+            {
+              "name": "LINK",
+              "type": "field_dropdown",
+              "options": [
+                "usb",
+                "pin",
+                "ble",
+                "btmod",
+                "ws",
+                "mqtt"
+              ]
+            }
+          ],
+          "output": "Boolean",
+          "codePattern": "const link = block.getFieldValue('LINK') || 'usb';\n  const obj = Arduino._linkObj(generator, block, link);\n  if (link === 'usb') return ['((bool)Serial)', Arduino.ORDER_ATOMIC];   // 레오나르도·피코·ESP32-S3...",
+          "xmlExample": "<block type=\"bx_link_connected\"><field name=\"LINK\">btmod</field></block>"
+        },
+        {
+          "id": "bx_link_send",
+          "label_ko": "send %1 to %2",
+          "description": "Sends one line (a newline is added). It never waits — if the other side is not reading and the buffer is full, that line is dropped so motors keep running. Numbers are sent short (12, 12.5).",
+          "inputs": [
+            {
+              "name": "VALUE",
+              "type": "input_value"
+            },
+            {
+              "name": "LINK",
+              "type": "field_dropdown",
+              "options": [
+                "usb",
+                "pin",
+                "ble",
+                "btmod",
+                "ws",
+                "mqtt"
+              ]
+            }
+          ],
+          "codePattern": "const obj = Arduino._linkObj(generator, block, block.getFieldValue('LINK') || 'usb');\n  const v = generator.valueToCode(block, 'VALUE', Arduino.ORDER_NONE) || '\"\"';\n  return obj + '.send(brxStr(' + v ...",
+          "xmlExample": "<block type=\"bx_link_send\"><field name=\"LINK\">btmod</field><value name=\"VALUE\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_pack",
+          "label_ko": "add value %1 to send, name %2",
+          "description": "Adds a value to one line, then «send the added values» sends them all at once. Without names: 25,60,1 (BrixelAI's «split by ,» reads it). With names: t:25,h:60.",
+          "inputs": [
+            {
+              "name": "VALUE",
+              "type": "input_value"
+            },
+            {
+              "name": "NAME",
+              "type": "field_input",
+              "value": ""
+            }
+          ],
+          "codePattern": "generator.definitions_['include_BrixelLink.h'] = '#include <BrixelLink.h>';\n  const v = generator.valueToCode(block, 'VALUE', Arduino.ORDER_NONE) || '0';\n  const name = String(block.getFieldValue('NAM...",
+          "xmlExample": "<block type=\"bx_link_pack\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_send_pack",
+          "label_ko": "send the added values to %1",
+          "description": "Sends the values added with «add value» as one line, then empties the list.",
+          "inputs": [
+            {
+              "name": "LINK",
+              "type": "field_dropdown",
+              "options": [
+                "usb",
+                "pin",
+                "ble",
+                "btmod",
+                "ws",
+                "mqtt"
+              ]
+            }
+          ],
+          "codePattern": "const obj = Arduino._linkObj(generator, block, block.getFieldValue('LINK') || 'usb');\n  return obj + '.send(brxPackTake());\\n';",
+          "xmlExample": "<block type=\"bx_link_send_pack\"><field name=\"LINK\">btmod</field></block>"
+        },
+        {
+          "id": "bx_link_on_line",
+          "label_ko": "every time a line arrives from %1",
+          "description": "Runs the blocks inside once for every line that arrives, in order — none are skipped, even the same line twice. Inside, «received line» is that line. It also runs while the program is waiting, so the board answers quickly. Put it in setup or loop (once is enough).",
+          "inputs": [
+            {
+              "name": "LINK",
+              "type": "field_dropdown",
+              "options": [
+                "usb",
+                "pin",
+                "ble",
+                "btmod",
+                "ws",
+                "mqtt"
+              ]
+            },
+            {
+              "name": "DO",
+              "type": "input_statement"
+            }
+          ],
+          "codePattern": "const link = block.getFieldValue('LINK') || 'usb';\n  const obj = Arduino._linkObj(generator, block, link);\n  // 한 번의 코드 생성 안에서만 쓰는 기록 — 같은 통신에 «받을 때마다» 블록이 여럿이면 차례대로 모두 부른다\n  if (!generator.__linkReg ...",
+          "xmlExample": "<block type=\"bx_link_on_line\"><field name=\"LINK\">btmod</field></block>"
+        },
+        {
+          "id": "bx_link_line",
+          "label_ko": "received line",
+          "description": "Inside «every time a line arrives»: that line. Elsewhere: the last line received.",
+          "output": "String",
+          "codePattern": "generator.definitions_['include_BrixelLink.h'] = '#include <BrixelLink.h>';\n  return ['brxLine()', Arduino.ORDER_FUNCTION_CALL];",
+          "xmlExample": "<block type=\"bx_link_line\"/>"
+        },
+        {
+          "id": "bx_link_item",
+          "label_ko": "value no. %1 of received line as %2",
+          "description": "The Nth value of the received line (1 = first). Values may be split by comma, semicolon, tab or space. «x:12» counts as 12. As number: text that is not a number is 0.",
+          "inputs": [
+            {
+              "name": "INDEX",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "AS",
+              "type": "field_dropdown",
+              "options": [
+                "NUM",
+                "TEXT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "generator.definitions_['include_BrixelLink.h'] = '#include <BrixelLink.h>';\n  const n = generator.valueToCode(block, 'INDEX', Arduino.ORDER_NONE) || '1';\n  const code = 'brxLineItem(' + n + ')';\n  ret...",
+          "xmlExample": "<block type=\"bx_link_item\"><field name=\"AS\">NUM</field><value name=\"INDEX\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>"
+        },
+        {
+          "id": "bx_link_value",
+          "label_ko": "value named %1 in received line as %2",
+          "description": "Finds a value by name in the received line: x:12 · x=12 · {\"x\":12} all give 12 (capital letters do not matter). Empty (0) when the name is not there.",
+          "inputs": [
+            {
+              "name": "NAME",
+              "type": "field_input",
+              "value": "x"
+            },
+            {
+              "name": "AS",
+              "type": "field_dropdown",
+              "options": [
+                "NUM",
+                "TEXT"
+              ]
+            }
+          ],
+          "output": "Number",
+          "codePattern": "generator.definitions_['include_BrixelLink.h'] = '#include <BrixelLink.h>';\n  const name = String(block.getFieldValue('NAME') || '').replace(/[\"\\\\\\r\\n]/g, '').trim();\n  const code = 'brxLineValue(Stri...",
+          "xmlExample": "<block type=\"bx_link_value\"><field name=\"AS\">NUM</field></block>"
         }
       ]
     },
