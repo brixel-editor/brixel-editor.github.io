@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-04 · 웹 에디터 1.4.28). categories = 도구 상자에 보이는 블록(364) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-04 · 웹 에디터 1.4.30). categories = 도구 상자에 보이는 블록(358) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
   "generated_at": "2026-12-04",
-  "editor_version": "1.4.28",
+  "editor_version": "1.4.30",
   "boards": [
     "uno",
     "nano",
@@ -18,9 +18,9 @@
     "pico2",
     "pico2w"
   ],
-  "totalBlocks": 807,
-  "totalUsableBlocks": 364,
-  "totalDeprecatedBlocks": 407,
+  "totalBlocks": 811,
+  "totalUsableBlocks": 358,
+  "totalDeprecatedBlocks": 417,
   "totalInternalBlocks": 36,
   "totalCategories": 27,
   "categories": {
@@ -444,7 +444,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done__0c_O2Ga_1_o_ZG3kvl6 = false;\n    static NonBlockTimer __timeout__0c_O2Ga_1_o_ZG3kvl6;\n    if (!__timeout_done__0c_O2Ga_1_o_ZG3kvl6 && __timeout__0c_O2Ga_1_o_ZG3kvl6.check(3000)) {\n      __timeout_done__0c_O2Ga_1_o_ZG3kvl6 = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_r_G_lbs____l_O_e8_4F = false;\n    static NonBlockTimer __timeout_r_G_lbs____l_O_e8_4F;\n    if (!__timeout_done_r_G_lbs____l_O_e8_4F && __timeout_r_G_lbs____l_O_e8_4F.check(3000)) {\n      __timeout_done_r_G_lbs____l_O_e8_4F = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -533,10 +533,10 @@
               "labels": [
                 "=",
                 "≠",
-                "‏<",
-                "‏≤",
-                "‏>",
-                "‏≥"
+                "<",
+                "≤",
+                ">",
+                "≥"
               ]
             },
             {
@@ -1643,8 +1643,8 @@
       "blocks": [
         {
           "id": "var_flag",
-          "label_ko": "숫자 변수와 문자 변수를 만들 수 있습니다.",
-          "label_en": "Allows creating number variables and string variables.",
+          "label_ko": "변수를 만들어 값을 담아 둡니다. 형은 「자동」으로 두면 알아서 정해집니다.",
+          "label_en": "Make variables to hold values. Leave the type on “auto” and it is decided for you.",
           "description": "이 블록을 우클릭하여 사용 가이드를 확인하세요.",
           "description_en": "Right-click this block and select 'Help' for usage guide.",
           "shape": "statement",
@@ -1655,33 +1655,35 @@
           "codeBoard": "uno"
         },
         {
-          "id": "variable_declare",
-          "label_ko": "📋 변수 선언 %1 %2 = %3",
-          "label_en": "📋 Declare %1 %2 = %3",
-          "description": "C언어 변수형을 선택하여 변수를 선언하고 초기값을 지정합니다. (int, float, bool, char 등)",
-          "description_en": "Declare a variable with a specific C type and initial value. (int, float, bool, char, etc.)",
+          "id": "brx_var_new",
+          "label_ko": "📦 변수 %1 만들기 %2 = %3",
+          "label_en": "📦 make variable %1 %2 = %3",
+          "description": "변수를 만들고 처음값을 넣습니다. 「자동」이면 글자를 넣은 적이 있는 변수는 글자(String), 아니면 숫자(float)가 됩니다.",
+          "description_en": "Makes a variable and sets its first value. With “auto”, a variable that ever holds text becomes text (String); otherwise a number (float).",
           "inputs": [
+            {
+              "name": "VAR",
+              "type": "field_variable"
+            },
             {
               "name": "TYPE",
               "type": "field_dropdown",
               "options": [
+                "auto",
                 "int",
                 "float",
-                "double",
-                "long",
-                "short",
-                "char",
                 "bool",
-                "byte",
-                "unsigned int",
-                "unsigned long",
-                "String"
+                "String",
+                "long"
+              ],
+              "labels": [
+                "자동",
+                "정수 (int)",
+                "소수 (float)",
+                "참/거짓 (bool)",
+                "글자 (String)",
+                "큰 정수 (long)"
               ]
-            },
-            {
-              "name": "VAR_NAME",
-              "type": "field_input",
-              "value": "myVar"
             },
             {
               "name": "VALUE",
@@ -1692,59 +1694,20 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"variable_declare\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "xmlExample": "<block type=\"brx_var_new\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "int myVar = 0;"
+          "codePattern": "float item = 0;"
         },
         {
-          "id": "variable_declare_novalue",
-          "label_ko": "📋 변수 선언 %1 %2",
-          "label_en": "📋 Declare %1 %2",
-          "description": "C언어 변수형을 선택하여 변수를 선언합니다. (초기값 없음)",
-          "description_en": "Declare a variable with a specific C type. (no initial value)",
+          "id": "brx_var_set",
+          "label_ko": "📦 변수 %1 을(를) %2 로 정하기",
+          "label_en": "📦 set variable %1 to %2",
+          "description": "변수에 값을 넣습니다. 「만들기」를 안 했으면 저절로 만들어집니다.",
+          "description_en": "Puts a value in the variable. If you never used “make”, it is created for you.",
           "inputs": [
             {
-              "name": "TYPE",
-              "type": "field_dropdown",
-              "options": [
-                "int",
-                "float",
-                "double",
-                "long",
-                "short",
-                "char",
-                "bool",
-                "byte",
-                "unsigned int",
-                "unsigned long",
-                "String"
-              ]
-            },
-            {
-              "name": "VAR_NAME",
-              "type": "field_input",
-              "value": "myVar"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"variable_declare_novalue\"/>",
-          "codeBoard": "uno",
-          "codePattern": "int myVar;"
-        },
-        {
-          "id": "variable_declare_set",
-          "label_ko": "📋 %1 에 %2 저장하기",
-          "label_en": "📋 %1 = %2",
-          "description": "선언한 변수에 값을 저장합니다. 변수명은 선언 블록과 동일하게 입력하세요.",
-          "description_en": "Store a value in a declared variable. Use the same variable name as the declare block.",
-          "inputs": [
-            {
-              "name": "VAR_NAME",
-              "type": "field_input",
-              "value": "myVar"
+              "name": "VAR",
+              "type": "field_variable"
             },
             {
               "name": "VALUE",
@@ -1755,21 +1718,20 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"variable_declare_set\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
+          "xmlExample": "<block type=\"brx_var_set\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "  myVar = 0;"
+          "codePattern": "float item = 0;\n  item = 0;"
         },
         {
-          "id": "variable_declare_change",
-          "label_ko": "📋 %1 을(를) %2 만큼 바꾸기",
-          "label_en": "📋 Change %1 by %2",
-          "description": "선언한 변수의 값을 지정한 양만큼 증가 또는 감소시킵니다.",
-          "description_en": "Change the value of a declared variable by a specified amount (increment or decrement).",
+          "id": "brx_var_change",
+          "label_ko": "📦 변수 %1 을(를) %2 만큼 바꾸기",
+          "label_en": "📦 change variable %1 by %2",
+          "description": "변수의 값을 그만큼 더합니다. 1 을 넣으면 하나씩 늘어납니다.",
+          "description_en": "Adds that much to the variable. Put 1 to count up one at a time.",
           "inputs": [
             {
-              "name": "VAR_NAME",
-              "type": "field_input",
-              "value": "myVar"
+              "name": "VAR",
+              "type": "field_variable"
             },
             {
               "name": "DELTA",
@@ -1780,21 +1742,20 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"variable_declare_change\"><value name=\"DELTA\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
+          "xmlExample": "<block type=\"brx_var_change\"><value name=\"DELTA\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "  myVar += 1;"
+          "codePattern": "float item = 0;\n  item += 1;"
         },
         {
-          "id": "variable_declare_get",
-          "label_ko": "📋 %1",
-          "label_en": "📋 %1",
-          "description": "선언한 변수의 값을 가져옵니다. 변수명은 선언 블록과 동일하게 입력하세요.",
-          "description_en": "Get the value of a declared variable. Use the same variable name as the declare block.",
+          "id": "brx_var_get",
+          "label_ko": "📦 %1",
+          "label_en": "📦 %1",
+          "description": "변수에 든 값을 꺼냅니다.",
+          "description_en": "Takes the value out of the variable.",
           "inputs": [
             {
-              "name": "VAR_NAME",
-              "type": "field_input",
-              "value": "myVar"
+              "name": "VAR",
+              "type": "field_variable"
             }
           ],
           "output": "Any",
@@ -1802,123 +1763,9 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"variable_declare_get\"/>",
+          "xmlExample": "<block type=\"brx_var_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "  if (myVar == 0) {"
-        },
-        {
-          "id": "number_variable_set",
-          "label_ko": "🔢 숫자 변수 %1 에 %2 저장하기",
-          "label_en": "🔢 Store %2 in Number Variable %1",
-          "description": "숫자(float) 타입 변수에 값을 저장합니다. 디지털 읽기(HIGH/LOW) 값도 저장할 수 있습니다.",
-          "description_en": "Stores value in number(float) type variable. Can also store digital read (HIGH/LOW).",
-          "inputs": [
-            {
-              "name": "VAR",
-              "type": "field_variable"
-            },
-            {
-              "name": "VALUE",
-              "type": "input_value"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"number_variable_set\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
-          "codeBoard": "uno",
-          "codePattern": "float item;\n  item = 0;"
-        },
-        {
-          "id": "number_variable_get",
-          "label_ko": "🔢 숫자 변수 %1",
-          "label_en": "🔢 Number Variable %1",
-          "description": "숫자(float) 타입 변수의 값을 가져옵니다.",
-          "description_en": "Gets value of number(float) type variable.",
-          "inputs": [
-            {
-              "name": "VAR",
-              "type": "field_variable"
-            }
-          ],
-          "output": "Number",
-          "shape": "value",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"number_variable_get\"/>",
-          "codeBoard": "uno",
-          "codePattern": "float item;\n  if (item == 0) {"
-        },
-        {
-          "id": "math_change",
-          "label_ko": "📋 %1 을(를) %2 만큼 바꾸기",
-          "label_en": "📋 Change %1 by %2",
-          "description": "변수 \"항목\"에 수를 더합니다.",
-          "inputs": [
-            {
-              "name": "VAR",
-              "type": "field_variable"
-            },
-            {
-              "name": "DELTA",
-              "type": "input_value",
-              "check": "Number"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"math_change\"><value name=\"DELTA\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
-          "codeBoard": "uno",
-          "codePattern": "float hangmok;\n  hangmok += 1;"
-        },
-        {
-          "id": "string_variable_set",
-          "label_ko": "📝 문자 변수 %1 에 %2 저장하기",
-          "label_en": "📝 Store %2 in String Variable %1",
-          "description": "문자(String) 타입 변수에 값을 저장합니다.",
-          "description_en": "Stores value in String type variable.",
-          "inputs": [
-            {
-              "name": "VAR",
-              "type": "field_variable"
-            },
-            {
-              "name": "VALUE",
-              "type": "input_value"
-            }
-          ],
-          "shape": "statement",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"string_variable_set\"><value name=\"VALUE\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value></block>",
-          "codeBoard": "uno",
-          "codePattern": "String item;\n  item = String(\"Hello\");"
-        },
-        {
-          "id": "string_variable_get",
-          "label_ko": "📝 문자 변수 %1",
-          "label_en": "📝 String Variable %1",
-          "description": "문자(String) 타입 변수의 값을 가져옵니다.",
-          "description_en": "Gets value of String type variable.",
-          "inputs": [
-            {
-              "name": "VAR",
-              "type": "field_variable"
-            }
-          ],
-          "output": "String",
-          "shape": "value",
-          "boards": [
-            "all"
-          ],
-          "xmlExample": "<block type=\"string_variable_get\"/>",
-          "codeBoard": "uno",
-          "codePattern": "String item;\n  if (item == 0) {"
+          "codePattern": "float item = 0;\n  if (item == 0) {"
         },
         {
           "id": "variables_get",
@@ -2559,7 +2406,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_ps4C_hynL_mhDUe_T6u0;\n  if (__mavg_ps4C_hynL_mhDUe_T6u0.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_GlF_ZJ3mzOE_vc5ml_hc;\n  if (__mavg_GlF_ZJ3mzOE_vc5ml_hc.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -5475,7 +5322,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 4, 17, 37, 49);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 4, 20, 18, 13);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -10735,7 +10582,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_gWJE1OGODUaWU6e = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_gWJE1OGODUaWU6e == 0) {\n    }\n    _mbitEv_gWJE1OGODUaWU6e = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_WYYx2VEIZQvYsCM = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_WYYx2VEIZQvYsCM == 0) {\n    }\n    _mbitEv_WYYx2VEIZQvYsCM = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10781,7 +10628,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_HoBUoFgnyy37ci = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_HoBUoFgnyy37ci == 0) {\n    }\n    _mbitEv_HoBUoFgnyy37ci = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_8BOS8zKMItvQomK = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_8BOS8zKMItvQomK == 0) {\n    }\n    _mbitEv_8BOS8zKMItvQomK = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10857,7 +10704,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_7o6kS6gRVDTHKY = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_7o6kS6gRVDTHKY == 0) {\n    }\n    _mbitEv_7o6kS6gRVDTHKY = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_VStDQvnQHi2dO9 = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_VStDQvnQHi2dO9 == 0) {\n    }\n    _mbitEv_VStDQvnQHi2dO9 = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10932,7 +10779,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_kt7EXvzBTi = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_kt7EXvzBTi == 0xFFFFFFFFUL) _mbitCnt_kt7EXvzBTi = _c;\n    if (_c != _mbitCnt_kt7EXvzBTi) {\n      _mbitCnt_kt7EXvzBTi = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_2Xj5B8mLxlgdps = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_2Xj5B8mLxlgdps == 0xFFFFFFFFUL) _mbitCnt_2Xj5B8mLxlgdps = _c;\n    if (_c != _mbitCnt_2Xj5B8mLxlgdps) {\n      _mbitCnt_2Xj5B8mLxlgdps = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -11028,7 +10875,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_2jfqq3X6SCh7CPYS = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_2jfqq3X6SCh7CPYS == 0xFFFFFFFFUL) _mbitCnt_2jfqq3X6SCh7CPYS = _c;\n    if (_c != _mbitCnt_2jfqq3X6SCh7CPYS) {\n      _mbitCnt_2jfqq3X6SCh7CPYS = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_3nQritTAtvZ2 = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_3nQritTAtvZ2 == 0xFFFFFFFFUL) _mbitCnt_3nQritTAtvZ2 = _c;\n    if (_c != _mbitCnt_3nQritTAtvZ2) {\n      _mbitCnt_3nQritTAtvZ2 = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",
@@ -12515,6 +12362,10 @@
       "label_ko": "null"
     },
     {
+      "id": "math_change",
+      "label_ko": "📋 %1 을(를) %2 만큼 바꾸기"
+    },
+    {
       "id": "math_trig",
       "label_ko": "%1 %2"
     },
@@ -12725,6 +12576,14 @@
     {
       "id": "neopixel_show",
       "label_ko": "⭕네오픽셀 화면에 나타내기 | 스트립 %1"
+    },
+    {
+      "id": "number_variable_get",
+      "label_ko": "🔢 숫자 변수 %1"
+    },
+    {
+      "id": "number_variable_set",
+      "label_ko": "🔢 숫자 변수 %1 에 %2 저장하기"
     },
     {
       "id": "oled_face_compose",
@@ -13231,6 +13090,14 @@
       "label_ko": "⚡ 스텝 모터 %1번: 회전 속도 %2 RPM"
     },
     {
+      "id": "string_variable_get",
+      "label_ko": "📝 문자 변수 %1"
+    },
+    {
+      "id": "string_variable_set",
+      "label_ko": "📝 문자 변수 %1 에 %2 저장하기"
+    },
+    {
       "id": "sys_serial_begin",
       "label_ko": "📡통신 시작 (RX:%1 TX:%2 속도:%3)"
     },
@@ -13461,6 +13328,26 @@
     {
       "id": "uwsonar_setup",
       "label_ko": "🌊 수중 초음파 센서 설정: RX핀 %1 TX핀 %2 통신 속도 %3"
+    },
+    {
+      "id": "variable_declare",
+      "label_ko": "📋 변수 선언 %1 %2 = %3"
+    },
+    {
+      "id": "variable_declare_change",
+      "label_ko": "📋 %1 을(를) %2 만큼 바꾸기"
+    },
+    {
+      "id": "variable_declare_get",
+      "label_ko": "📋 %1"
+    },
+    {
+      "id": "variable_declare_novalue",
+      "label_ko": "📋 변수 선언 %1 %2"
+    },
+    {
+      "id": "variable_declare_set",
+      "label_ko": "📋 %1 에 %2 저장하기"
     },
     {
       "id": "variables_get_dynamic",
