@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Waga w gramach z modułu wagi I2C (adres 0x63). Nie potrzeba bloku ustawień. Daje -1, jeśli moduł nie odpowiada. Żeby wyzerować, opróżnij talerz i wyłącz oraz włącz moduł albo naciśnij jego przycisk zerowania.",
   "BKY_SB_VL53_GET": "📏 odległość VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "Odległość do przedmiotu z przodu, mierzona laserem (około 30 do 2000 mm). Nie potrzeba bloku ustawień. Daje 2000 mm, gdy nic nie jest w zasięgu, i -1, gdy czujnik nie odpowiada. Ma wspólny adres 0x29 z czujnikiem koloru TCS34725, więc nie można ich używać razem.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Czujnik światła (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Czujnik światła (BH1750)",
+  "browserMode_agentReturned": "Agent na komputerze jest połączony, więc wrócono do trybu agenta."
 }

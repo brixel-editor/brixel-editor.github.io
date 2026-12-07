@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Peso in grammi dal modulo peso I2C (indirizzo 0x63). Non serve un blocco di configurazione. Dà -1 se il modulo non risponde. Per azzerarlo, svuota il piatto e spegni e riaccendi il modulo, oppure premi il suo pulsante di azzeramento.",
   "BKY_SB_VL53_GET": "📏 distanza VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "Distanza dall'oggetto davanti, misurata con il laser (da circa 30 a 2000 mm). Non serve un blocco di configurazione. Dà 2000 mm quando non c'è nulla nel raggio e -1 quando il sensore non risponde. Condivide l'indirizzo 0x29 con il sensore colore TCS34725, quindi i due non si possono usare insieme.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensore di luce (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensore di luce (BH1750)",
+  "browserMode_agentReturned": "L'agente PC è connesso, quindi sono tornato alla modalità agente."
 }

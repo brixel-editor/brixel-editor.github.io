@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Vikt i gram från I2C-viktmodulen (adress 0x63). Inget inställningsblock behövs. Ger -1 om modulen inte svarar. För att nollställa, töm plattan och slå av och på modulen, eller tryck på dess nollknapp.",
   "BKY_SB_VL53_GET": "📏 VL53L0X avstånd %1",
   "BKY_SB_VL53_GET_TIP": "Avståndet till föremålet framför, mätt med laser (ungefär 30 till 2000 mm). Inget inställningsblock behövs. Ger 2000 mm när inget är inom räckhåll och -1 när sensorn inte svarar. Den delar adress 0x29 med färgsensorn TCS34725, så de två kan inte användas tillsammans.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Ljussensor (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Ljussensor (BH1750)",
+  "browserMode_agentReturned": "PC-agenten är ansluten, så vi bytte tillbaka till agentläget."
 }

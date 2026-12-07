@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Gewicht in Gramm vom I2C-Wägemodul (Adresse 0x63). Es braucht keinen Einrichtungs-Block. Gibt -1, wenn das Modul nicht antwortet. Zum Nullen leere die Platte und schalte das Modul aus und wieder ein oder drücke seine Nulltaste.",
   "BKY_SB_VL53_GET": "📏 VL53L0X Entfernung %1",
   "BKY_SB_VL53_GET_TIP": "Entfernung zum Gegenstand davor, per Laser gemessen (etwa 30 bis 2000 mm). Es braucht keinen Einrichtungs-Block. Gibt 2000 mm, wenn nichts in Reichweite ist, und -1, wenn der Sensor nicht antwortet. Er teilt sich die Adresse 0x29 mit dem Farbsensor TCS34725, deshalb können die beiden nicht zusammen benutzt werden.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Lichtsensor (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Lichtsensor (BH1750)",
+  "browserMode_agentReturned": "Der PC-Agent ist verbunden, deshalb wurde zurück in den Agent-Modus gewechselt."
 }

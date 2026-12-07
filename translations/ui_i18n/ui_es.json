@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Peso en gramos del módulo de peso I2C (dirección 0x63). No hace falta un bloque de configuración. Da -1 si el módulo no responde. Para ponerlo en cero, deja la plataforma vacía y apaga y enciende el módulo, o pulsa su botón de cero.",
   "BKY_SB_VL53_GET": "📏 distancia VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "Distancia hasta el objeto que tiene delante, medida con láser (de unos 30 a 2000 mm). No hace falta un bloque de configuración. Da 2000 mm cuando no hay nada al alcance y -1 cuando el sensor no responde. Comparte la dirección 0x29 con el sensor de color TCS34725, así que no se pueden usar juntos.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor de luz (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor de luz (BH1750)",
+  "browserMode_agentReturned": "El agente de PC está conectado, así que se volvió al modo agente."
 }

@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "I2C ağırlık modülünden (adres 0x63) gram cinsinden ağırlık. Kurulum bloğu gerekmez. Modül cevap vermezse -1 verir. Sıfırlamak için tabla boşken modülü kapatıp açın veya sıfır düğmesine basın.",
   "BKY_SB_VL53_GET": "📏 VL53L0X mesafe %1",
   "BKY_SB_VL53_GET_TIP": "Öndeki nesneye olan mesafe, lazerle ölçülür (yaklaşık 30 ile 2000 mm). Kurulum bloğu gerekmez. Menzilde hiçbir şey yoksa 2000 mm, sensör cevap vermezse -1 verir. 0x29 adresini TCS34725 renk sensörüyle paylaşır, bu yüzden ikisi birlikte kullanılamaz.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Işık sensörü (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Işık sensörü (BH1750)",
+  "browserMode_agentReturned": "Bilgisayar ajanı bağlandı, bu yüzden ajan moduna geri dönüldü."
 }

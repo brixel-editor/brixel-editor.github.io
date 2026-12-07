@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Berat dalam gram dari modul berat I2C (alamat 0x63). Tidak perlu blok setup. Memberi -1 jika modul tidak menjawab. Untuk menolkan, kosongkan pelat lalu matikan dan nyalakan modul, atau tekan tombol nolnya.",
   "BKY_SB_VL53_GET": "📏 jarak VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "Jarak ke benda di depan, diukur dengan laser (sekitar 30 sampai 2000 mm). Tidak perlu blok setup. Memberi 2000 mm jika tidak ada apa pun dalam jangkauan dan -1 jika sensor tidak menjawab. Berbagi alamat 0x29 dengan sensor warna TCS34725, jadi keduanya tidak bisa dipakai bersamaan.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor cahaya (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor cahaya (BH1750)",
+  "browserMode_agentReturned": "Agen PC terhubung, jadi kembali ke mode agen."
 }

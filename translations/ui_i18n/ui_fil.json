@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Timbang sa gramo mula sa I2C weight module (address 0x63). Hindi kailangan ng setup block. Nagbibigay ng -1 kung hindi sumasagot ang module. Para i-zero, alisan ng laman ang plato at patayin at buksan ang module, o pindutin ang zero button nito.",
   "BKY_SB_VL53_GET": "📏 distansya ng VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "Distansya sa bagay sa harap, sinusukat gamit ang laser (mga 30 hanggang 2000 mm). Hindi kailangan ng setup block. Nagbibigay ng 2000 mm kapag walang bagay sa saklaw at -1 kapag hindi sumasagot ang sensor. Kapareho nito ng address 0x29 ang TCS34725 na sensor ng kulay, kaya hindi magagamit ang dalawa nang magkasama.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor ng liwanag (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor ng liwanag (BH1750)",
+  "browserMode_agentReturned": "Nakakonekta na ang PC agent, kaya bumalik sa agent mode."
 }

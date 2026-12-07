@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Gewicht in gram van de I2C-gewichtsmodule (adres 0x63). Je hebt geen instelblok nodig. Geeft -1 als de module niet antwoordt. Om hem op nul te zetten, maak je het plateau leeg en zet je de module uit en aan, of druk je op de nulknop.",
   "BKY_SB_VL53_GET": "📏 VL53L0X afstand %1",
   "BKY_SB_VL53_GET_TIP": "Afstand tot het voorwerp ervoor, gemeten met laser (ongeveer 30 tot 2000 mm). Je hebt geen instelblok nodig. Geeft 2000 mm als er niets binnen bereik is en -1 als de sensor niet antwoordt. Hij deelt adres 0x29 met de TCS34725-kleurensensor, dus de twee kunnen niet samen worden gebruikt.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Lichtsensor (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Lichtsensor (BH1750)",
+  "browserMode_agentReturned": "De pc-agent is verbonden, dus er is teruggeschakeld naar de agentmodus."
 }

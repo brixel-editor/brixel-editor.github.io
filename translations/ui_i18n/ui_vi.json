@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Cân nặng tính bằng gam từ module cân I2C (địa chỉ 0x63). Không cần khối thiết lập. Cho -1 nếu module không trả lời. Để đặt về 0, hãy dọn sạch đĩa cân rồi tắt và bật lại module, hoặc nhấn nút zero của nó.",
   "BKY_SB_VL53_GET": "📏 VL53L0X khoảng cách %1",
   "BKY_SB_VL53_GET_TIP": "Khoảng cách đến vật phía trước, đo bằng laser (khoảng 30 đến 2000 mm). Không cần khối thiết lập. Cho 2000 mm khi không có gì trong tầm đo và -1 khi cảm biến không trả lời. Nó dùng chung địa chỉ 0x29 với cảm biến màu TCS34725 nên hai cái không dùng cùng nhau được.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Cảm biến ánh sáng (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Cảm biến ánh sáng (BH1750)",
+  "browserMode_agentReturned": "Tác nhân PC đã được kết nối nên đã quay lại chế độ tác nhân."
 }

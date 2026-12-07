@@ -3181,5 +3181,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "I2C og'irlik modulidan (0x63 manzil) og'irlikni gramm bilan beradi. Sozlash bloki kerak emas. Modul javob bermasa, -1 beradi. Nollash uchun pallani bo'shating va modulni o'chirib-yoqing yoki nol tugmasini bosing.",
   "BKY_SB_VL53_GET": "📏 VL53L0X masofa %1",
   "BKY_SB_VL53_GET_TIP": "Oldidagi jismgacha masofani lazer bilan o'lchaydi (taxminan 30 dan 2000 mm gacha). Sozlash bloki kerak emas. Hech narsa oraliqda bo'lmasa, 2000 mm, sensor javob bermasa, -1 beradi. U TCS34725 rang sensori bilan 0x29 manzilni bo'lishadi, shuning uchun ikkalasini birga ishlatib bo'lmaydi.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Yorug'lik sensori (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Yorug'lik sensori (BH1750)",
+  "browserMode_agentReturned": "Kompyuter agenti ulandi, shuning uchun agent rejimiga qaytildi."
 }

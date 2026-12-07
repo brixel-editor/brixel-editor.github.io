@@ -3151,5 +3151,6 @@
   "BKY_SB_WEIGHT_GET_TIP": "Weight in grams from the I2C weight module (address 0x63). No setup block needed. Gives -1 if the module does not answer. To zero it, empty the plate and switch the module off and on, or press its zero button.",
   "BKY_SB_VL53_GET": "📏 VL53L0X distance %1",
   "BKY_SB_VL53_GET_TIP": "Distance to the object in front, measured by laser (about 30 to 2000 mm). No setup block needed. Gives 2000 mm when nothing is in range and -1 when the sensor does not answer. It shares address 0x29 with the TCS34725 color sensor, so the two cannot be used together.",
-  "BKY_SENSOR_LABEL_BH1750": "☀️ Light sensor (BH1750)"
+  "BKY_SENSOR_LABEL_BH1750": "☀️ Light sensor (BH1750)",
+  "browserMode_agentReturned": "The PC agent is connected, so switched back to agent mode."
 }
