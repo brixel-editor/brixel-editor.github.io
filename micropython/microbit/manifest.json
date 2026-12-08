@@ -1,0 +1,380 @@
+{
+ "generated": "2026-12-08T15:10:50.641Z",
+ "board": "microbitv2",
+ "files": {
+  "bx.py": {
+   "size": 1351,
+   "hash": "f374f07c",
+   "deps": []
+  },
+  "bx_analog.py": {
+   "size": 2856,
+   "hash": "273d6e73",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_apds9960.py": {
+   "size": 1317,
+   "hash": "b3639f73",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_apds_gesture.py": {
+   "size": 2556,
+   "hash": "32a80693",
+   "deps": [
+    "bx.py",
+    "bx_apds9960.py"
+   ]
+  },
+  "bx_bh1750.py": {
+   "size": 394,
+   "hash": "c5863bed",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_bmp280.py": {
+   "size": 2496,
+   "hash": "1683ced8",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_bt.py": {
+   "size": 2003,
+   "hash": "284e1f44",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_buzzer.py": {
+   "size": 809,
+   "hash": "02a4e35b",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_ccs811.py": {
+   "size": 1411,
+   "hash": "ee3258ab",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_co2.py": {
+   "size": 966,
+   "hash": "c655c73b",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_dht.py": {
+   "size": 2417,
+   "hash": "1a15225e",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_dust.py": {
+   "size": 1100,
+   "hash": "2437b4be",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_file.py": {
+   "size": 876,
+   "hash": "21f83b42",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_filter.py": {
+   "size": 732,
+   "hash": "d0c72774",
+   "deps": []
+  },
+  "bx_finger.py": {
+   "size": 1848,
+   "hash": "7d244737",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_fnd.py": {
+   "size": 2777,
+   "hash": "5653127b",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_gps.py": {
+   "size": 3023,
+   "hash": "1e344e6e",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_hfont.bin": {
+   "size": 7365,
+   "hash": "2f872688",
+   "deps": []
+  },
+  "bx_husky.py": {
+   "size": 3696,
+   "hash": "d1baab9c",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_hx711.py": {
+   "size": 1279,
+   "hash": "ec5acc23",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_io.py": {
+   "size": 2386,
+   "hash": "ed0ac8da",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_ir.py": {
+   "size": 2180,
+   "hash": "314c2881",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_lcd.py": {
+   "size": 2202,
+   "hash": "dfaff962",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_matrix.py": {
+   "size": 6655,
+   "hash": "8356c5a7",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_max30102.py": {
+   "size": 3277,
+   "hash": "0cc53545",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_mb.py": {
+   "size": 2359,
+   "hash": "e01566a1",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_mlx90614.py": {
+   "size": 434,
+   "hash": "b29fcb93",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_motor.py": {
+   "size": 1441,
+   "hash": "700271c0",
+   "deps": [
+    "bx.py",
+    "bx_pca9685.py"
+   ]
+  },
+  "bx_mp3.py": {
+   "size": 750,
+   "hash": "fa18a545",
+   "deps": [
+    "bx_uart.py"
+   ]
+  },
+  "bx_mpu6050.py": {
+   "size": 2335,
+   "hash": "dccec246",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_neo.py": {
+   "size": 3086,
+   "hash": "6601a021",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_oled.py": {
+   "size": 7688,
+   "hash": "99175f88",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_oledhan.py": {
+   "size": 4721,
+   "hash": "d3312b9f",
+   "deps": [
+    "bx.py",
+    "bx_hfont.bin"
+   ]
+  },
+  "bx_pca9685.py": {
+   "size": 1100,
+   "hash": "90e78a4f",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_rf433.py": {
+   "size": 3736,
+   "hash": "acb88c84",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_rotary.py": {
+   "size": 890,
+   "hash": "c7747eeb",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_rtc.py": {
+   "size": 2258,
+   "hash": "e5f14cf0",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sense.py": {
+   "size": 2638,
+   "hash": "12b41e93",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_servo.py": {
+   "size": 1874,
+   "hash": "2a3f9eb0",
+   "deps": [
+    "bx.py",
+    "bx_pca9685.py"
+   ]
+  },
+  "bx_sgp30.py": {
+   "size": 1525,
+   "hash": "bd99bd44",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_sht31.py": {
+   "size": 968,
+   "hash": "4fb19fb5",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sonar.py": {
+   "size": 762,
+   "hash": "a1ac4f18",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_stepper.py": {
+   "size": 2779,
+   "hash": "0294499c",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_store.py": {
+   "size": 936,
+   "hash": "7ce58799",
+   "deps": []
+  },
+  "bx_tcs34725.py": {
+   "size": 2463,
+   "hash": "84932aaa",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_uart.py": {
+   "size": 1191,
+   "hash": "326af30d",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_uwsonar.py": {
+   "size": 836,
+   "hash": "211e1035",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_vl53l0x.py": {
+   "size": 1498,
+   "hash": "76f15f7b",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_water.py": {
+   "size": 2542,
+   "hash": "a589f41d",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_watertemp.py": {
+   "size": 2887,
+   "hash": "3d07067e",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_weight.py": {
+   "size": 447,
+   "hash": "254cd9b3",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_wifi.py": {
+   "size": 6550,
+   "hash": "13cc8c09",
+   "deps": [
+    "bx_uart.py"
+   ]
+  }
+ },
+ "firmware": {
+  "name": "micropython-microbit-v2.1.2.hex",
+  "version": "2.1.2",
+  "size": 1239726,
+  "hash": "dd4622b6"
+ }
+}
