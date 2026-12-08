@@ -575,6 +575,8 @@
   "BKY_ESP32S3CAM_SETUP_TOOLTIP": "يتصل بـ WiFi ويهيئ كاميرا ESP32 S3. اكتشاف وتحسين PSRAM تلقائي. جودة JPEG: 10-63 (أقل أفضل)، السطوع/التباين/التشبع: -2 إلى 2.",
   "BKY_ESP32S3CAM_LABEL_SETUP": "📷 ESP32-S3 CAM · MJPEG",
   "BKY_ESP32S3CAM_LABEL_WEBRTC": "📡 ESP32-S3 CAM · WebRTC",
+  "BKY_ESP32S3CAM_WEBRTC_GUIDE": "ثبّت برنامج WebRTC الثابت من BrixelAI",
+  "BKY_ESP32S3CAM_WEBRTC_OPEN": "🔗 افتح BrixelAI",
   "BKY_ESP32S3CAM_WEBRTC": "📷 بدء فيديو WebRTC من كاميرا S3",
   "BKY_ESP32S3CAM_WEBRTC_TOOLTIP": "يرسل فيديو كاميرا ESP32-S3 عبر WebRTC. يستهلك شبكة Wi-Fi أقل من MJPEG، فيمكن تشغيل كاميرات أكثر في الصف. بعد الرفع اضغط [Connect] مرة واحدة في وكيل الكاميرا لحفظ شبكة Wi-Fi والحاسوب في الكاميرا. لا تستخدمه مع كتل تهيئة الكاميرا أو فيديو UDP.",
   "BKY_ESP32_BT_SETUP": "📱 إعداد بلوتوث ESP32 الاسم %1",

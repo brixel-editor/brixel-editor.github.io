@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-04 · 웹 에디터 1.4.30). categories = 도구 상자에 보이는 블록(358) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
-  "generated_at": "2026-12-04",
-  "editor_version": "1.4.30",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-08 · 웹 에디터 1.4.41). categories = 도구 상자에 보이는 블록(357) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "generated_at": "2026-12-08",
+  "editor_version": "1.4.41",
   "boards": [
     "uno",
     "nano",
@@ -19,8 +19,8 @@
     "pico2w"
   ],
   "totalBlocks": 811,
-  "totalUsableBlocks": 358,
-  "totalDeprecatedBlocks": 417,
+  "totalUsableBlocks": 357,
+  "totalDeprecatedBlocks": 418,
   "totalInternalBlocks": 36,
   "totalCategories": 27,
   "categories": {
@@ -444,7 +444,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_r_G_lbs____l_O_e8_4F = false;\n    static NonBlockTimer __timeout_r_G_lbs____l_O_e8_4F;\n    if (!__timeout_done_r_G_lbs____l_O_e8_4F && __timeout_r_G_lbs____l_O_e8_4F.check(3000)) {\n      __timeout_done_r_G_lbs____l_O_e8_4F = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done__41_2y_mhyV__J2_M__N = false;\n    static NonBlockTimer __timeout__41_2y_mhyV__J2_M__N;\n    if (!__timeout_done__41_2y_mhyV__J2_M__N && __timeout__41_2y_mhyV__J2_M__N.check(3000)) {\n      __timeout_done__41_2y_mhyV__J2_M__N = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -2406,7 +2406,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_GlF_ZJ3mzOE_vc5ml_hc;\n  if (__mavg_GlF_ZJ3mzOE_vc5ml_hc.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_PRU_Tqj____bbZlsQoIl;\n  if (__mavg_PRU_Tqj____bbZlsQoIl.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -5322,7 +5322,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 4, 20, 18, 13);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 8, 22, 47, 58);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -9426,20 +9426,6 @@
           "xmlExample": "<block type=\"esp32s3cam_setup\"><value name=\"JPEG_QUALITY\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value><value name=\"BRIGHTNESS\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"CONTRAST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SATURATION\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "esp32s3",
           "codePattern": "// [카메라] ESP32S3-CAM 핀맵\n#include \"esp_camera.h\"\n#include \"img_converters.h\"\n#include <WiFi.h>\n#include <WiFiUdp.h>\n#include \"esp_wifi.h\"        // 802.11b(1~11Mbps) 저속 빼기 — BrixelAI 펌웨어 3.5\n// ESP32S3-CAM (N8R8 + OV3660/GC2145, Freenove ESP32-S3 CAM) — ESP32S3_EYE 핀맵\n#define PWDN_GPIO_NUM     -1\n#define RESET_GPIO_NUM    -1\n#define XCLK_GPIO_NUM     15\n#define SIOD_GPIO_NUM      4\n#define SIOC_GPIO_NUM      5\n#define Y9_GPIO_NUM       16\n#define Y8_GPIO_NUM       17\n#define Y7_GPIO_NUM       18\n#define Y6_GPIO_NUM       12\n#define Y5_GPIO_NUM       10\n#define Y4_GPIO_NUM        8\n…"
-        },
-        {
-          "id": "esp32s3cam_webrtc",
-          "label_ko": "📷 S3 카메라 WebRTC 영상 시작",
-          "label_en": "📷 Start S3 camera WebRTC video",
-          "description": "ESP32-S3 카메라 영상을 WebRTC 로 보내요. MJPEG 보다 와이파이를 적게 써서 교실에서 여러 대를 쓰기 좋아요. 업로드한 뒤 카메라 에이전트에서 [연결] 을 한 번 누르면 와이파이와 PC 가 카메라에 저장돼요. 카메라 초기화·UDP 영상 전송 블록과는 같이 쓰지 않아요.",
-          "description_en": "Sends ESP32-S3 camera video over WebRTC. It uses less Wi-Fi than MJPEG, so a classroom can run more cameras. After uploading, press [Connect] once in the Camera Agent to save the Wi-Fi and PC in the camera. Do not use it with the camera init or UDP video blocks.",
-          "shape": "statement",
-          "boards": [
-            "esp32s3"
-          ],
-          "xmlExample": "<block type=\"esp32s3cam_webrtc\"/>",
-          "codeBoard": "esp32s3",
-          "codePattern": "#include <BrixelCamRTC.h>\n    camRTC.begin();   // 카메라 + WebRTC 영상 — 와이파이·PC 는 카메라 에이전트의 [연결] 로 저장"
         }
       ]
     },
@@ -10582,7 +10568,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_WYYx2VEIZQvYsCM = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_WYYx2VEIZQvYsCM == 0) {\n    }\n    _mbitEv_WYYx2VEIZQvYsCM = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_vNvEmRbEDgOa1 = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_vNvEmRbEDgOa1 == 0) {\n    }\n    _mbitEv_vNvEmRbEDgOa1 = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10628,7 +10614,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_8BOS8zKMItvQomK = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_8BOS8zKMItvQomK == 0) {\n    }\n    _mbitEv_8BOS8zKMItvQomK = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_9pi5V61ljsN66YIq = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_9pi5V61ljsN66YIq == 0) {\n    }\n    _mbitEv_9pi5V61ljsN66YIq = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10704,7 +10690,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_VStDQvnQHi2dO9 = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_VStDQvnQHi2dO9 == 0) {\n    }\n    _mbitEv_VStDQvnQHi2dO9 = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_PcwIn10ckirj = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_PcwIn10ckirj == 0) {\n    }\n    _mbitEv_PcwIn10ckirj = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10779,7 +10765,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_2Xj5B8mLxlgdps = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_2Xj5B8mLxlgdps == 0xFFFFFFFFUL) _mbitCnt_2Xj5B8mLxlgdps = _c;\n    if (_c != _mbitCnt_2Xj5B8mLxlgdps) {\n      _mbitCnt_2Xj5B8mLxlgdps = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_zw1DoP0nPBrPyXMK = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_zw1DoP0nPBrPyXMK == 0xFFFFFFFFUL) _mbitCnt_zw1DoP0nPBrPyXMK = _c;\n    if (_c != _mbitCnt_zw1DoP0nPBrPyXMK) {\n      _mbitCnt_zw1DoP0nPBrPyXMK = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -10875,7 +10861,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_3nQritTAtvZ2 = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_3nQritTAtvZ2 == 0xFFFFFFFFUL) _mbitCnt_3nQritTAtvZ2 = _c;\n    if (_c != _mbitCnt_3nQritTAtvZ2) {\n      _mbitCnt_3nQritTAtvZ2 = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_lpSEXXFH = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_lpSEXXFH == 0xFFFFFFFFUL) _mbitCnt_lpSEXXFH = _c;\n    if (_c != _mbitCnt_lpSEXXFH) {\n      _mbitCnt_lpSEXXFH = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",
@@ -12048,6 +12034,10 @@
     {
       "id": "esp32s3cam_declare",
       "label_ko": "📷 ESP32 S3 CAM 보드가 시작되었을 때"
+    },
+    {
+      "id": "esp32s3cam_webrtc",
+      "label_ko": "📷 S3 카메라 WebRTC 영상 시작"
     },
     {
       "id": "fingerprint_database",

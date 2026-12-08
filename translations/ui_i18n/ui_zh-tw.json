@@ -575,6 +575,8 @@
   "BKY_ESP32S3CAM_SETUP_TOOLTIP": "連接WiFi並初始化ESP32 S3相機。自動PSRAM偵測和最佳化。JPEG品質: 10-63(越低越好), 亮度/對比度/飽和度: -2到2。",
   "BKY_ESP32S3CAM_LABEL_SETUP": "📷 ESP32-S3 CAM · MJPEG",
   "BKY_ESP32S3CAM_LABEL_WEBRTC": "📡 ESP32-S3 CAM · WebRTC",
+  "BKY_ESP32S3CAM_WEBRTC_GUIDE": "WebRTC 韌體請在 BrixelAI 中安裝",
+  "BKY_ESP32S3CAM_WEBRTC_OPEN": "🔗 開啟 BrixelAI",
   "BKY_ESP32S3CAM_WEBRTC": "📷 開始 S3 攝影機 WebRTC 影像",
   "BKY_ESP32S3CAM_WEBRTC_TOOLTIP": "透過 WebRTC 傳送 ESP32-S3 攝影機影像。比 MJPEG 使用更少的 Wi-Fi，教室裡可以同時使用更多攝影機。上傳後，在攝影機代理程式中按一次 [Connect]，Wi-Fi 和電腦就會儲存到攝影機。不要與相機初始化、UDP 影像傳送積木一起使用。",
   "BKY_ESP32_BT_SETUP": "📱 ESP32 藍牙設定 名稱 %1",
