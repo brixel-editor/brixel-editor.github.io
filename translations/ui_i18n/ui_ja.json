@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "コンピューターとつなぐUSBケーブルの速度です。なくても大丈夫です。このブロックがないときは115200（BrixelAIのWeb Serialカードと同じ）になります。コンピューター側も同じ速度を選んでください。",
   "BKY_LINK_PIN_CONFIG": "📡 ピンシリアル（ほかのボード・装置）TX %1 RX %2 速度 %3",
   "BKY_LINK_PIN_CONFIG_TIP": "2本のピンで、ほかのボードやシリアル装置とやりとりします。TX = 相手のTX線をつないだこのボードのピン、RX = 相手のRX線をつないだピン（TXとRXの交差は自動で行います）。両方の速度を同じにして、GNDもつないでください。",
-  "BKY_LINK_BLE_CONFIG": "🔵 Bluetoothボードコード %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth名を BRX- %1 にする",
   "BKY_LINK_BLE_CONFIG_TIP": "いちばん最初に入れるブロックです。ボードのBluetooth名が「BRX-コード」になります（ESP32系・Pico W）。クラス全員が同時にBluetoothを使うので、友だちと重ならないコード（例 1248）を書いて、BrixelAIのWeb Bluetoothカードやパソコン・スマホのプログラムでその名前を選んでつないでください。空のままだと、メッセージが出てコンパイルが止まります。",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetoothモジュール（HM-10 · JDY-33 · HC-06）TX %1 RX %2 速度 %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "2本のピンにつなぐBluetoothモジュールです（すべてのボード）。TX = モジュールのTXをつないだこのボードのピン、RX = モジュールのRXをつないだピン。モジュールはふつう9600です。HM-10とJDY-33はBrixelAIのWeb Bluetoothカードで、HC-06（クラシック）はスマホアプリだけでつなげます。",

@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "Đây là tốc độ của dây USB nối với máy tính. Không bắt buộc — nếu không có khối này thì là 115200 (giống thẻ Web Serial của BrixelAI). Bên máy tính cũng hãy chọn cùng tốc độ.",
   "BKY_LINK_PIN_CONFIG": "📡 Serial chân (bo mạch · thiết bị khác) TX %1 RX %2 tốc độ %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Trao đổi với bo mạch hoặc thiết bị serial khác qua hai chân. TX = chân của bo mạch này nơi cắm dây TX của bên kia, RX = chân cắm dây RX của bên kia (việc nối chéo TX và RX được làm tự động). Hai bên phải cùng tốc độ và phải nối cả GND.",
-  "BKY_LINK_BLE_CONFIG": "🔵 Mã bo mạch Bluetooth %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 đặt tên Bluetooth là BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Đặt khối này đầu tiên — tên Bluetooth của bo mạch sẽ là «BRX-mã» (dòng ESP32 · Pico W). Cả lớp dùng Bluetooth cùng lúc, nên hãy viết một mã không bạn nào dùng (ví dụ 1248), rồi chọn tên đó trong thẻ Web Bluetooth của BrixelAI hoặc chương trình trên máy tính / điện thoại. Nếu để trống, quá trình biên dịch sẽ dừng kèm một thông báo.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Module Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 tốc độ %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Module Bluetooth cắm vào hai chân (mọi bo mạch). TX = chân của bo mạch này nơi cắm TX của module, RX = chân cắm RX của module. Module thường là 9600. HM-10 và JDY-33 kết nối với thẻ Web Bluetooth của BrixelAI, còn HC-06 (Bluetooth cổ điển) chỉ kết nối với ứng dụng điện thoại.",

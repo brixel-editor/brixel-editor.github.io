@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "这是连接电脑的USB线的速度。可以不放——没有这个积木时是115200（与BrixelAI的Web Serial卡片相同）。电脑那边也要选同样的速度。",
   "BKY_LINK_PIN_CONFIG": "📡 引脚串口（其他开发板·设备）TX %1 RX %2 速度 %3",
   "BKY_LINK_PIN_CONFIG_TIP": "用两个引脚与其他开发板或串口设备互相收发。TX = 对方TX线所接的本开发板引脚，RX = 对方RX线所接的引脚（TX与RX的交叉会自动处理）。两边速度必须相同，GND也要接上。",
-  "BKY_LINK_BLE_CONFIG": "🔵 蓝牙开发板代码 %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 将蓝牙名称设为 BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "请把这个积木放在最前面——开发板的蓝牙名称会变成“BRX-代码”（ESP32系列 · Pico W）。全班同时使用蓝牙，所以请写一个同学没用过的代码（例如 1248），然后在BrixelAI的Web Bluetooth卡片或电脑 / 手机程序里选择这个名称来连接。留空的话，编译会停下并给出提示。",
   "BKY_LINK_BTMOD_CONFIG": "🔵 蓝牙模块（HM-10 · JDY-33 · HC-06）TX %1 RX %2 速度 %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "接在两个引脚上的蓝牙模块（所有开发板）。TX = 模块TX所接的本开发板引脚，RX = 模块RX所接的引脚。模块通常是9600。HM-10和JDY-33可用BrixelAI的Web Bluetooth卡片连接，HC-06（经典蓝牙）只能用手机应用连接。",

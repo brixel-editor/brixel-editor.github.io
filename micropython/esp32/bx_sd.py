@@ -1,6 +1,6 @@
 from bx import spi,running_time
 import bx
-_P=(15,14,13,16)
+_P=bx.dp('sd')
 _ok=False
 _at=None
 _cs=None
@@ -94,6 +94,7 @@ def _init():
    break
  else:
   return False
+ _cmd(59,0,0x91)
  v2=_cmd(8,0x1AA,0x87)==1
  if v2:
   for _ in range(4):

@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "De snelheid van de USB-kabel naar de computer. Optioneel — zonder dit blok is het 115200 (hetzelfde als de Web Serial-kaart van BrixelAI). Kies op de computer dezelfde snelheid.",
   "BKY_LINK_PIN_CONFIG": "📡 pin-serieel (ander bord · apparaat) TX %1 RX %2 snelheid %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Praat met een ander bord of een serieel apparaat via twee pinnen. TX = de pin van dit bord waar de TX-draad van de andere kant in zit, RX = de pin waar zijn RX-draad in zit (TX naar RX kruist het blok voor je). Beide kanten moeten dezelfde snelheid gebruiken. De GND's moeten verbonden zijn.",
-  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth-bordcode %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth-naam instellen op BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Zet dit blok als eerste — de Bluetooth-naam van het bord wordt «BRX-code» (ESP32-borden · Pico W). De hele klas gebruikt tegelijk Bluetooth, dus schrijf een code die geen klasgenoot gebruikt (bijv. 1248) en kies die naam dan in de Web Bluetooth-kaart van BrixelAI of in je pc- / telefoonprogramma. Blijft het leeg, dan stopt het compileren met een melding.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth-module (HM-10 · JDY-33 · HC-06) TX %1 RX %2 snelheid %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Een Bluetooth-module op twee pinnen (alle borden). TX = de pin van dit bord waar de TX van de module in zit, RX = de pin waar zijn RX in zit. De meeste modules gebruiken 9600. HM-10 en JDY-33 verbinden met de Web Bluetooth-kaart van BrixelAI; HC-06 (klassieke Bluetooth) alleen met telefoon-apps.",

@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-08 · 웹 에디터 1.4.41). categories = 도구 상자에 보이는 블록(357) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
-  "generated_at": "2026-12-08",
-  "editor_version": "1.4.41",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-10 · 웹 에디터 1.5.0). categories = 도구 상자에 보이는 블록(357) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "generated_at": "2026-12-10",
+  "editor_version": "1.5.0",
   "boards": [
     "uno",
     "nano",
@@ -444,7 +444,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done__41_2y_mhyV__J2_M__N = false;\n    static NonBlockTimer __timeout__41_2y_mhyV__J2_M__N;\n    if (!__timeout_done__41_2y_mhyV__J2_M__N && __timeout__41_2y_mhyV__J2_M__N.check(3000)) {\n      __timeout_done__41_2y_mhyV__J2_M__N = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_Yut__lqukoN2D_peM9_o = false;\n    static NonBlockTimer __timeout_Yut__lqukoN2D_peM9_o;\n    if (!__timeout_done_Yut__lqukoN2D_peM9_o && __timeout_Yut__lqukoN2D_peM9_o.check(3000)) {\n      __timeout_done_Yut__lqukoN2D_peM9_o = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -2406,7 +2406,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_PRU_Tqj____bbZlsQoIl;\n  if (__mavg_PRU_Tqj____bbZlsQoIl.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_hj_0pwahi1SzTY6___HZ;\n  if (__mavg_hj_0pwahi1SzTY6___HZ.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -5322,7 +5322,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 8, 22, 47, 58);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 10, 2, 18, 34);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -9467,15 +9467,9 @@
             "uno",
             "nano",
             "mega",
-            "esp32",
-            "esp32cam",
             "esp32s2",
-            "esp32c3",
-            "esp32s3",
             "pico",
-            "picow",
-            "pico2",
-            "pico2w"
+            "pico2"
           ],
           "xmlExample": "<block type=\"bx_link_btmod_config\"><field name=\"BAUD\">9600</field><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
@@ -9964,8 +9958,8 @@
         },
         {
           "id": "bx_link_ble_config",
-          "label_ko": "🔵 블루투스 보드 코드 %1",
-          "label_en": "🔵 Bluetooth board code %1",
+          "label_ko": "🔵 블루투스 이름 BRX- %1 로 설정",
+          "label_en": "🔵 set Bluetooth name to BRX- %1",
           "description": "가장 먼저 넣는 블록 — 보드의 블루투스 이름이 «BRX-보드코드»가 돼요(ESP32 계열 · 피코 W). 한 학급이 함께 쓰니 친구와 겹치지 않는 코드(예 1248)를 적고, 브릭셀AI «웹 블루투스» 카드나 PC·폰 프로그램에서 그 이름을 골라 연결하세요. 비워 두면 컴파일이 안내와 함께 멈춰요.",
           "description_en": "Put this block first — the board's Bluetooth name becomes «BRX-code» (ESP32 boards · Pico W). The whole class uses Bluetooth at once, so write a code no classmate uses (e.g. 1248), then pick that name in BrixelAI's Web Bluetooth card or your PC / phone program. Left empty, the compile stops with a message.",
           "inputs": [
@@ -9985,9 +9979,9 @@
           ],
           "xmlExample": "<block type=\"bx_link_ble_config\"><value name=\"NAME\"><shadow type=\"text\"><field name=\"TEXT\"/></shadow></value></block>",
           "codeBoard": "esp32",
-          "codePattern": "#include <BrixelLink.h>\n#include <BrixelLinkBLE.h>\nBrxLinkBLE bleLink;   // 보드 안 블루투스(Nordic UART) — 이름 = BRX-보드코드\n#error \"Bluetooth: write your board code (different from classmates, e.g. 1248) - 블루투스: 보드 코드를 적어 주세요(친구와 겹치지 않게 · 예 1248)\"\n  bleLink.setName(String(\"\"));   // 블루투스 이름\n  brxCommLoop();   // 통신 장치: 새 바퀴 + 들어온 신호 받아 두기(BrixelComm)",
+          "codePattern": "#include <BrixelLink.h>\n#include <BrixelLinkBLE.h>\nBrxLinkBLE bleLink;   // 보드 안 블루투스(Nordic UART) — 이름 = BRX-보드코드\n#error \"Bluetooth: write the name after BRX- (different from classmates, e.g. 1248) - 블루투스: BRX- 뒤에 이름을 적어 주세요(친구와 겹치지 않게 · 예 1248)\"\n  bleLink.setName(String(\"\"));   // 블루투스 이름\n  brxCommLoop();   // 통신 장치: 새 바퀴 + 들어온 신호 받아 두기(BrixelComm)",
           "errorAlone": [
-            "#error \"Bluetooth: write your board code (different from classmates, e.g. 1248) - 블루투스: 보드 코드를 적어 주세요(친구와 겹치지 않게 · 예 1248)\""
+            "#error \"Bluetooth: write the name after BRX- (different from classmates, e.g. 1248) - 블루투스: BRX- 뒤에 이름을 적어 주세요(친구와 겹치지 않게 · 예 1248)\""
           ]
         }
       ]
@@ -10568,7 +10562,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_vNvEmRbEDgOa1 = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_vNvEmRbEDgOa1 == 0) {\n    }\n    _mbitEv_vNvEmRbEDgOa1 = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_TmtzA1GgvaznEJwW = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_TmtzA1GgvaznEJwW == 0) {\n    }\n    _mbitEv_TmtzA1GgvaznEJwW = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10614,7 +10608,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_9pi5V61ljsN66YIq = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_9pi5V61ljsN66YIq == 0) {\n    }\n    _mbitEv_9pi5V61ljsN66YIq = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_kSBR8a3E6kkz = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_kSBR8a3E6kkz == 0) {\n    }\n    _mbitEv_kSBR8a3E6kkz = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10690,7 +10684,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_PcwIn10ckirj = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_PcwIn10ckirj == 0) {\n    }\n    _mbitEv_PcwIn10ckirj = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_QYvAUbwD1O4oC32b = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_QYvAUbwD1O4oC32b == 0) {\n    }\n    _mbitEv_QYvAUbwD1O4oC32b = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10765,7 +10759,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_zw1DoP0nPBrPyXMK = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_zw1DoP0nPBrPyXMK == 0xFFFFFFFFUL) _mbitCnt_zw1DoP0nPBrPyXMK = _c;\n    if (_c != _mbitCnt_zw1DoP0nPBrPyXMK) {\n      _mbitCnt_zw1DoP0nPBrPyXMK = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_LmE3LjNflT5jBzBd = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_LmE3LjNflT5jBzBd == 0xFFFFFFFFUL) _mbitCnt_LmE3LjNflT5jBzBd = _c;\n    if (_c != _mbitCnt_LmE3LjNflT5jBzBd) {\n      _mbitCnt_LmE3LjNflT5jBzBd = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -10861,7 +10855,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_lpSEXXFH = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_lpSEXXFH == 0xFFFFFFFFUL) _mbitCnt_lpSEXXFH = _c;\n    if (_c != _mbitCnt_lpSEXXFH) {\n      _mbitCnt_lpSEXXFH = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_H9dx73b36bwsU8np = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_H9dx73b36bwsU8np == 0xFFFFFFFFUL) _mbitCnt_H9dx73b36bwsU8np = _c;\n    if (_c != _mbitCnt_H9dx73b36bwsU8np) {\n      _mbitCnt_H9dx73b36bwsU8np = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",

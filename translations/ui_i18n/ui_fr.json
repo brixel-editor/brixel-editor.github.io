@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "C'est la vitesse du câble USB vers l'ordinateur. Facultatif : sans ce bloc, c'est 115200 (comme la carte Web Serial de BrixelAI). Choisis la même vitesse côté ordinateur.",
   "BKY_LINK_PIN_CONFIG": "📡 série sur broches (autre carte · appareil) TX %1 RX %2 vitesse %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Échange avec une autre carte ou un appareil série par deux broches. TX = la broche de cette carte où est branché le fil TX de l'autre côté, RX = la broche où est branché son fil RX (le croisement TX↔RX est fait pour toi). Les deux côtés doivent avoir la même vitesse et il faut relier les GND.",
-  "BKY_LINK_BLE_CONFIG": "🔵 code de carte Bluetooth %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 régler le nom Bluetooth sur BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Place ce bloc en premier : le nom Bluetooth de la carte devient «BRX-code» (cartes ESP32 · Pico W). Toute la classe utilise le Bluetooth en même temps, alors écris un code qu'aucun camarade n'utilise (par exemple 1248), puis choisis ce nom dans la carte Web Bluetooth de BrixelAI ou dans ton programme PC / téléphone. S'il est vide, la compilation s'arrête avec un message.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 module Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 vitesse %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Un module Bluetooth branché sur deux broches (toutes les cartes). TX = la broche de cette carte où est branché le TX du module, RX = la broche où est branché son RX. La plupart des modules utilisent 9600. HM-10 et JDY-33 se connectent à la carte Web Bluetooth de BrixelAI ; HC-06 (Bluetooth classique) seulement aux applis de téléphone.",

@@ -1,0 +1,413 @@
+{
+ "generated": "2026-12-09T17:17:45.465Z",
+ "board": "pico",
+ "files": {
+  "bx.py": {
+   "size": 4854,
+   "hash": "9f932103",
+   "deps": []
+  },
+  "bx_analog.py": {
+   "size": 2886,
+   "hash": "70418787",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_apds9960.py": {
+   "size": 1311,
+   "hash": "f97438e2",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_apds_gesture.py": {
+   "size": 2550,
+   "hash": "2e49b9a6",
+   "deps": [
+    "bx.py",
+    "bx_apds9960.py"
+   ]
+  },
+  "bx_bh1750.py": {
+   "size": 388,
+   "hash": "7f45920e",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_ble.py": {
+   "size": 2676,
+   "hash": "1c052994",
+   "deps": [
+    "bx_bt.py"
+   ]
+  },
+  "bx_bmp280.py": {
+   "size": 2490,
+   "hash": "8f4a4da7",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_bt.py": {
+   "size": 2069,
+   "hash": "61c4e791",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_buzzer.py": {
+   "size": 1000,
+   "hash": "89689cd7",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_ccs811.py": {
+   "size": 1405,
+   "hash": "3bd35ec2",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_co2.py": {
+   "size": 1032,
+   "hash": "5bdc5fd4",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_dht.py": {
+   "size": 1249,
+   "hash": "7911eea4",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_dust.py": {
+   "size": 1166,
+   "hash": "c48094f5",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_file.py": {
+   "size": 879,
+   "hash": "ebcaa38f",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_filter.py": {
+   "size": 732,
+   "hash": "d0c72774",
+   "deps": []
+  },
+  "bx_finger.py": {
+   "size": 1914,
+   "hash": "c5b0f1f0",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_fnd.py": {
+   "size": 2771,
+   "hash": "7bbc9006",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_gps.py": {
+   "size": 3089,
+   "hash": "834f8773",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_hfont.bin": {
+   "size": 7365,
+   "hash": "2f872688",
+   "deps": []
+  },
+  "bx_husky.py": {
+   "size": 3690,
+   "hash": "a07949dd",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_hx711.py": {
+   "size": 1303,
+   "hash": "1f8a4de9",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_io.py": {
+   "size": 2386,
+   "hash": "ed0ac8da",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_lcd.py": {
+   "size": 2196,
+   "hash": "f5cbab29",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_matrix.py": {
+   "size": 6696,
+   "hash": "048a23a9",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_max30102.py": {
+   "size": 3271,
+   "hash": "6b905f74",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_mlx90614.py": {
+   "size": 434,
+   "hash": "b29fcb93",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_motor.py": {
+   "size": 1465,
+   "hash": "fb2d1004",
+   "deps": [
+    "bx.py",
+    "bx_pca9685.py"
+   ]
+  },
+  "bx_mp3.py": {
+   "size": 816,
+   "hash": "5997f68a",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_mpu6050.py": {
+   "size": 2329,
+   "hash": "6a13f55b",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_neo.py": {
+   "size": 3087,
+   "hash": "43ddb265",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_oled.py": {
+   "size": 7682,
+   "hash": "707e3577",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_oledhan.py": {
+   "size": 4715,
+   "hash": "f3f9c00e",
+   "deps": [
+    "bx.py",
+    "bx_hfont.bin"
+   ]
+  },
+  "bx_pca9685.py": {
+   "size": 1094,
+   "hash": "9c87b67c",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_rotary.py": {
+   "size": 931,
+   "hash": "e79f7af2",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_rtc.py": {
+   "size": 2258,
+   "hash": "e5f14cf0",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sd.py": {
+   "size": 8040,
+   "hash": "fd001cf3",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sense.py": {
+   "size": 2638,
+   "hash": "12b41e93",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_servo.py": {
+   "size": 1874,
+   "hash": "2a3f9eb0",
+   "deps": [
+    "bx.py",
+    "bx_pca9685.py"
+   ]
+  },
+  "bx_sgp30.py": {
+   "size": 1519,
+   "hash": "4194ecb9",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_sht31.py": {
+   "size": 962,
+   "hash": "cb3bcd1a",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sonar.py": {
+   "size": 813,
+   "hash": "d13707ca",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_stepper.py": {
+   "size": 2831,
+   "hash": "24605d54",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_store.py": {
+   "size": 936,
+   "hash": "7ce58799",
+   "deps": []
+  },
+  "bx_tcs34725.py": {
+   "size": 2457,
+   "hash": "3f617c6d",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_uart.py": {
+   "size": 1174,
+   "hash": "ab8bb069",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_uwsonar.py": {
+   "size": 871,
+   "hash": "a1273956",
+   "deps": [
+    "bx.py",
+    "bx_uart.py"
+   ]
+  },
+  "bx_vl53l0x.py": {
+   "size": 1492,
+   "hash": "1869b274",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_water.py": {
+   "size": 2572,
+   "hash": "e04f016d",
+   "deps": [
+    "bx.py",
+    "bx_store.py"
+   ]
+  },
+  "bx_watertemp.py": {
+   "size": 934,
+   "hash": "26adfc0f",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_weight.py": {
+   "size": 441,
+   "hash": "e22bb396",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_wifi.py": {
+   "size": 4965,
+   "hash": "ba29bc21",
+   "deps": [
+    "bx_bt.py"
+   ]
+  },
+  "bx_ws.py": {
+   "size": 3549,
+   "hash": "c5b0469d",
+   "deps": [
+    "bx_bt.py",
+    "bx_wifi.py"
+   ]
+  }
+ },
+ "firmware": {
+  "name": "RPI_PICO-20260824-v1.29.0.uf2",
+  "version": "1.29.0",
+  "size": 680960,
+  "hash": "36ad840c"
+ },
+ "firmwares": {
+  "pico": {
+   "name": "RPI_PICO-20260824-v1.29.0.uf2",
+   "version": "1.29.0",
+   "size": 680960,
+   "hash": "36ad840c"
+  },
+  "picow": {
+   "name": "RPI_PICO_W-20260824-v1.29.0.uf2",
+   "version": "1.29.0",
+   "size": 1811456,
+   "hash": "14095913"
+  },
+  "pico2": {
+   "name": "RPI_PICO2-20260824-v1.29.0.uf2",
+   "version": "1.29.0",
+   "size": 661504,
+   "hash": "424abcc3"
+  },
+  "pico2w": {
+   "name": "RPI_PICO2_W-20260824-v1.29.0.uf2",
+   "version": "1.29.0",
+   "size": 1774080,
+   "hash": "02630654"
+  }
+ }
+}

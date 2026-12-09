@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "Kompyuterga ulanadigan USB kabelining tezligi. Ixtiyoriy — bu blok bo'lmasa 115200 bo'ladi (BrixelAI'ning Web Serial kartasi bilan bir xil). Kompyuterda ham shu tezlikni tanlang.",
   "BKY_LINK_PIN_CONFIG": "📡 pin serial (boshqa plata · qurilma) TX %1 RX %2 tezlik %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Ikkita pin orqali boshqa plata yoki serial qurilma bilan gaplashadi. TX = narigi tomonning TX simi ulangan shu plataning pini, RX = uning RX simi ulangan pin (TX va RX o'zi chalkashtiriladi). Ikkala tomonning tezligi bir xil bo'lishi kerak. Yer (GND) ulangan bo'lishi kerak.",
-  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth plata kodi %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth nomini BRX- %1 qilib qo'yish",
   "BKY_LINK_BLE_CONFIG_TIP": "Bu blokni birinchi qo'ying — plataning Bluetooth nomi «BRX-kod» bo'ladi (ESP32 platalari · Pico W). Butun sinf bir vaqtda Bluetooth ishlatadi, shuning uchun do'stlaringiz ishlatmaydigan kod yozing (masalan 1248), so'ng shu nomni BrixelAI'ning Web Bluetooth kartasida yoki kompyuter / telefon dasturida tanlang. Bo'sh qoldirilsa, kompilyatsiya xabar bilan to'xtaydi.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth moduli (HM-10 · JDY-33 · HC-06) TX %1 RX %2 tezlik %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Ikkita pinga ulanadigan Bluetooth moduli (barcha platalar). TX = modulning TX i ulangan plata pini, RX = modulning RX i ulangan pin. Modullar odatda 9600. HM-10 va JDY-33 BrixelAI'ning Web Bluetooth kartasiga ulanadi; HC-06 (klassik Bluetooth) faqat telefon ilovalariga.",

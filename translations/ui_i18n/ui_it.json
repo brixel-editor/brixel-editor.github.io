@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "È la velocità del cavo USB verso il computer. Facoltativo: senza questo blocco è 115200 (come la scheda Web Serial di BrixelAI). Scegli la stessa velocità sul computer.",
   "BKY_LINK_PIN_CONFIG": "📡 seriale su pin (altra scheda · dispositivo) TX %1 RX %2 velocità %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Comunica con un'altra scheda o un dispositivo seriale tramite due pin. TX = il pin di questa scheda a cui è collegato il filo TX dell'altro lato, RX = il pin a cui è collegato il suo filo RX (l'incrocio TX↔RX lo fa da solo). I due lati devono avere la stessa velocità e i GND vanno collegati.",
-  "BKY_LINK_BLE_CONFIG": "🔵 codice scheda Bluetooth %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 imposta il nome Bluetooth BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Metti questo blocco per primo: il nome Bluetooth della scheda diventa «BRX-codice» (schede ESP32 · Pico W). Tutta la classe usa il Bluetooth insieme, quindi scrivi un codice che nessun compagno usa (ad esempio 1248), poi scegli quel nome nella scheda Web Bluetooth di BrixelAI o nel tuo programma per PC / telefono. Se resta vuoto, la compilazione si ferma con un messaggio.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 modulo Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 velocità %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Un modulo Bluetooth collegato a due pin (tutte le schede). TX = il pin di questa scheda a cui è collegato il TX del modulo, RX = il pin a cui è collegato il suo RX. La maggior parte dei moduli usa 9600. HM-10 e JDY-33 si collegano alla scheda Web Bluetooth di BrixelAI; HC-06 (Bluetooth classico) solo alle app del telefono.",

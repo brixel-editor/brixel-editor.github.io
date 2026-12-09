@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "Kecepatan kabel USB ke komputer. Boleh tidak dipakai — tanpa blok ini kecepatannya 115200 (sama seperti kartu Web Serial BrixelAI). Pilih kecepatan yang sama di komputer.",
   "BKY_LINK_PIN_CONFIG": "📡 serial pin (papan lain · perangkat) TX %1 RX %2 kecepatan %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Berkomunikasi dengan papan lain atau perangkat serial lewat dua pin. TX = pin papan ini tempat kabel TX pihak lain dicolokkan, RX = pin tempat kabel RX-nya dicolokkan (TX dan RX disilang otomatis). Kecepatan kedua sisi harus sama. Ground (GND) harus tersambung.",
-  "BKY_LINK_BLE_CONFIG": "🔵 kode papan Bluetooth %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 atur nama Bluetooth ke BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Taruh blok ini paling awal — nama Bluetooth papan menjadi «BRX-kode» (papan ESP32 · Pico W). Satu kelas memakai Bluetooth bersamaan, jadi tulis kode yang tidak dipakai teman (misalnya 1248), lalu pilih nama itu di kartu Web Bluetooth BrixelAI atau di program PC / ponselmu. Jika dikosongkan, kompilasi berhenti dengan pesan.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 modul Bluetooth (HM-10 · JDY-33 · HC-06) TX %1 RX %2 kecepatan %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Modul Bluetooth yang dicolok ke dua pin (semua papan). TX = pin papan tempat TX modul dicolokkan, RX = pin tempat RX modul dicolokkan. Kebanyakan modul 9600. HM-10 dan JDY-33 tersambung ke kartu Web Bluetooth BrixelAI; HC-06 (Bluetooth klasik) hanya ke aplikasi ponsel.",

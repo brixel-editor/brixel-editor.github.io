@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-09T11:11:39.169Z",
+ "generated": "2026-12-09T17:17:44.641Z",
  "board": "esp32",
  "files": {
   "bx.py": {
-   "size": 5436,
-   "hash": "0dbea603",
+   "size": 5515,
+   "hash": "08339524",
    "deps": []
   },
   "bx_analog.py": {
@@ -35,6 +35,13 @@
    "hash": "7f45920e",
    "deps": [
     "bx.py"
+   ]
+  },
+  "bx_ble.py": {
+   "size": 2676,
+   "hash": "1c052994",
+   "deps": [
+    "bx_bt.py"
    ]
   },
   "bx_bmp280.py": {
@@ -247,8 +254,8 @@
    ]
   },
   "bx_sd.py": {
-   "size": 8025,
-   "hash": "a7bdcdd8",
+   "size": 8040,
+   "hash": "fd001cf3",
    "deps": [
     "bx.py"
    ]
@@ -353,6 +360,21 @@
    "hash": "e22bb396",
    "deps": [
     "bx.py"
+   ]
+  },
+  "bx_wifi.py": {
+   "size": 4965,
+   "hash": "ba29bc21",
+   "deps": [
+    "bx_bt.py"
+   ]
+  },
+  "bx_ws.py": {
+   "size": 3549,
+   "hash": "c5b0469d",
+   "deps": [
+    "bx_bt.py",
+    "bx_wifi.py"
    ]
   }
  },

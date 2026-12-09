@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "Ang bilis ng USB cable papunta sa computer. Opsyonal — kapag walang block na ito, 115200 (kapareho ng Web Serial card ng BrixelAI). Piliin ang parehong bilis sa computer.",
   "BKY_LINK_PIN_CONFIG": "📡 pin serial (ibang board · device) TX %1 RX %2 bilis %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Makipag-usap sa ibang board o serial device gamit ang dalawang pin. TX = ang pin ng board na ito kung saan isinasaksak ang TX wire ng kabila, RX = ang pin kung saan isinasaksak ang RX wire nito (kusang pinagkrus ang TX at RX). Dapat pareho ang bilis ng dalawang panig. Dapat nakakonekta ang ground (GND).",
-  "BKY_LINK_BLE_CONFIG": "🔵 code ng board sa Bluetooth %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 itakda ang pangalan ng Bluetooth sa BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Ilagay muna ang block na ito — ang pangalan ng Bluetooth ng board ay magiging «BRX-code» (ESP32 boards · Pico W). Sabay-sabay na gumagamit ng Bluetooth ang buong klase, kaya sumulat ng code na hindi ginagamit ng kaklase mo (hal. 1248), saka piliin ang pangalang iyon sa Web Bluetooth card ng BrixelAI o sa PC / phone program mo. Kapag walang laman, titigil ang compile na may mensahe.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth module (HM-10 · JDY-33 · HC-06) TX %1 RX %2 bilis %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "Bluetooth module na isinasaksak sa dalawang pin (lahat ng board). TX = ang pin ng board kung saan nakasaksak ang TX ng module, RX = ang pin kung saan nakasaksak ang RX nito. Karamihan ng module ay 9600. Ang HM-10 at JDY-33 ay kumokonekta sa Web Bluetooth card ng BrixelAI; ang HC-06 (classic Bluetooth) ay sa phone app lang.",

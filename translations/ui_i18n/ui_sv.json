@@ -394,7 +394,7 @@
   "BKY_LINK_USB_CONFIG_TIP": "Hastigheten på USB-kabeln till datorn. Valfritt — utan det här blocket är den 115200 (samma som BrixelAI:s Web Serial-kort). Välj samma hastighet på datorn.",
   "BKY_LINK_PIN_CONFIG": "📡 pinserie (annat kort · enhet) TX %1 RX %2 hastighet %3",
   "BKY_LINK_PIN_CONFIG_TIP": "Pratar med ett annat kort eller en serieenhet via två pins. TX = pinnen på det här kortet där motpartens TX-kabel sitter, RX = pinnen där dess RX-kabel sitter (TX till RX korsas åt dig). Båda sidorna måste ha samma hastighet. GND måste vara kopplade.",
-  "BKY_LINK_BLE_CONFIG": "🔵 Bluetooth-kortkod %1",
+  "BKY_LINK_BLE_CONFIG": "🔵 sätt Bluetooth-namnet till BRX- %1",
   "BKY_LINK_BLE_CONFIG_TIP": "Lägg det här blocket först — kortets Bluetooth-namn blir «BRX-kod» (ESP32-kort · Pico W). Hela klassen använder Bluetooth samtidigt, så skriv en kod som ingen klasskamrat använder (t.ex. 1248) och välj sedan det namnet i BrixelAI:s Web Bluetooth-kort eller i ditt dator- / mobilprogram. Lämnas det tomt stoppar kompileringen med ett meddelande.",
   "BKY_LINK_BTMOD_CONFIG": "🔵 Bluetooth-modul (HM-10 · JDY-33 · HC-06) TX %1 RX %2 hastighet %3",
   "BKY_LINK_BTMOD_CONFIG_TIP": "En Bluetooth-modul på två pins (alla kort). TX = pinnen på det här kortet där modulens TX sitter, RX = pinnen där dess RX sitter. De flesta moduler använder 9600. HM-10 och JDY-33 ansluter till BrixelAI:s Web Bluetooth-kort; HC-06 (klassisk Bluetooth) bara till mobilappar.",
