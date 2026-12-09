@@ -3237,5 +3237,8 @@
   "py_fw_fail": "韌體安裝失敗",
   "py_fw_nousb": "這個瀏覽器不能直接安裝 — 會下載 hex 檔案。請在檔案總管中把它拖到 MICROBIT 磁碟機上。",
   "py_fw_missing": "開發板上的 MicroPython 沒有回應 — 如果這是新的 micro:bit,請按程式碼區上方的«安裝韌體»。",
-  "ws_microbitReplug": "拔下 USB 線，重新插上後再試一次。"
+  "ws_microbitReplug": "拔下 USB 線，重新插上後再試一次。",
+  "py_connected_esp32": "已連線到 ESP32。",
+  "py_no_repl_esp32": "開發板沒有回應。請檢查 ESP32 是否已安裝 MicroPython 韌體。",
+  "py_fw_missing_esp32": "開發板上的 MicroPython 沒有回應 — 如果這是新的 ESP32,請按程式碼區上方的«安裝韌體»。"
 }

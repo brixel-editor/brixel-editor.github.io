@@ -3237,5 +3237,8 @@
   "py_fw_fail": "固件安装失败",
   "py_fw_nousb": "这个浏览器不能直接安装 — 会下载 hex 文件。请在文件资源管理器中把它拖到 MICROBIT 驱动器上。",
   "py_fw_missing": "开发板上的 MicroPython 没有响应 — 如果这是新的 micro:bit,请点击代码区上方的«安装固件»。",
-  "ws_microbitReplug": "拔下 USB 线，重新插上后再试一次。"
+  "ws_microbitReplug": "拔下 USB 线，重新插上后再试一次。",
+  "py_connected_esp32": "已连接到 ESP32。",
+  "py_no_repl_esp32": "开发板没有响应。请检查 ESP32 是否已安装 MicroPython 固件。",
+  "py_fw_missing_esp32": "开发板上的 MicroPython 没有响应 — 如果这是新的 ESP32,请点击代码区上方的«安装固件»。"
 }

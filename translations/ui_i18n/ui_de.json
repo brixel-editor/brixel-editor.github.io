@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Die Firmware konnte nicht installiert werden",
   "py_fw_nousb": "Dieser Browser kann nicht direkt installieren — die hex-Datei wird heruntergeladen. Zieh sie im Explorer auf das Laufwerk MICROBIT.",
   "py_fw_missing": "MicroPython antwortet auf dem Board nicht — wenn dieser micro:bit neu ist, drücke über dem Codebereich «Firmware installieren».",
-  "ws_microbitReplug": "Zieh das USB-Kabel ab, steck es wieder ein und versuch es noch einmal."
+  "ws_microbitReplug": "Zieh das USB-Kabel ab, steck es wieder ein und versuch es noch einmal.",
+  "py_connected_esp32": "Mit dem ESP32 verbunden.",
+  "py_no_repl_esp32": "Das Board antwortet nicht. Prüfe, ob die MicroPython-Firmware auf dem ESP32 installiert ist.",
+  "py_fw_missing_esp32": "MicroPython antwortet auf dem Board nicht — wenn dieser ESP32 neu ist, drücke über dem Codebereich «Firmware installieren»."
 }

@@ -3237,5 +3237,8 @@
   "py_fw_fail": "ファームウェアをインストールできませんでした",
   "py_fw_nousb": "このブラウザでは直接インストールできません — hex ファイルをダウンロードします。エクスプローラーで MICROBIT ドライブにドラッグしてください。",
   "py_fw_missing": "ボードで MicroPython が応答しません — 新しい micro:bit なら、コード欄の上の「ファームウェアをインストール」を押してください。",
-  "ws_microbitReplug": "USB ケーブルを抜いて差し直し、もう一度試してください。"
+  "ws_microbitReplug": "USB ケーブルを抜いて差し直し、もう一度試してください。",
+  "py_connected_esp32": "ESP32 に接続しました。",
+  "py_no_repl_esp32": "ボードが応答しません。ESP32 に MicroPython ファームウェアが入っているか確認してください。",
+  "py_fw_missing_esp32": "ボードで MicroPython が応答しません — 新しい ESP32 なら、コード欄の上の「ファームウェアをインストール」を押してください。"
 }

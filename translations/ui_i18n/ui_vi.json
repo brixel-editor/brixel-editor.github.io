@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Không cài được firmware",
   "py_fw_nousb": "Trình duyệt này không cài trực tiếp được — tệp hex sẽ được tải xuống. Hãy kéo nó vào ổ MICROBIT trong File Explorer.",
   "py_fw_missing": "MicroPython trên bo mạch không phản hồi — nếu micro:bit này mới, hãy bấm «Cài firmware» phía trên khung mã.",
-  "ws_microbitReplug": "Rút cáp USB ra, cắm lại rồi thử lại."
+  "ws_microbitReplug": "Rút cáp USB ra, cắm lại rồi thử lại.",
+  "py_connected_esp32": "Đã kết nối với ESP32.",
+  "py_no_repl_esp32": "Bo mạch không phản hồi. Hãy kiểm tra ESP32 đã cài phần mềm MicroPython chưa.",
+  "py_fw_missing_esp32": "MicroPython trên bo mạch không phản hồi — nếu ESP32 này mới, hãy bấm «Cài firmware» phía trên khung mã."
 }

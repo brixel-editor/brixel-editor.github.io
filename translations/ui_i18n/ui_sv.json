@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Det gick inte att installera firmwaren",
   "py_fw_nousb": "Den här webbläsaren kan inte installera direkt — hex-filen laddas ned. Dra den till enheten MICROBIT i Filutforskaren.",
   "py_fw_missing": "MicroPython svarar inte på kortet — om den här micro:bit är ny, tryck på «Installera firmware» ovanför kodytan.",
-  "ws_microbitReplug": "Dra ur USB-kabeln, sätt i den igen och försök en gång till."
+  "ws_microbitReplug": "Dra ur USB-kabeln, sätt i den igen och försök en gång till.",
+  "py_connected_esp32": "Ansluten till ESP32.",
+  "py_no_repl_esp32": "Kortet svarar inte. Kontrollera att MicroPython-firmware finns på ESP32.",
+  "py_fw_missing_esp32": "MicroPython svarar inte på kortet — om den här ESP32 är ny, tryck på «Installera firmware» ovanför kodytan."
 }

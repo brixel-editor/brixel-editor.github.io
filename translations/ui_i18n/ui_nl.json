@@ -3237,5 +3237,8 @@
   "py_fw_fail": "De firmware kon niet worden geïnstalleerd",
   "py_fw_nousb": "Deze browser kan het niet direct installeren — het hex-bestand wordt gedownload. Sleep het in de Verkenner naar het station MICROBIT.",
   "py_fw_missing": "MicroPython reageert niet op het bord — als deze micro:bit nieuw is, druk dan boven het codegebied op «Firmware installeren».",
-  "ws_microbitReplug": "Haal de USB-kabel eruit, steek hem er weer in en probeer het opnieuw."
+  "ws_microbitReplug": "Haal de USB-kabel eruit, steek hem er weer in en probeer het opnieuw.",
+  "py_connected_esp32": "Verbonden met de ESP32.",
+  "py_no_repl_esp32": "Het bord reageert niet. Controleer of de MicroPython-firmware op de ESP32 staat.",
+  "py_fw_missing_esp32": "MicroPython reageert niet op het bord — als deze ESP32 nieuw is, druk dan boven het codegebied op «Firmware installeren»."
 }

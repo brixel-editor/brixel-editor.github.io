@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Não foi possível instalar o firmware",
   "py_fw_nousb": "Este navegador não consegue instalar direto — o arquivo hex será baixado. Arraste-o para a unidade MICROBIT no Explorador de Arquivos.",
   "py_fw_missing": "O MicroPython não está respondendo na placa — se este micro:bit é novo, aperte «Instalar firmware» acima da área do código.",
-  "ws_microbitReplug": "Desligue o cabo USB, ligue-o novamente e tente outra vez."
+  "ws_microbitReplug": "Desligue o cabo USB, ligue-o novamente e tente outra vez.",
+  "py_connected_esp32": "Conectado ao ESP32.",
+  "py_no_repl_esp32": "A placa não responde. Verifique se o firmware MicroPython está instalado no ESP32.",
+  "py_fw_missing_esp32": "O MicroPython não está respondendo na placa — se este ESP32 é novo, aperte «Instalar firmware» acima da área do código."
 }

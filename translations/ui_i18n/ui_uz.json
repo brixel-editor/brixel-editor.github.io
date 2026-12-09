@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Firmware o'rnatib bo'lmadi",
   "py_fw_nousb": "Bu brauzer uni to'g'ridan-to'g'ri o'rnata olmaydi — hex fayl yuklab olinadi. Uni File Explorer'da MICROBIT diskiga sudrab tashlang.",
   "py_fw_missing": "Platadagi MicroPython javob bermayapti — agar bu micro:bit yangi bo'lsa, kod maydoni ustidagi «Firmware o'rnat» tugmasini bosing.",
-  "ws_microbitReplug": "USB kabelni uzib, qayta ulang va yana urinib ko'ring."
+  "ws_microbitReplug": "USB kabelni uzib, qayta ulang va yana urinib ko'ring.",
+  "py_connected_esp32": "ESP32 ga ulandi.",
+  "py_no_repl_esp32": "Plata javob bermayapti. ESP32 da MicroPython proshivkasi o'rnatilganini tekshiring.",
+  "py_fw_missing_esp32": "Platadagi MicroPython javob bermayapti — agar bu ESP32 yangi bo'lsa, kod maydoni ustidagi «Firmware o'rnat» tugmasini bosing."
 }

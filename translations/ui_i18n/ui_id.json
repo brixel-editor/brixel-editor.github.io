@@ -3237,5 +3237,8 @@
   "py_fw_fail": "Firmware tidak bisa dipasang",
   "py_fw_nousb": "Browser ini tidak bisa memasangnya langsung — file hex akan diunduh. Seret ke drive MICROBIT di File Explorer.",
   "py_fw_missing": "MicroPython tidak menjawab di board — jika micro:bit ini baru, tekan «Pasang firmware» di atas area kode.",
-  "ws_microbitReplug": "Cabut kabel USB, colokkan lagi, lalu coba sekali lagi."
+  "ws_microbitReplug": "Cabut kabel USB, colokkan lagi, lalu coba sekali lagi.",
+  "py_connected_esp32": "Terhubung ke ESP32.",
+  "py_no_repl_esp32": "Board tidak merespons. Periksa apakah firmware MicroPython sudah terpasang di ESP32.",
+  "py_fw_missing_esp32": "MicroPython tidak menjawab di board — jika ESP32 ini baru, tekan «Pasang firmware» di atas area kode."
 }
