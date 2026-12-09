@@ -2,13 +2,13 @@ import utime
 import onewire,ds18x20
 import bx
 _MAX=8
-_pin=13
+_pin=bx.dp('wt')
 _f=False
 _d=None
 _addr=[]
 _c=[0.0]*_MAX
 _at=0
-def pins(pin=13,fahrenheit=False):
+def pins(pin=bx.dp('wt'),fahrenheit=False):
  global _pin,_f,_d
  _pin=pin
  _f=fahrenheit

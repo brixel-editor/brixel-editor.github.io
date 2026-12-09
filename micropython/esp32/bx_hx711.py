@@ -6,7 +6,7 @@ _scale=1.0
 _off=0.0
 _last=0
 _begun=False
-def pins(dout=32,clk=33):
+def pins(dout=bx.dp('hx')[0],clk=bx.dp('hx')[1]):
  global _d,_c,_begun
  _d=bx.pin(dout)
  _c=bx.pin(clk)

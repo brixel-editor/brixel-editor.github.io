@@ -8,7 +8,7 @@ def _avg(p,n):
 _dp=None
 _dk=1.0
 _dt=25.0
-def tds_pins(pin=39):
+def tds_pins(pin=bx.dp('a1')):
  global _dp,_dk
  _dp=bx.pin(pin)
  v=bx_store.load(1,1.0)
@@ -52,7 +52,7 @@ _hp=None
 _v7=1.65
 _v4=2.16
 _ht=25.0
-def ph_pins(pin=36):
+def ph_pins(pin=bx.dp('a0')):
  global _hp,_v7,_v4
  _hp=bx.pin(pin)
  _v7=bx_store.load(2,1.65)
@@ -102,7 +102,7 @@ def ph_reset_calibration():
  bx_store.forget(3)
 _bp=None
 _bclear=0.782
-def turbidity_pins(pin=36):
+def turbidity_pins(pin=bx.dp('a0')):
  global _bp,_bclear
  _bp=bx.pin(pin)
  v=bx_store.load(4,0.782)

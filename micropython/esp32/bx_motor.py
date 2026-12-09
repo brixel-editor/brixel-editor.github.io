@@ -3,7 +3,7 @@ A=0
 B=1
 AB=2
 _dc={}
-def dc_pins(n,ina=25,inb=26):
+def dc_pins(n,ina=bx.dp('dc')[0],inb=bx.dp('dc')[1]):
  _dc[n]=(ina,inb)
 def dc_run(n,d,pct):
  t=_dc.get(n)or((13,14)if n==1 else None)

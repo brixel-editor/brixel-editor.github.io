@@ -11,7 +11,7 @@ def _avg(p,n):
 _tp=None
 _toff=0.0
 _tlast=0.0
-def thermistor_pins(pin=36):
+def thermistor_pins(pin=bx.dp('a0')):
  global _tp,_toff
  _tp=bx.pin(pin)
  _toff=bx_store.load(0,0.0)
@@ -51,7 +51,7 @@ def thermistor_reset_calibration():
  bx_store.forget(0)
 _up=None
 _udark=0.0
-def uv_pins(pin=36):
+def uv_pins(pin=bx.dp('a0')):
  global _up,_udark
  _up=bx.pin(pin)
  v=bx_store.load(5,0.0)
@@ -85,7 +85,7 @@ _soff=96.1
 _srms=0.0
 _sp2p=0
 _st=None
-def sound_pins(pin=36):
+def sound_pins(pin=bx.dp('a0')):
  global _sp,_soff,_st
  _sp=bx.pin(pin)
  v=bx_store.load(6,96.1)

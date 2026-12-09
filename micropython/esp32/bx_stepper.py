@@ -10,7 +10,7 @@ _SEQ=((1,0,1,0),(0,1,1,0),(0,1,0,1),(1,0,0,1))
 _m={}
 class _M:
  pass
-def pins(n=1,kind=BYJ,p1=14,p2=25,p3=26,p4=27,spr=0):
+def pins(n=1,kind=BYJ,p1=bx.dp('stp')[0],p2=bx.dp('stp')[1],p3=bx.dp('stp')[2],p4=bx.dp('stp')[3],spr=0):
  m=_M()
  m.k=kind
  if kind==A4988:

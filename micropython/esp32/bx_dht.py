@@ -1,7 +1,7 @@
 import utime
 import dht as _dht
 import bx
-_pin=4
+_pin=bx.dp('dht')
 _kind=11
 _f=False
 _s=None
@@ -10,7 +10,7 @@ _ok=False
 _t=0
 _h=-1
 _hi=0
-def pins(pin=4,kind=11,fahrenheit=False):
+def pins(pin=bx.dp('dht'),kind=11,fahrenheit=False):
  global _pin,_kind,_f,_s,_at
  _pin=pin
  _kind=kind

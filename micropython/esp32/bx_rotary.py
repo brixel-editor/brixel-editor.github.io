@@ -6,7 +6,7 @@ _count=0
 _dir=0
 _at=0
 _edge=0
-def pins(clk=25,dt=26,sw=27):
+def pins(clk=bx.dp('rot')[0],dt=bx.dp('rot')[1],sw=bx.dp('rot')[2]):
  global _clk,_dt,_sw,_old
  _clk=bx.pin(clk)
  _dt=bx.pin(dt)

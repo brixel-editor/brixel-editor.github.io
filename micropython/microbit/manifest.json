@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:10:50.641Z",
+ "generated": "2026-12-09T11:29:07.153Z",
  "board": "microbitv2",
  "files": {
   "bx.py": {
@@ -162,8 +162,8 @@
    ]
   },
   "bx_matrix.py": {
-   "size": 6655,
-   "hash": "8356c5a7",
+   "size": 6702,
+   "hash": "17fb8d32",
    "deps": [
     "bx.py"
    ]
@@ -257,6 +257,13 @@
   "bx_rtc.py": {
    "size": 2258,
    "hash": "e5f14cf0",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sd.py": {
+   "size": 8031,
+   "hash": "9484eab1",
    "deps": [
     "bx.py"
    ]

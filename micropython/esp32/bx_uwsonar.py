@@ -1,12 +1,12 @@
 import utime
 import bx
 import bx_uart
-_p=(16,17)
+_p=bx.dp('ser')
 _mm=False
 _begun=False
 _last=-1
 _at=None
-def pins(rx=16,tx=17,mm=False):
+def pins(rx=bx.dp('ser')[0],tx=bx.dp('ser')[1],mm=False):
  global _p,_mm
  _p=(rx,tx)
  _mm=mm

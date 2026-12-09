@@ -5,7 +5,7 @@ _echo=_trig=None
 _mm=False
 _us=0
 _at=None
-def pins(echo=16,trig=17,mm=False):
+def pins(echo=bx.dp('son')[0],trig=bx.dp('son')[1],mm=False):
  global _echo,_trig,_mm,_at
  _echo=bx.pin(echo)
  _trig=bx.pin(trig)

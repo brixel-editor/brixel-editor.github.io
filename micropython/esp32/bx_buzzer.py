@@ -1,11 +1,11 @@
 from machine import Timer
 import bx
 _tm=None
-_pin=25
+_pin=bx.dp('bz')
 _bpm=120
 _N='C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5 C#5 D5 D#5 E5 F5 F#5 G5 G#5 A5 A#5 B5 C6'.split()
 _F=(262,277,294,311,330,349,370,392,415,440,466,494,523,554,587,622,659,698,740,784,831,880,932,988,1047)
-def config(pin=25,bpm=120):
+def config(pin=bx.dp('bz'),bpm=120):
  global _pin,_bpm
  _pin=pin
  _bpm=bpm if bpm>0 else 120

@@ -1,7 +1,8 @@
 import math
 import utime
+import bx
 import bx_uart
-_p=(17,16)
+_p=(bx.dp('ser')[1],bx.dp('ser')[0])
 _ln=b''
 _la=_lo=0
 _at=None
@@ -9,7 +10,7 @@ _sp=_al=_co=0
 _sat=0
 _t=None
 _d=(0,0,0)
-def pins(tx=16,rx=17):
+def pins(tx=bx.dp('ser')[0],rx=bx.dp('ser')[1]):
  global _p
  _p=(rx,tx)
 def _e6(v,hemi):

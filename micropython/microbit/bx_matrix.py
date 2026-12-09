@@ -67,7 +67,10 @@ def _init():
   return
  _ready=True
  if _kind==4:
-  spi.init(1000000)
+  try:
+   spi.write(b'')
+  except ValueError:
+   spi.init(1000000)
   for a,d in((9,0),(10,8),(11,7),(15,0),(12,1)):
    _max(a,d)
   ok=True

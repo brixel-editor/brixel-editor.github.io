@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-08T16:33:44.008Z",
+ "generated": "2026-12-09T11:11:39.169Z",
  "board": "esp32",
  "files": {
   "bx.py": {
-   "size": 4270,
-   "hash": "c5ad92c5",
+   "size": 5436,
+   "hash": "0dbea603",
    "deps": []
   },
   "bx_analog.py": {
-   "size": 2859,
-   "hash": "21850314",
+   "size": 2886,
+   "hash": "70418787",
    "deps": [
     "bx.py",
     "bx_store.py"
@@ -46,15 +46,16 @@
    ]
   },
   "bx_bt.py": {
-   "size": 2007,
-   "hash": "3073abec",
+   "size": 2069,
+   "hash": "61c4e791",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
   "bx_buzzer.py": {
-   "size": 981,
-   "hash": "5fc9574f",
+   "size": 999,
+   "hash": "0f38462f",
    "deps": [
     "bx.py"
    ]
@@ -67,23 +68,25 @@
    ]
   },
   "bx_co2.py": {
-   "size": 970,
-   "hash": "0afc34f7",
+   "size": 1032,
+   "hash": "5bdc5fd4",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
   "bx_dht.py": {
-   "size": 1227,
-   "hash": "c633ef7c",
+   "size": 1249,
+   "hash": "7911eea4",
    "deps": [
     "bx.py"
    ]
   },
   "bx_dust.py": {
-   "size": 1104,
-   "hash": "5d8245be",
+   "size": 1166,
+   "hash": "c48094f5",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
@@ -100,9 +103,10 @@
    "deps": []
   },
   "bx_finger.py": {
-   "size": 1852,
-   "hash": "3093865b",
+   "size": 1914,
+   "hash": "c5b0f1f0",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
@@ -114,9 +118,10 @@
    ]
   },
   "bx_gps.py": {
-   "size": 3027,
-   "hash": "ccd7f442",
+   "size": 3089,
+   "hash": "834f8773",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
@@ -133,8 +138,8 @@
    ]
   },
   "bx_hx711.py": {
-   "size": 1279,
-   "hash": "9273fd53",
+   "size": 1303,
+   "hash": "1f8a4de9",
    "deps": [
     "bx.py",
     "bx_store.py"
@@ -155,8 +160,8 @@
    ]
   },
   "bx_matrix.py": {
-   "size": 6649,
-   "hash": "ac42313a",
+   "size": 6696,
+   "hash": "048a23a9",
    "deps": [
     "bx.py"
    ]
@@ -176,17 +181,18 @@
    ]
   },
   "bx_motor.py": {
-   "size": 1441,
-   "hash": "f2d82ad6",
+   "size": 1465,
+   "hash": "fb2d1004",
    "deps": [
     "bx.py",
     "bx_pca9685.py"
    ]
   },
   "bx_mp3.py": {
-   "size": 754,
-   "hash": "33a90ddd",
+   "size": 816,
+   "hash": "5997f68a",
    "deps": [
+    "bx.py",
     "bx_uart.py"
    ]
   },
@@ -227,8 +233,8 @@
    ]
   },
   "bx_rotary.py": {
-   "size": 892,
-   "hash": "731c626b",
+   "size": 931,
+   "hash": "e79f7af2",
    "deps": [
     "bx.py"
    ]
@@ -236,6 +242,13 @@
   "bx_rtc.py": {
    "size": 2258,
    "hash": "e5f14cf0",
+   "deps": [
+    "bx.py"
+   ]
+  },
+  "bx_sd.py": {
+   "size": 8025,
+   "hash": "a7bdcdd8",
    "deps": [
     "bx.py"
    ]
@@ -271,15 +284,15 @@
    ]
   },
   "bx_sonar.py": {
-   "size": 787,
-   "hash": "fdd57d50",
+   "size": 813,
+   "hash": "d13707ca",
    "deps": [
     "bx.py"
    ]
   },
   "bx_stepper.py": {
-   "size": 2779,
-   "hash": "7e3cb669",
+   "size": 2831,
+   "hash": "24605d54",
    "deps": [
     "bx.py"
    ]
@@ -305,8 +318,8 @@
    ]
   },
   "bx_uwsonar.py": {
-   "size": 840,
-   "hash": "d0d3a00f",
+   "size": 871,
+   "hash": "a1273956",
    "deps": [
     "bx.py",
     "bx_uart.py"
@@ -321,16 +334,16 @@
    ]
   },
   "bx_water.py": {
-   "size": 2545,
-   "hash": "e05bc226",
+   "size": 2572,
+   "hash": "e04f016d",
    "deps": [
     "bx.py",
     "bx_store.py"
    ]
   },
   "bx_watertemp.py": {
-   "size": 916,
-   "hash": "7fb21e37",
+   "size": 934,
+   "hash": "26adfc0f",
    "deps": [
     "bx.py"
    ]
@@ -349,5 +362,42 @@
   "size": 1790544,
   "hash": "08f3912f",
   "address": 4096
+ },
+ "firmwares": {
+  "esp32": {
+   "name": "ESP32_GENERIC-20260824-v1.29.0.bin",
+   "version": "1.29.0",
+   "size": 1790544,
+   "hash": "08f3912f",
+   "address": 4096
+  },
+  "esp32cam": {
+   "name": "ESP32_GENERIC-SPIRAM-20260824-v1.29.0.bin",
+   "version": "1.29.0",
+   "size": 1612336,
+   "hash": "b24d75dd",
+   "address": 4096
+  },
+  "esp32s2": {
+   "name": "ESP32_GENERIC_S2-20260824-v1.29.0.bin",
+   "version": "1.29.0",
+   "size": 1535312,
+   "hash": "5f0b46d4",
+   "address": 4096
+  },
+  "esp32s3": {
+   "name": "ESP32_GENERIC_S3-SPIRAM_OCT-20260824-v1.29.0.bin",
+   "version": "1.29.0",
+   "size": 1786704,
+   "hash": "c52a5a22",
+   "address": 0
+  },
+  "esp32c3": {
+   "name": "ESP32_GENERIC_C3-20260824-v1.29.0.bin",
+   "version": "1.29.0",
+   "size": 1754736,
+   "hash": "efaa6059",
+   "address": 0
+  }
  }
 }

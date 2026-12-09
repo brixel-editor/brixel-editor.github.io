@@ -1,7 +1,14 @@
 from machine import Pin,ADC,PWM,I2C,UART,SPI
 import time
-_BAD=(1,3,6,7,8,9,10,11,20,24,28,29,30,31)
+import os
+_m=os.uname().machine
+CHIP='c3'if 'C3'in _m else('s3'if 'S3'in _m else('s2'if 'S2'in _m else('cam'if 'SPIRAM'in _m else 'esp32')))
+_r=lambda a,b:tuple(range(a,b+1))
+_T={'esp32':dict(x=39,b=(1,3)+_r(6,11)+(20,24)+_r(28,31),i=(21,22),u=(2,17,16),s=(2,18,23,19),ser=(16,17),son=(16,17),rot=(25,26,27),hx=(32,33),dc=(25,26),stp=(14,25,26,27),a0=36,a1=39,dht=4,wt=13,bz=25),'cam':dict(x=39,b=(1,3)+_r(6,11)+(16,17,20,24)+_r(28,31),i=(14,15),u=(2,14,13),s=(2,14,15,2),ser=(13,14),son=(13,14),rot=(13,14,15),hx=(13,14),dc=(13,15),stp=(12,13,14,15),a0=13,a1=14,dht=13,wt=13,bz=12),'s2':dict(x=46,b=(19,20)+_r(22,32)+(43,44),i=(8,9),u=(1,5,4),s=(1,36,35,37),ser=(4,5),son=(16,17),rot=(4,5,6),hx=(4,5),dc=(16,17),stp=(4,5,6,7),a0=1,a1=2,dht=4,wt=13,bz=17),'s3':dict(x=48,b=(19,20)+_r(22,32)+((33,34,35,36,37)if 'SPIRAM'in _m else())+(43,44),i=(8,9),u=(1,5,4),s=(1,12,11,13),ser=(4,5),son=(16,17),rot=(4,5,6),hx=(4,5),dc=(16,17),stp=(4,5,6,7),a0=1,a1=2,dht=4,wt=13,bz=17),'c3':dict(x=21,b=_r(12,21),i=(8,9),u=(1,5,4),s=(1,4,6,5),ser=(4,5),son=(6,7),rot=(5,6,7),hx=(4,5),dc=(6,7),stp=(4,5,6,7),a0=0,a1=1,dht=4,wt=10,bz=3),}[CHIP]
+_BAD=_T['b']
 _P={}
+def dp(k):
+ return _T[k]
 def sleep(ms):
  time.sleep_ms(int(ms))
 def running_time():
@@ -73,7 +80,7 @@ def pin(p):
  if isinstance(p,int):
   o=_P.get(p)
   if o is None:
-   if not 0<=p<=39 or p in _BAD:
+   if not 0<=p<=_T['x']or p in _BAD:
     raise ValueError('pin %d'%p)
    o=_P[p]=_Pin(p)
   return o
@@ -98,8 +105,7 @@ class _I2C:
  def __init__(s):
   s.b=None
   s.f=100000
-  s.sda=21
-  s.scl=22
+  s.sda,s.scl=_T['i']
  def init(s,freq=100000,sda=None,scl=None):
   s.f=freq
   if sda is not None:
@@ -138,9 +144,10 @@ class _UART:
    s.u=None
   if tx is None and rx is None:
    return
-  t=tx.n if hasattr(tx,'n')else(17 if tx is None else tx)
-  r=rx.n if hasattr(rx,'n')else(16 if rx is None else rx)
-  s.u=UART(2,baudrate=baudrate,bits=bits,parity=parity,stop=stop,tx=t,rx=r)
+  k,dt,dr=_T['u']
+  t=tx.n if hasattr(tx,'n')else(dt if tx is None else tx)
+  r=rx.n if hasattr(rx,'n')else(dr if rx is None else rx)
+  s.u=UART(k,baudrate=baudrate,bits=bits,parity=parity,stop=stop,tx=t,rx=r)
  def write(s,b):
   if s.u:
    s.u.write(b)
@@ -158,7 +165,8 @@ class _SPI:
   s.b=None
  def init(s,baudrate=1000000,bits=8,mode=0,sclk=None,mosi=None,miso=None):
   g=lambda o,d:d if o is None else(o.n if hasattr(o,'n')else o)
-  s.b=SPI(2,baudrate=baudrate,bits=bits,polarity=mode>>1,phase=mode&1,sck=Pin(g(sclk,18)),mosi=Pin(g(mosi,23)),miso=Pin(g(miso,19)))
+  k,ck,mo,mi=_T['s']
+  s.b=SPI(k,baudrate=baudrate,bits=bits,polarity=mode>>1,phase=mode&1,sck=Pin(g(sclk,ck)),mosi=Pin(g(mosi,mo)),miso=Pin(g(miso,mi)))
  def _bus(s):
   if s.b is None:
    s.init()
