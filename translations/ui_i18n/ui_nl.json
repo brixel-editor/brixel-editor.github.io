@@ -3212,7 +3212,7 @@
   "py_hint_line": "Regel {n}",
   "py_hint_import": "Het bord heeft de bibliotheek «{m}» niet — controleer de naam",
   "py_hint_indent": "De inspringing (spaties aan het begin van de regel) klopt niet",
-  "py_hint_syntax": "Er zit een schrijffout in — controleer haakjes, aanhalingstekens en dubbele punten (:)",
+  "py_hint_syntax": "Er zit een syntaxfout in — controleer haakjes, aanhalingstekens en dubbele punten (:)",
   "py_hint_name": "De naam «{m}» bestaat niet — controleer de spelling of de import",
   "py_hint_type": "Het soort waarde klopt niet (heb je tekst en getallen door elkaar gehaald?)",
   "py_hint_value": "De waarde is niet goed (controleer het bereik)",

@@ -3227,7 +3227,7 @@
   "py_lib_nospace": "Na płytce brakuje miejsca — biblioteki potrzebują {need} KB, a miejsca jest około {cap} KB. Usuń inne pliki albo użyj mniej urządzeń.",
   "py_lib_removed": "Usunięto nieużywane biblioteki, aby zrobić miejsce: {m}",
   "py_lib_upload": "Wgrywanie biblioteki ({i}/{n}) {f}",
-  "py_lib_done": "Wgrano {n} bibliotek na płytkę",
+  "py_lib_done": "Wgrano na płytkę biblioteki: {n}",
   "py_lib_fail": "Nie udało się wgrać bibliotek na płytkę",
   "py_fw_btn": "Zainstaluj firmware",
   "py_fw_confirm": "Zainstalować firmware MicroPython {v} na micro:bit?\n\nProgram zapisany na płytce (main.py) oraz wszystkie biblioteki i wartości kalibracji zostaną usunięte. Instalacja trwa około 30 sekund.",

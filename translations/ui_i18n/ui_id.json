@@ -3230,7 +3230,7 @@
   "py_lib_done": "{n} pustaka sudah diunggah ke board",
   "py_lib_fail": "Pustaka tidak bisa diunggah ke board",
   "py_fw_btn": "Pasang firmware",
-  "py_fw_confirm": "Pasang firmware MicroPython {v} di micro:bit?\n\nProgram yang tersimpan di board (main.py) beserta semua library dan nilai kalibrasi akan terhapus. Pemasangan memakan waktu sekitar 30 detik.",
+  "py_fw_confirm": "Pasang firmware MicroPython {v} di micro:bit?\n\nProgram yang tersimpan di board (main.py) beserta semua pustaka dan nilai kalibrasi akan terhapus. Pemasangan memakan waktu sekitar 30 detik.",
   "py_fw_again": "Tekan «Pasang firmware» sekali lagi dan pilih micro:bit kamu.",
   "py_fw_flashing": "Memasang firmware MicroPython {v}… Jangan cabut kabel USB.",
   "py_fw_done": "Firmware sudah terpasang. Sekarang tekan «Hubungkan board» dan gunakan ▶ Jalankan.",

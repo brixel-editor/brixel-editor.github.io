@@ -3176,7 +3176,7 @@
   "py_disconnected": "اتصال قطع شد.",
   "py_lost": "اتصال برد قطع شد (کابل USB را کشیدی؟).",
   "py_run_start": "در حال اجرا",
-  "py_no_repl": "برد پاسخ نمی‌دهد. بررسی کن فریمور MicroPython روی micro:bit نصب باشد.",
+  "py_no_repl": "برد پاسخ نمی‌دهد. بررسی کن فریم‌ور MicroPython روی micro:bit نصب باشد.",
   "py_save_fail": "ذخیره نشد",
   "py_run_done": "اجرا تمام شد",
   "py_stopped": "متوقف شد",
@@ -3210,6 +3210,6 @@
   "py_fw_missing": "MicroPython روی برد پاسخ نمی‌دهد — اگر این micro:bit نو است، بالای بخش کد «نصب فریم‌ور» را بزن.",
   "ws_microbitReplug": "کابل USB را جدا کنید، دوباره وصل کنید و دوباره امتحان کنید.",
   "py_connected_esp32": "به ESP32 وصل شد.",
-  "py_no_repl_esp32": "برد پاسخ نمی‌دهد. بررسی کن فریمور MicroPython روی ESP32 نصب باشد.",
+  "py_no_repl_esp32": "برد پاسخ نمی‌دهد. بررسی کن فریم‌ور MicroPython روی ESP32 نصب باشد.",
   "py_fw_missing_esp32": "MicroPython روی برد پاسخ نمی‌دهد — اگر این ESP32 نو است، بالای بخش کد «نصب فریم‌ور» را بزن."
 }

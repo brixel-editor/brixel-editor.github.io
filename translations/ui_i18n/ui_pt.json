@@ -3184,7 +3184,7 @@
   "BKY_SB_VL53_GET": "📏 distância VL53L0X %1",
   "BKY_SB_VL53_GET_TIP": "A distância até o objeto na frente, medida por laser (cerca de 30 a 2000 mm). Não precisa de bloco de configuração. Dá 2000 mm quando nada está ao alcance e -1 quando o sensor não responde. Usa o mesmo endereço 0x29 do sensor de cor TCS34725, então os dois não podem ser usados juntos.",
   "BKY_SENSOR_LABEL_BH1750": "☀️ Sensor de luz (BH1750)",
-  "browserMode_agentReturned": "O agente de PC está conectado, então voltei ao modo agente.",
+  "browserMode_agentReturned": "O agente de PC está conectado, então voltamos ao modo agente.",
   "py_langBtn": "Python",
   "py_runBtn": "Executar agora",
   "py_stopBtn": "Parar",
@@ -3237,7 +3237,7 @@
   "py_fw_fail": "Não foi possível instalar o firmware",
   "py_fw_nousb": "Este navegador não consegue instalar direto — o arquivo hex será baixado. Arraste-o para a unidade MICROBIT no Explorador de Arquivos.",
   "py_fw_missing": "O MicroPython não está respondendo na placa — se este micro:bit é novo, aperte «Instalar firmware» acima da área do código.",
-  "ws_microbitReplug": "Desligue o cabo USB, ligue-o novamente e tente outra vez.",
+  "ws_microbitReplug": "Desconecte o cabo USB, conecte-o novamente e tente outra vez.",
   "py_connected_esp32": "Conectado ao ESP32.",
   "py_no_repl_esp32": "A placa não responde. Verifique se o firmware MicroPython está instalado no ESP32.",
   "py_fw_missing_esp32": "O MicroPython não está respondendo na placa — se este ESP32 é novo, aperte «Instalar firmware» acima da área do código."
