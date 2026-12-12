@@ -5297,8 +5297,25 @@ var Vl53l0xModel = class extends RegI2C {
   }
   onWrite(reg, v2) {
     const r = this.regs;
-    if (reg === 0 && r[255] === 1) {
-      this.page1 = v2;
+    if (reg === 191) {
+      if (v2 & 1) {
+        r[192] = 238;
+      } else {
+        r.fill(0);
+        r[193] = 170;
+        r[194] = 16;
+        r[138] = this.address;
+        r[1] = 255;
+      }
+      r[191] = v2;
+      return;
+    }
+    if (reg === 131) {
+      r[131] = v2 === 0 ? 16 : v2;
+      return;
+    }
+    if (r[255] !== 0 && reg !== 255 && reg !== 128) {
+      if (reg === 0) this.page1 = v2;
       return;
     }
     if (reg === 0) {
