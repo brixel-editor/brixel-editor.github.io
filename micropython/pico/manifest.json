@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T17:17:45.465Z",
+ "generated": "2026-12-13T07:21:48.672Z",
  "board": "pico",
  "files": {
   "bx.py": {
@@ -205,7 +205,7 @@
   },
   "bx_mpu6050.py": {
    "size": 2329,
-   "hash": "6a13f55b",
+   "hash": "d4e36867",
    "deps": [
     "bx.py"
    ]
