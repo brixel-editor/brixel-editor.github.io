@@ -3019,7 +3019,7 @@
   "recorderNone": "아직 없어요",
   "recorderResetConfirm": "녹화한 것을 모두 지울까요?",
   "recorderNeedRecord": "먼저 녹화를 해 주세요.",
-  "simulateStopBtn": "멈추기",
+  "simulateStopBtn": "정지",
   "circuitSimToolbarTip": "연결 회로 그림 위에서 블록 프로그램을 실행해요(실제 보드가 아니에요). 아두이노 우노·나노·메가, 마이크로비트, ESP32, 피코가 돼요.",
   "circuitSimUploadBlocked": "⛔ 시뮬레이션 중에는 보드에 업로드할 수 없어요. 먼저 시뮬레이션을 멈추세요.",
   "circuitSimStartedLog": "🧪 시뮬레이션을 시작했어요 — 실제 보드가 아니라 화면 속 보드에서 돌아요.",
