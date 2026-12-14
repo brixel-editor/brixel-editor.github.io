@@ -353,5 +353,9 @@
   "BKY_UTIL_STOPWATCH_ELAPSED": "Timer %1 Lumipas na Oras (ms)",
   "BKY_UTIL_STOPWATCH_ELAPSED_TOOLTIP": "Ibinalik ang lumipas na oras (milliseconds) mula sa huling reset.",
   "BKY_UTIL_TIMEOUT": "Pagkatapos ng %1 ms isagawa minsan",
-  "BKY_UTIL_TIMEOUT_TOOLTIP": "Isinasagawa ang mga panloob na block minsan pagkatapos ng tinukoy na oras. (non-blocking)"
+  "BKY_UTIL_TIMEOUT_TOOLTIP": "Isinasagawa ang mga panloob na block minsan pagkatapos ng tinukoy na oras. (non-blocking)",
+  "CONTROLS_IF_IF_TITLE_IF": "kung",
+  "CONTROLS_IF_ELSEIF_TITLE_ELSEIF": "kung hindi man kung",
+  "CONTROLS_IF_ELSE_TITLE_ELSE": "kung hindi",
+  "CONTROLS_IF_IF_TOOLTIP": "Magdagdag, mag-alis o mag-ayos muli ng mga bahagi para baguhin ang block na ito."
 }

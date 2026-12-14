@@ -353,5 +353,9 @@
   "BKY_UTIL_STOPWATCH_ELAPSED": "Taymer %1 o'tgan vaqt (ms)",
   "BKY_UTIL_STOPWATCH_ELAPSED_TOOLTIP": "Oxirgi tiklanishdan beri o'tgan vaqtni (millisekundlar) qaytaradi.",
   "BKY_UTIL_TIMEOUT": "%1 ms dan keyin bir marta bajarish",
-  "BKY_UTIL_TIMEOUT_TOOLTIP": "Belgilangan vaqtdan keyin ichki bloklarni bir marta bajaradi. (bloklamaydigan)"
+  "BKY_UTIL_TIMEOUT_TOOLTIP": "Belgilangan vaqtdan keyin ichki bloklarni bir marta bajaradi. (bloklamaydigan)",
+  "CONTROLS_IF_IF_TITLE_IF": "agar",
+  "CONTROLS_IF_ELSEIF_TITLE_ELSEIF": "aks holda agar",
+  "CONTROLS_IF_ELSE_TITLE_ELSE": "aks holda",
+  "CONTROLS_IF_IF_TOOLTIP": "Agar blokini o'zgartirish uchun bo'limlarni qo'shing, olib tashlang yoki joyini almashtiring."
 }

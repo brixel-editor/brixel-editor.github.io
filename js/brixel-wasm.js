@@ -22,15 +22,15 @@
 const XTERM_URL    = 'https://unpkg.com/xterm@5.3.0/lib/xterm.js';
 const XTERMPTY_URL = 'https://unpkg.com/xterm-pty/index.js';
 
+/** 번역 사전에서 문구 찾기(사전이 없으면 한국어) */
+const T = (key, ko) => (typeof window !== 'undefined' && window.IDEI18n) ? window.IDEI18n.getMsg(key, ko) : ko;
+
 export class BrixelWasmCompiler {
   /** 컴파일러 파일을 서버에서 못 받았을 때 사용자에게 보일 문구(원인 코드는 괄호 안) */
   static serverMissingMsg(why, url) {
     const name = String(url || '').split('/').pop();
-    const ko = '브라우저 컴파일러 파일(' + name + ')을 서버에서 받지 못했어요 [' + why + ']. ' +
-      '잠시 뒤 다시 해 보거나, PC 에이전트를 설치해 컴파일하세요.';
-    const lang = (typeof window !== 'undefined' && window.IDEI18n && window.IDEI18n.currentLanguage) || 'ko';
-    return lang === 'ko' ? ko : 'Could not download the browser compiler file (' + name + ') from the server [' + why + ']. ' +
-      'Try again later, or install the PC agent to compile.';
+    return T('wasm_server_missing', '브라우저 컴파일러 파일({name})을 서버에서 받지 못했어요 [{why}]. 잠시 뒤 다시 해 보거나, PC 에이전트를 설치해 컴파일하세요.')
+      .replace('{name}', name).replace('{why}', why);
   }
 
   /**
@@ -119,12 +119,12 @@ export class BrixelWasmCompiler {
         if (same) {
           const f = await (await dir.getFileHandle(name)).getFile();
           if (f.size === meta.size) {
-            this.onLog('💾 저장된 컴파일러 사용 (다운로드 생략): ' + url.split('/').pop());
+            this.onLog(T('wasm_cached', '💾 저장된 컴파일러 사용 (다운로드 생략): {name}').replace('{name}', url.split('/').pop()));
             if (onProg) onProg(100, f.size, f.size);
             return await f.arrayBuffer();
           }
         } else {
-          this.onLog('🔄 서버의 컴파일러가 새 판이에요 — 다시 받습니다: ' + url.split('/').pop());
+          this.onLog(T('wasm_new_version', '🔄 서버의 컴파일러가 새 판이에요 — 다시 받습니다: {name}').replace('{name}', url.split('/').pop()));
         }
       } catch (e) { /* 저장본 없음 */ }
     }
@@ -172,8 +172,8 @@ export class BrixelWasmCompiler {
         const mw = await mh.createWritable();
         await mw.write(JSON.stringify({ sig: BrixelWasmCompiler._sig(resp.headers), size: buf.byteLength, url, at: Date.now() }));
         await mw.close();
-        this.onLog('💾 컴파일러를 이 브라우저에 저장했어요(다음부터 다운로드 생략): ' + url.split('/').pop());
-      } catch (e) { this.onLog('⚠️ 컴파일러 저장 실패(다음에 다시 받아요): ' + e.message); }
+        this.onLog(T('wasm_saved', '💾 컴파일러를 이 브라우저에 저장했어요(다음부터 다운로드 생략): {name}').replace('{name}', url.split('/').pop()));
+      } catch (e) { this.onLog(T('wasm_save_fail', '⚠️ 컴파일러 저장 실패(다음에 다시 받아요): {error}').replace('{error}', e.message)); }
     }
     return buf;
   }
@@ -216,7 +216,7 @@ export class BrixelWasmCompiler {
     if (this._ready) return this._ready;
     this._ready = (async () => {
       if (!self.crossOriginIsolated) {
-        this.onLog('⚠️ crossOriginIsolated=false — COOP/COEP 헤더(coi-serviceworker) 필요');
+        this.onLog(T('wasm_need_isolation', '⚠️ crossOriginIsolated=false — COOP/COEP 헤더(coi-serviceworker) 필요'));
       }
       // 1) xterm + xterm-pty 로드 (paste 주입 / onWrite 캡처용)
       await import(XTERM_URL);
@@ -248,7 +248,7 @@ export class BrixelWasmCompiler {
       // 2.5) wasm(41MB) — Cache API 캐싱 후 Module.wasmBinary 로 주입(emscripten 내부 fetch 생략)
       Module.wasmBinary = await this._fetchCached(
         base + 'qemu-system-x86_64.wasm',
-        (pct, recv, total) => this.onProgress(5 + Math.round(pct * 0.1), `엔진 ${(recv / 1048576) | 0}/${(total / 1048576) | 0}MB`)
+        (pct, recv, total) => this.onProgress(5 + Math.round(pct * 0.1), `${T('wasm_prog_engine', '엔진')} ${(recv / 1048576) | 0}/${(total / 1048576) | 0}MB`)
       );
 
       // 2.6) 대용량 rootfs(.data, ~403MB) — Cache API 캐싱 + getPreloadedPackage 로 주입.
@@ -256,7 +256,7 @@ export class BrixelWasmCompiler {
       const dataResolved = (dataUrl) || (base + 'qemu-system-x86_64.data');
       const dataBuf = await this._fetchCached(
         dataResolved,
-        (pct, recv, total) => this.onProgress(15 + Math.round(pct * 0.7), `다운로드 ${(recv / 1048576) | 0}/${(total / 1048576) | 0}MB`)
+        (pct, recv, total) => this.onProgress(15 + Math.round(pct * 0.7), `${T('wasm_prog_download', '다운로드')} ${(recv / 1048576) | 0}/${(total / 1048576) | 0}MB`)
       );
       Module.getPreloadedPackage = () => dataBuf;
 
@@ -312,7 +312,7 @@ export class BrixelWasmCompiler {
       await this._waitFor('BRIXEL_READY', 600000);
       this._booted = true;
       this.onProgress(100, 'ready');
-      this.onLog('✅ WASM 컴파일러 준비 완료');
+      this.onLog(T('wasm_ready', '✅ WASM 컴파일러 준비 완료'));
     })();
     // 초기화 실패(예: 대용량 다운로드 중 네트워크 끊김)가 영구 캐시되지 않도록 리셋 →
     // 다음 호출에서 재시도 가능(새로고침 불필요).
