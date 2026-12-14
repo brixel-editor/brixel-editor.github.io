@@ -24,7 +24,7 @@
 | 보드 | BLE | WiFi | TinyML |
 |---|:-:|:-:|:-:|
 | Arduino Uno / Nano / Mega | – | – | – |
-| ESP32 / ESP32-S2 / ESP32-C3 / ESP32-S3 | ✓ | ✓ | ✓ |
+| ESP32 / ESP32-S2 / ESP32-S3 | ✓ | ✓ | ✓ |
 | ESP32-CAM | ✓ | ✓ | ✓ |
 | Raspberry Pi Pico / Pico W | – | Pico W만 ✓ | – |
 

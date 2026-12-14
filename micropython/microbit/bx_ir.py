@@ -8,6 +8,7 @@ _p=None
 _pend=0
 _cur=0
 _at=0
+_ask=None
 def pins(pin=16):
  global _pin,_p
  _pin=pin
@@ -61,13 +62,19 @@ def poll():
   _begin()
  _frame()
 def new_round():
- global _cur
- _cur=0
+ global _cur,_ask
+ _cur=_ask=0
 def _update():
- global _cur,_pend,_at
+ global _cur,_pend,_at,_ask
  poll()
  now=utime.ticks_ms()
- if _cur and utime.ticks_diff(now,_at)>_HOLD:
+ if _ask is not None:
+  if _ask and utime.ticks_diff(now,_at)<=200:
+   return
+  _ask=1
+  _cur=0
+  _at=now
+ elif _cur and utime.ticks_diff(now,_at)>_HOLD:
   _cur=0
  if not _cur and _pend:
   _cur=_pend

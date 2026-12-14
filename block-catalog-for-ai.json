@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-10 · 웹 에디터 1.5.0). categories = 도구 상자에 보이는 블록(357) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
-  "generated_at": "2026-12-10",
-  "editor_version": "1.5.0",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-14 · 웹 에디터 1.5.7). categories = 도구 상자에 보이는 블록(359) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "generated_at": "2026-12-14",
+  "editor_version": "1.5.7",
   "boards": [
     "uno",
     "nano",
@@ -11,15 +11,14 @@
     "esp32",
     "esp32cam",
     "esp32s2",
-    "esp32c3",
     "esp32s3",
     "pico",
     "picow",
     "pico2",
     "pico2w"
   ],
-  "totalBlocks": 811,
-  "totalUsableBlocks": 357,
+  "totalBlocks": 813,
+  "totalUsableBlocks": 359,
   "totalDeprecatedBlocks": 418,
   "totalInternalBlocks": 36,
   "totalCategories": 27,
@@ -444,7 +443,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_Yut__lqukoN2D_peM9_o = false;\n    static NonBlockTimer __timeout_Yut__lqukoN2D_peM9_o;\n    if (!__timeout_done_Yut__lqukoN2D_peM9_o && __timeout_Yut__lqukoN2D_peM9_o.check(3000)) {\n      __timeout_done_Yut__lqukoN2D_peM9_o = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_Du___8_Wx__Yuya_fgw_ = false;\n    static NonBlockTimer __timeout_Du___8_Wx__Yuya_fgw_;\n    if (!__timeout_done_Du___8_Wx__Yuya_fgw_ && __timeout_Du___8_Wx__Yuya_fgw_.check(3000)) {\n      __timeout_done_Du___8_Wx__Yuya_fgw_ = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -2406,7 +2405,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_hj_0pwahi1SzTY6___HZ;\n  if (__mavg_hj_0pwahi1SzTY6___HZ.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_ZtN_N2wa7_AfDG_c1V__;\n  if (__mavg_ZtN_N2wa7_AfDG_c1V__.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -2535,7 +2534,7 @@
           ],
           "xmlExample": "<block type=\"lcd_print\"><value name=\"ROW\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"COL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">Hello!</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <LiquidCrystal_I2C.h>\n#ifndef LCD_I2C_BRIXEL\n#error \"LCD: update Brixel Local Agent to 2.8.7 or later (로컬 에이전트를 2.8.7 이상으로 업데이트하세요)\"\n#endif\nLiquidCrystal_I2C lcd(LCD_AUTO, 16, 2);\n  lcd.printAt(0, 0, \"Hello!\");"
+          "codePattern": "#include <brx_lcd1602.h>\nBrxLCD lcd(LCD_AUTO, 16, 2);\n  lcd.printAt(0, 0, \"Hello!\");"
         },
         {
           "id": "lcd_action",
@@ -2581,7 +2580,7 @@
           ],
           "xmlExample": "<block type=\"lcd_action\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <LiquidCrystal_I2C.h>\n#ifndef LCD_I2C_BRIXEL\n#error \"LCD: update Brixel Local Agent to 2.8.7 or later (로컬 에이전트를 2.8.7 이상으로 업데이트하세요)\"\n#endif\nLiquidCrystal_I2C lcd(LCD_AUTO, 16, 2);\n  lcd.clear();"
+          "codePattern": "#include <brx_lcd1602.h>\nBrxLCD lcd(LCD_AUTO, 16, 2);\n  lcd.clear();"
         },
         {
           "id": "lcd_setup",
@@ -2629,7 +2628,7 @@
           ],
           "xmlExample": "<block type=\"lcd_setup\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <LiquidCrystal_I2C.h>\n#ifndef LCD_I2C_BRIXEL\n#error \"LCD: update Brixel Local Agent to 2.8.7 or later (로컬 에이전트를 2.8.7 이상으로 업데이트하세요)\"\n#endif\nLiquidCrystal_I2C lcd(LCD_AUTO, 16, 2);"
+          "codePattern": "#include <brx_lcd1602.h>\nBrxLCD lcd(LCD_AUTO, 16, 2);"
         },
         {
           "id": "tm1637_pins",
@@ -2655,7 +2654,7 @@
           ],
           "xmlExample": "<block type=\"tm1637_pins\" gap=\"10\"><value name=\"DIO\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"CLK\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <TM1637Display.h>\n#ifndef TM1637_BRIXEL\n#error \"FND: update Brixel Local Agent to 2.8.7 or later (로컬 에이전트를 2.8.7 이상으로 업데이트하세요)\"\n#endif\nTM1637Display fnd(3, 2);",
+          "codePattern": "#include <brx_tm1637.h>\nBrxTM1637 fnd(3, 2);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -2858,7 +2857,7 @@
           ],
           "xmlExample": "<block type=\"neopixel_pins\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"COUNT\"><shadow type=\"math_number\"><field name=\"NUM\">16</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include \"Adafruit_NeoPixel.h\"\n#ifndef NEOPIXEL_BRIXEL\n#error \"NeoPixel: update Brixel Local Agent to 2.8.7 or later (로컬 에이전트를 2.8.7 이상으로 업데이트하세요)\"\n#endif\nAdafruit_NeoPixel neo(16, 6, NEO_GRB + NEO_KHZ800);",
+          "codePattern": "#include <brx_ws2812.h>\nBrxNeoPixel neo(16, 6, BRX_NEO_GRB + BRX_NEO_KHZ800);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -3060,6 +3059,109 @@
             "requires_setup": "neopixel_pins",
             "setup_description": "네오픽셀을 꽂은 핀과 LED 개수를 알려 줍니다."
           }
+        },
+        {
+          "id": "rgbled_color",
+          "label_ko": "🌈 RGB LED 핀 R %1 G %2 B %3 색 %4",
+          "label_en": "🌈 RGB LED pins R %1 G %2 B %3 color %4",
+          "description": "RGB LED 를 고른 색으로 켭니다. R·G·B 를 꽂은 핀 번호를 넣으세요(PWM 이 되는 핀). 검은색을 고르면 꺼집니다.",
+          "description_en": "Lights the RGB LED in the color you pick. Enter the pins connected to R, G and B (pins that can do PWM). Pick black to turn it off.",
+          "inputs": [
+            {
+              "name": "R",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "G",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "B",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "COLOR",
+              "type": "input_value",
+              "check": [
+                "Colour",
+                "String"
+              ]
+            }
+          ],
+          "shape": "statement",
+          "boards": [
+            "uno",
+            "nano",
+            "mega",
+            "microbitv2",
+            "esp32s2",
+            "esp32s3",
+            "pico",
+            "picow",
+            "pico2",
+            "pico2w"
+          ],
+          "xmlExample": "<block type=\"rgbled_color\"><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"COLOR\"><shadow type=\"colour_picker_custom\"><field name=\"COLOUR\">#ff0000</field></shadow></value></block>",
+          "codeBoard": "uno",
+          "codePattern": "void brxRgbLed(int pinR, int pinG, int pinB, int r, int g, int b) {\n  analogWrite(pinR, constrain(r, 0, 255));\n  analogWrite(pinG, constrain(g, 0, 255));\n  analogWrite(pinB, constrain(b, 0, 255));\n  pinMode(9, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(11, OUTPUT);\n  brxRgbLed(9, 10, 11, 255, 0, 0);\n}"
+        },
+        {
+          "id": "rgbled_rgb",
+          "label_ko": "🌈 RGB LED 핀 R %1 G %2 B %3 값 ( %4 , %5 , %6 )",
+          "label_en": "🌈 RGB LED pins R %1 G %2 B %3 values ( %4 , %5 , %6 )",
+          "description": "빨강, 초록, 파랑 밝기를 차례로 0~255 로 넣습니다. (255, 255, 255)는 흰색, (0, 0, 0)은 끄기입니다. 변수나 센서 값도 넣을 수 있어요.",
+          "description_en": "Sets how bright red, green and blue are, in that order, from 0 to 255 each. (255, 255, 255) is white and (0, 0, 0) is off. You can use variables and sensor values too.",
+          "inputs": [
+            {
+              "name": "R",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "G",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "B",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "RED",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "GREEN",
+              "type": "input_value",
+              "check": "Number"
+            },
+            {
+              "name": "BLUE",
+              "type": "input_value",
+              "check": "Number"
+            }
+          ],
+          "shape": "statement",
+          "boards": [
+            "uno",
+            "nano",
+            "mega",
+            "microbitv2",
+            "esp32s2",
+            "esp32s3",
+            "pico",
+            "picow",
+            "pico2",
+            "pico2w"
+          ],
+          "xmlExample": "<block type=\"rgbled_rgb\"><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"RED\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"GREEN\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"BLUE\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value></block>",
+          "codeBoard": "uno",
+          "codePattern": "void brxRgbLed(int pinR, int pinG, int pinB, int r, int g, int b) {\n  analogWrite(pinR, constrain(r, 0, 255));\n  analogWrite(pinG, constrain(g, 0, 255));\n  analogWrite(pinB, constrain(b, 0, 255));\n  pinMode(9, OUTPUT);\n  pinMode(10, OUTPUT);\n  pinMode(11, OUTPUT);\n  brxRgbLed(9, 10, 11, 255, 255, 255);\n}"
         }
       ]
     },
@@ -3120,7 +3222,7 @@
           ],
           "xmlExample": "<block type=\"oled_setup\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)"
         },
         {
           "id": "oled_print",
@@ -3166,7 +3268,7 @@
           ],
           "xmlExample": "<block type=\"oled_print\"><value name=\"X\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"Y\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.printAt(0, 0, \"Hello\", 1);\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.printAt(0, 0, \"Hello\", 1);\n  oled.display();"
         },
         {
           "id": "oled_canvas",
@@ -3186,7 +3288,7 @@
           ],
           "xmlExample": "<block type=\"oled_canvas\"><field name=\"DRAW\">R40,30,88,60;T40,30,64,10,88,30;F58,44,70,60</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.box(40, 30, 88, 60);\n  oled.triangle(40, 30, 64, 10, 88, 30);\n  oled.filledBox(58, 44, 70, 60);\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.box(40, 30, 88, 60);\n  oled.triangle(40, 30, 64, 10, 88, 30);\n  oled.filledBox(58, 44, 70, 60);\n  oled.display();"
         },
         {
           "id": "oled_shape",
@@ -3244,7 +3346,7 @@
           ],
           "xmlExample": "<block type=\"oled_shape\"><value name=\"X1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"Y1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"X2\"><shadow type=\"math_number\"><field name=\"NUM\">127</field></shadow></value><value name=\"Y2\"><shadow type=\"math_number\"><field name=\"NUM\">63</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.line(0, 0, 127, 63);\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.line(0, 0, 127, 63);\n  oled.display();"
         },
         {
           "id": "oled_image",
@@ -3316,7 +3418,7 @@
           ],
           "xmlExample": "<block type=\"oled_image\"><value name=\"X\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"Y\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n#include \"bitmaps.h\"\n  oled.image(smileman_bitmap, 0, 0);\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n#include \"bitmaps.h\"\n  oled.image(smileman_bitmap, 0, 0);\n  oled.display();"
         },
         {
           "id": "oled_face",
@@ -3408,7 +3510,7 @@
           ],
           "xmlExample": "<block type=\"oled_face\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n#include \"bitmaps.h\"\n  oled.face(face_eye_normal, face_eye_normal, face_mouth_smile);\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n#include \"bitmaps.h\"\n  oled.face(face_eye_normal, face_eye_normal, face_mouth_smile);\n  oled.display();"
         },
         {
           "id": "oled_action",
@@ -3454,7 +3556,7 @@
           ],
           "xmlExample": "<block type=\"oled_action\"><value name=\"LEVEL\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"OLED: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelOLED.h\"\nBrixelOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.clear();\n  oled.display();"
+          "codePattern": "#include <brx_oled.h>\nBrxOLED oled(0);   // 0 = 주소 자동(0x3C/0x3D)\n  oled.clear();\n  oled.display();"
         },
         {
           "id": "oledhan_setup",
@@ -3697,7 +3799,7 @@
           ],
           "xmlExample": "<block type=\"matrix_setup\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"Dot matrix: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelMatrix.h\"\nBrixelMatrix matrix(0, 0);   // 주소 자동(0x70~0x77)"
+          "codePattern": "#include <brx_ht16k33.h>\nBrxMatrix matrix(0, 0);   // 주소 자동(0x70~0x77)"
         },
         {
           "id": "matrix_picture",
@@ -3717,7 +3819,7 @@
           ],
           "xmlExample": "<block type=\"matrix_picture\"><field name=\"PIC\">01100110000000001111111100000000111111110000000011111111000000000111111000000000001111000000000000011000000000000000000000000000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"Dot matrix: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelMatrix.h\"\nBrixelMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.picture(\"01100110000000001111111100000000111111110000000011111111000000000111111000000000001111000000000000011000000000000000000000000000\");\n  matrix.show();"
+          "codePattern": "#include <brx_ht16k33.h>\nBrxMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.picture(\"01100110000000001111111100000000111111110000000011111111000000000111111000000000001111000000000000011000000000000000000000000000\");\n  matrix.show();"
         },
         {
           "id": "matrix_scroll",
@@ -3742,7 +3844,7 @@
           ],
           "xmlExample": "<block type=\"matrix_scroll\"><value name=\"TEXT\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"Dot matrix: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelMatrix.h\"\nBrixelMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.scrollText(\"Hello\", 100);"
+          "codePattern": "#include <brx_ht16k33.h>\nBrxMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.scrollText(\"Hello\", 100);"
         },
         {
           "id": "matrix_shape",
@@ -3814,7 +3916,7 @@
           ],
           "xmlExample": "<block type=\"matrix_shape\"><value name=\"X1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"Y1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"X2\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"Y2\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"Dot matrix: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelMatrix.h\"\nBrixelMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.dot(0, 0, 1);\n  matrix.show();"
+          "codePattern": "#include <brx_ht16k33.h>\nBrxMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.dot(0, 0, 1);\n  matrix.show();"
         },
         {
           "id": "matrix_action",
@@ -3854,7 +3956,7 @@
           ],
           "xmlExample": "<block type=\"matrix_action\"><value name=\"LEVEL\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <Adafruit_GFX.h>\n#ifndef BRIXEL_GFX\n#error \"Dot matrix: update Brixel Local Agent to 2.8.9 or later (로컬 에이전트를 2.8.9 이상으로 업데이트하세요)\"\n#endif\n#include \"BrixelMatrix.h\"\nBrixelMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.clear();\n  matrix.show();"
+          "codePattern": "#include <brx_ht16k33.h>\nBrxMatrix matrix(0, 0);   // 주소 자동(0x70~0x77) · 돌리기 0°\n  matrix.clear();\n  matrix.show();"
         }
       ]
     },
@@ -3911,7 +4013,7 @@
           ],
           "xmlExample": "<block type=\"ultrasonic_config\"><value name=\"ECHO_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"TRIG_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelUltrasonic.h>\nBrixelUltrasonic ultrasonic(7, 8, false);",
+          "codePattern": "#include <brx_hcsr04.h>\nBrxHCSR04 ultrasonic(7, 8, false);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -3984,7 +4086,7 @@
           ],
           "xmlExample": "<block type=\"dht_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelDHT.h>\nBrixelDHT dht(7, DHT11, false);",
+          "codePattern": "#include <brx_dht.h>\nBrxDHT dht(7, BRX_DHT11, false);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4078,7 +4180,7 @@
           ],
           "xmlExample": "<block type=\"dallas_temp_config\"><field name=\"PIN\">A0</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelWaterTemp.h>\nBrixelWaterTemp waterTemp(A0, false);",
+          "codePattern": "#include <brx_ds18b20.h>\nBrxWaterTemp waterTemp(A0, false);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4137,7 +4239,7 @@
           ],
           "xmlExample": "<block type=\"hx711_config\"><value name=\"DOUT_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"CLK_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelScale.h>\nBrixelScale weightScale(2, 3);",
+          "codePattern": "#include <brx_hx711.h>\nBrxScale weightScale(2, 3);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4247,7 +4349,7 @@
           ],
           "xmlExample": "<block type=\"rotary_config\"><value name=\"CLK_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"DT_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"SW_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRotary.h>\nBrixelRotary rotary(2, 3, 4);",
+          "codePattern": "#include <brx_rotary.h>\nBrxRotary rotary(2, 3, 4);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4329,7 +4431,7 @@
           ],
           "xmlExample": "<block type=\"thermistor_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelThermistor thermistor(0);",
+          "codePattern": "#include <brx_ntc.h>\nBrxNTC thermistor(0);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4434,7 +4536,7 @@
           ],
           "xmlExample": "<block type=\"pms_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelDust.h>\n#include <SoftwareSerial.h>\nSoftwareSerial dustSerial(2, 3);\nvoid dustSerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; dustSerial.begin(9600); }\n  dustSerial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrixelDust dust(dustSerial, dustSerialUse);\n}",
+          "codePattern": "#include <brx_pms7003.h>\n#include <SoftwareSerial.h>\nSoftwareSerial dustSerial(2, 3);\nvoid dustSerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; dustSerial.begin(9600); }\n  dustSerial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrxPMS7003 dust(dustSerial, dustSerialUse);\n}",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4502,7 +4604,7 @@
           ],
           "xmlExample": "<block type=\"mhz19_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelCO2.h>\n#include <SoftwareSerial.h>\nSoftwareSerial co2Serial(2, 3);\nvoid co2SerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; co2Serial.begin(9600); }\n  co2Serial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrixelCO2 co2(co2Serial, co2SerialUse);\n}",
+          "codePattern": "#include <brx_mhz19.h>\n#include <SoftwareSerial.h>\nSoftwareSerial co2Serial(2, 3);\nvoid co2SerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; co2Serial.begin(9600); }\n  co2Serial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrxMHZ19 co2(co2Serial, co2SerialUse);\n}",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4602,7 +4704,7 @@
           ],
           "xmlExample": "<block type=\"gravity_tds_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelTDS tdsMeter(1);",
+          "codePattern": "#include <brx_tds.h>\nBrxTDS tdsMeter(1);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4704,7 +4806,7 @@
           ],
           "xmlExample": "<block type=\"dfrobot_ph_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelPH phMeter(0);",
+          "codePattern": "#include <brx_ph.h>\nBrxPH phMeter(0);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -4913,7 +5015,7 @@
           ],
           "xmlExample": "<block type=\"turbidity_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelTurbidity turbidityMeter(0);",
+          "codePattern": "#include <brx_turbidity.h>\nBrxTurbidity turbidityMeter(0);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -5013,7 +5115,7 @@
           ],
           "xmlExample": "<block type=\"uv_sensor_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelUV uvMeter(0);",
+          "codePattern": "#include <brx_guva_s12sd.h>\nBrxGUVA uvMeter(0);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -5113,7 +5215,7 @@
           ],
           "xmlExample": "<block type=\"max4466_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAnalogSensors.h>\nBrixelSound soundMeter(0);",
+          "codePattern": "#include <brx_max4466.h>\nBrxMAX4466 soundMeter(0);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -5232,7 +5334,7 @@
           ],
           "xmlExample": "<block type=\"uwsonar_config\"><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelUnderwaterSonar.h>\n#include <SoftwareSerial.h>\nSoftwareSerial uwSerial(4, 3);\nvoid uwSerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; uwSerial.begin(115200); }\n  uwSerial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrixelUnderwaterSonar underwaterSonar(uwSerial, uwSerialUse, false);\n}",
+          "codePattern": "#include <brx_sen0598.h>\n#include <SoftwareSerial.h>\nSoftwareSerial uwSerial(4, 3);\nvoid uwSerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; uwSerial.begin(115200); }\n  uwSerial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrxSEN0598 underwaterSonar(uwSerial, uwSerialUse, false);\n}",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -5322,7 +5424,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelRTC.h>\nBrixelRTC rtcClock(2026, 12, 10, 2, 18, 34);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <brx_ds1307.h>\nBrxRTC rtcClock(2026, 12, 14, 18, 49, 24);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -5355,7 +5457,7 @@
           ],
           "xmlExample": "<block type=\"bmp280_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelBMP280.h>\nBrixelBMP280 pressureSensor;\n  if (pressureSensor.hPa() == 0) {"
+          "codePattern": "#include <brx_bmp280.h>\nBrxBMP280 pressureSensor;\n  if (pressureSensor.hPa() == 0) {"
         },
         {
           "id": "bmp280_cal",
@@ -5389,7 +5491,7 @@
           ],
           "xmlExample": "<block type=\"bmp280_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelBMP280.h>\nBrixelBMP280 pressureSensor;\n  pressureSensor.setHeight(0);"
+          "codePattern": "#include <brx_bmp280.h>\nBrxBMP280 pressureSensor;\n  pressureSensor.setHeight(0);"
         },
         {
           "id": "bx_mpu_get",
@@ -5434,7 +5536,7 @@
           ],
           "xmlExample": "<block type=\"bx_mpu_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMPU6050.h>\nBrixelMPU6050 gyroSensor;\n  if (gyroSensor.angleX() == 0) {"
+          "codePattern": "#include <brx_mpu6050.h>\nBrxMPU6050 gyroSensor;\n  if (gyroSensor.angleX() == 0) {"
         },
         {
           "id": "bx_mpu_cal",
@@ -5466,7 +5568,7 @@
           ],
           "xmlExample": "<block type=\"bx_mpu_cal\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMPU6050.h>\nBrixelMPU6050 gyroSensor;\n  gyroSensor.resetAngle();"
+          "codePattern": "#include <brx_mpu6050.h>\nBrxMPU6050 gyroSensor;\n  gyroSensor.resetAngle();"
         },
         {
           "id": "sgp30_get",
@@ -5495,7 +5597,7 @@
           ],
           "xmlExample": "<block type=\"sgp30_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSGP30.h>\nBrixelSGP30 airQuality;\n  if (airQuality.eco2() == 0) {"
+          "codePattern": "#include <brx_sgp30.h>\nBrxSGP30 airQuality;\n  if (airQuality.eco2() == 0) {"
         },
         {
           "id": "vl53l0x_get",
@@ -5524,7 +5626,7 @@
           ],
           "xmlExample": "<block type=\"vl53l0x_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelVL53L0X.h>\nBrixelVL53L0X laserDistance;\n  if (laserDistance.mm() == 0) {"
+          "codePattern": "#include <brx_vl53l0x.h>\nBrxVL53L0X laserDistance;\n  if (laserDistance.mm() == 0) {"
         },
         {
           "id": "vl53l0x_cal",
@@ -5556,7 +5658,7 @@
           ],
           "xmlExample": "<block type=\"vl53l0x_cal\"><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelVL53L0X.h>\nBrixelVL53L0X laserDistance;\n  laserDistance.calibrate(100);"
+          "codePattern": "#include <brx_vl53l0x.h>\nBrxVL53L0X laserDistance;\n  laserDistance.calibrate(100);"
         },
         {
           "id": "sht31_get",
@@ -5587,7 +5689,7 @@
           ],
           "xmlExample": "<block type=\"sht31_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSHT31.h>\nBrixelSHT31 sht31Sensor;\n  if (sht31Sensor.celsius() == 0) {"
+          "codePattern": "#include <brx_sht31.h>\nBrxSHT31 sht31Sensor;\n  if (sht31Sensor.celsius() == 0) {"
         },
         {
           "id": "i2c_weight_get",
@@ -5602,7 +5704,7 @@
           ],
           "xmlExample": "<block type=\"i2c_weight_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Wire.h>\nbyte i2cWeightAddress = 99;\nbyte i2cWeightData[3];\n// 버스 준비: Wire 를 아직 시작하지 않았으면 시작하고(setup 에 Wire.begin() 이 없어도 — 읽기 블록만 loop 에 둔 경우 — 동작하도록), 100kHz 로 맞춘다.\n//   (이 블록 묶음의 setups_ 는 arduino_setup 이 조립될 때 모인 것만 들어가므로, loop 안에서만 등록되는 초기화는 setup() 에 빠진다 — 그래서 여기서 스스로 시작한다.)\nvoid i2cWeightBus() {\n    static bool started = false;\n    if (!started) { Wire.begin(); started = true; }\n    Wire.setClock(100000);                                  // 이 모듈은 100kHz 로 읽는다(다른 라이브러리가 올려 둔 속도를 낮춘다)\n// I2C 무게센서: 모듈이 [상태 0xFF, 상위, 하위] 3바이트를 준다. 무게(g) = 상위*256 + 하위. 응답이 없거나 형식이 틀리면 -1.\nbool i2cWeightReadFrame() {\n    i2cWeightBus();                                         // Wire 시작(필요하면) + 100kHz\n    Wire.beginTransmission(i2cWeightAddress);\n    if (Wire.endTransmission() != 0) return false;          // 응답(ACK) 없음: 미연결·주소 틀림·모듈 부팅 직후\n…"
+          "codePattern": "#include <brx_weight_i2c.h>\nBrxWeightI2C weightModule(0x63);\n  if (weightModule.grams() == 0) {"
         },
         {
           "id": "bh1750_read",
@@ -5639,7 +5741,7 @@
           ],
           "xmlExample": "<block type=\"bh1750_read\" gap=\"10\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Wire.h>\n// BH1750 조도 센서: 처음 읽을 때 켜고 연속 측정(1 lx 모드)으로 둔다. 원시값 0~65535, 응답이 없으면 -1.\nlong bh1750ReadRaw(byte address) {\n    static bool started[2] = {false, false};                // [0x23, 0x5C] 각각 켰는지\n    byte slot = (address == 0x5C) ? 1 : 0;\n    if (!started[slot]) {\n        Wire.begin();\n        Wire.beginTransmission(address); Wire.write(0x01);  // 켜기\n        if (Wire.endTransmission() != 0) return -1;         // 응답 없음: 미연결·주소 틀림\n        Wire.beginTransmission(address); Wire.write(0x10);  // 연속 1 lx 모드(측정 120 ms)\n        Wire.endTransmission();\n        delay(180);                                          // 첫 측정이 끝날 때까지\n        started[slot] = true;\n    }\n    if (Wire.requestFrom((uint8_t)address, (uint8_t)2) != 2) { started[slot] = false; return -1; }\n    long high = Wire.read();\n    return (high << 8) | Wire.read();\n// lux = 원시값 / 1.2 (정수 부분). 응답이 없으면 -1.\n…"
+          "codePattern": "#include <brx_bh1750.h>\nBrxBH1750 lightSensor23(0x23);\n  if (lightSensor23.lux() == 0) {"
         },
         {
           "id": "color_sensor_get",
@@ -5674,7 +5776,7 @@
           ],
           "xmlExample": "<block type=\"color_sensor_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelColor.h>\nBrixelColor colorDetector;\n  if (colorDetector.red() == 0) {"
+          "codePattern": "#include <brx_tcs34725.h>\nBrxColor colorDetector;\n  if (colorDetector.red() == 0) {"
         },
         {
           "id": "color_sensor_is",
@@ -5711,7 +5813,7 @@
           ],
           "xmlExample": "<block type=\"color_sensor_is\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelColor.h>\nBrixelColor colorDetector;\n  if (colorDetector.is(COLOR_ID_RED)) {"
+          "codePattern": "#include <brx_tcs34725.h>\nBrxColor colorDetector;\n  if (colorDetector.is(COLOR_ID_RED)) {"
         },
         {
           "id": "color_sensor_cal",
@@ -5743,7 +5845,7 @@
           ],
           "xmlExample": "<block type=\"color_sensor_cal\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelColor.h>\nBrixelColor colorDetector;\n  colorDetector.calibrateWhite();"
+          "codePattern": "#include <brx_tcs34725.h>\nBrxColor colorDetector;\n  colorDetector.calibrateWhite();"
         },
         {
           "id": "mlx90614_get",
@@ -5776,7 +5878,7 @@
           ],
           "xmlExample": "<block type=\"mlx90614_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMLX90614.h>\nBrixelMLX90614 irThermometer;\n  if (irThermometer.objectC() == 0) {"
+          "codePattern": "#include <brx_mlx90614.h>\nBrxMLX90614 irThermometer;\n  if (irThermometer.objectC() == 0) {"
         },
         {
           "id": "apds9960_get",
@@ -5811,7 +5913,7 @@
           ],
           "xmlExample": "<block type=\"apds9960_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAPDS9960.h>\nBrixelAPDS9960 gestureSensor(false);\n  if (gestureSensor.proximity() == 0) {"
+          "codePattern": "#include <brx_apds9960.h>\nBrxAPDS9960 gestureSensor(false);\n  if (gestureSensor.proximity() == 0) {"
         },
         {
           "id": "apds9960_gesture",
@@ -5848,7 +5950,7 @@
           ],
           "xmlExample": "<block type=\"apds9960_gesture\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelAPDS9960.h>\nBrixelAPDS9960 gestureSensor(true);\n  if (gestureSensor.gesture(DIR_UP)) {"
+          "codePattern": "#include <brx_apds9960.h>\nBrxAPDS9960 gestureSensor(true);\n  if (gestureSensor.gesture(BRX_DIR_UP)) {"
         },
         {
           "id": "max30105_get",
@@ -5883,7 +5985,7 @@
           ],
           "xmlExample": "<block type=\"max30105_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelHeart.h>\nBrixelHeart heartSensor;\n  if (heartSensor.bpm() == 0) {"
+          "codePattern": "#include <brx_max30102.h>\nBrxHeart heartSensor;\n  if (heartSensor.bpm() == 0) {"
         },
         {
           "id": "max30105_sense",
@@ -5912,7 +6014,7 @@
           ],
           "xmlExample": "<block type=\"max30105_sense\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelHeart.h>\nBrixelHeart heartSensor;\n  if (heartSensor.finger()) {"
+          "codePattern": "#include <brx_max30102.h>\nBrxHeart heartSensor;\n  if (heartSensor.finger()) {"
         },
         {
           "id": "si7021_get",
@@ -5943,7 +6045,7 @@
           ],
           "xmlExample": "<block type=\"si7021_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSI7021.h>\nBrixelSI7021 si7021Sensor;\n  if (si7021Sensor.celsius() == 0) {"
+          "codePattern": "#include <brx_si7021.h>\nBrxSI7021 si7021Sensor;\n  if (si7021Sensor.celsius() == 0) {"
         }
       ]
     },
@@ -6001,7 +6103,7 @@
           ],
           "xmlExample": "<block type=\"servo_set\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin9(9);\n  servoPin9.angle(90);"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin9(9);\n  servoPin9.angle(90);"
         },
         {
           "id": "servo_get",
@@ -6037,7 +6139,7 @@
           ],
           "xmlExample": "<block type=\"servo_get\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"WHAT\">ANGLE</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin9(9);\n  if (servoPin9.value(0) == 0) {"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin9(9);\n  if (servoPin9.value(0) == 0) {"
         },
         {
           "id": "geekservo_360_set",
@@ -6074,7 +6176,7 @@
           ],
           "xmlExample": "<block type=\"geekservo_360_set\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin9(9, BRX_SERVO_GEEK360);\n  servoPin9.angle(0);"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin9(9, BRX_SERVO_GEEK360);\n  servoPin9.angle(0);"
         },
         {
           "id": "geekservo_5kg_wheel",
@@ -6113,7 +6215,7 @@
           ],
           "xmlExample": "<block type=\"geekservo_5kg_wheel\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">CW</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin9(9, BRX_SERVO_GEEK360);\n  servoPin9.wheel(0, 50);"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin9(9, BRX_SERVO_GEEK360);\n  servoPin9.wheel(0, 50);"
         },
         {
           "id": "green_geekservo_dc",
@@ -6152,7 +6254,7 @@
           ],
           "xmlExample": "<block type=\"green_geekservo_dc\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><field name=\"ACTION\">CW</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin9(9, BRX_SERVO_WHEEL);\n  servoPin9.wheel(0, 50);"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin9(9, BRX_SERVO_WHEEL);\n  servoPin9.wheel(0, 50);"
         },
         {
           "id": "geekservo_drive",
@@ -6218,7 +6320,7 @@
           ],
           "xmlExample": "<block type=\"geekservo_drive\"><field name=\"KIND\">GREEN</field><field name=\"MOVE\">FWD</field><value name=\"PIN_L\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"SPEED_L\"><shadow type=\"math_number\"><field name=\"NUM\">60</field></shadow></value><value name=\"PIN_R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"SPEED_R\"><shadow type=\"math_number\"><field name=\"NUM\">60</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServo.h>\nBrixelServo servoPin6(6, BRX_SERVO_WHEEL);\nBrixelServo servoPin9(9, BRX_SERVO_WHEEL);\n  servoPin6.wheel(0, 60);\n  servoPin9.wheel(1, 60);"
+          "codePattern": "#include <brx_servo.h>\nBrxServo servoPin6(6, BRX_SERVO_WHEEL);\nBrxServo servoPin9(9, BRX_SERVO_WHEEL);\n  servoPin6.wheel(0, 60);\n  servoPin9.wheel(1, 60);"
         },
         {
           "id": "pwmservo_config",
@@ -6248,7 +6350,7 @@
           ],
           "xmlExample": "<block type=\"pwmservo_config\"><field name=\"ADDR\">0x40</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServoDriver.h>\nBrixelServoDriver servoDriver(0x40);"
+          "codePattern": "#include <brx_pca9685.h>\nBrxServoDriver servoDriver(0x40);"
         },
         {
           "id": "pwmservo_set",
@@ -6287,7 +6389,7 @@
           ],
           "xmlExample": "<block type=\"pwmservo_set\"><value name=\"CHANNEL\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><field name=\"ACTION\">ANGLE</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelServoDriver.h>\nBrixelServoDriver servoDriver(0x40);\n  servoDriver.angle(0, 90);"
+          "codePattern": "#include <brx_pca9685.h>\nBrxServoDriver servoDriver(0x40);\n  servoDriver.angle(0, 90);"
         },
         {
           "id": "dcmotor_config",
@@ -6318,7 +6420,7 @@
           ],
           "xmlExample": "<block type=\"dcmotor_config\"><field name=\"NUM\">1</field><value name=\"PIN_A\"><shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow></value><value name=\"PIN_B\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelDCMotor.h>\nBrixelDCMotor dcMotor1(5, 6);",
+          "codePattern": "#include <brx_l9110.h>\nBrxL9110 dcMotor1(5, 6);",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -6400,7 +6502,7 @@
           ],
           "xmlExample": "<block type=\"pca9685_dcmotor_config\"><field name=\"ADDR\">0x40</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMotorDriver.h>\nBrixelMotorDriver motorDriver(0x40);"
+          "codePattern": "#include <brx_pca9685.h>\nBrxMotorDriver motorDriver(0x40);"
         },
         {
           "id": "pca9685_dcmotor_set",
@@ -6450,7 +6552,7 @@
           ],
           "xmlExample": "<block type=\"pca9685_dcmotor_set\"><field name=\"WHICH\">AB</field><field name=\"ACTION\">FWD</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMotorDriver.h>\nBrixelMotorDriver motorDriver(0x40);\n  motorDriver.run(BRX_MOTOR_AB, 0, 50);"
+          "codePattern": "#include <brx_pca9685.h>\nBrxMotorDriver motorDriver(0x40);\n  motorDriver.run(BRX_MOTOR_AB, 0, 50);"
         },
         {
           "id": "n20_config",
@@ -6537,7 +6639,7 @@
           ],
           "xmlExample": "<block type=\"n20_config\"><field name=\"WHICH\">A</field><value name=\"ENC_A\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"ENC_B\"><shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow></value><field name=\"GEAR\">30</field><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">65</field></shadow></value><value name=\"PPR\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RATIO\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMotorDriver.h>\nBrixelMotorDriver motorDriver(0x40);\n#include <BrixelN20.h>\nBrixelN20 n20A(motorDriver, BRX_MOTOR_A, 2, 4, 117.88, 65, false);   // 엔코더 A상, B상, 카운트/바퀴(1:30), 바퀴 지름 mm, 반전\n  n20A.begin();   // N20 A 엔코더 켜기",
+          "codePattern": "#include <brx_pca9685.h>\nBrxMotorDriver motorDriver(0x40);\n#include <brx_n20.h>\nBrxN20 n20A(motorDriver, BRX_MOTOR_A, 2, 4, 117.88, 65, false);   // 엔코더 A상, B상, 카운트/바퀴(1:30), 바퀴 지름 mm, 반전\n  n20A.begin();   // N20 A 엔코더 켜기",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -6825,7 +6927,7 @@
           ],
           "xmlExample": "<block type=\"stepper_config\"><field name=\"NUM\">1</field><field name=\"KIND\">A4988</field><value name=\"DIR\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"STEP\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"SPR\"><shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow></value><value name=\"IN1\"><shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow></value><value name=\"IN2\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"IN3\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"IN4\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelStepper.h>\nBrixelStepper stepMotor1(BRX_STEP_A4988, 8, 9, 0, 0, 200);   // A4988 · DIR STEP · 1회전 스텝",
+          "codePattern": "#include <brx_stepper.h>\nBrxStepper stepMotor1(BRX_STEP_A4988, 8, 9, 0, 0, 200);   // A4988 · DIR STEP · 1회전 스텝",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -7018,7 +7120,7 @@
           ],
           "xmlExample": "<block type=\"sts_bus\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\n}"
         },
         {
           "id": "sts_servo_set",
@@ -7060,7 +7162,7 @@
           ],
           "xmlExample": "<block type=\"sts_servo_set\"><field name=\"ACTION\">GO</field><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"DEG\"><shadow type=\"math_number\"><field name=\"NUM\">180</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\n  stsBus.servoGo(1, 180, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\n  stsBus.servoGo(1, 180, 50);\n}"
         },
         {
           "id": "sts_servo_get",
@@ -7102,7 +7204,7 @@
           ],
           "xmlExample": "<block type=\"sts_servo_get\"><value name=\"ID\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><field name=\"WHAT\">ANGLE</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\n  if (stsBus.servoValue(1, BRX_STS_ANGLE) == 0) {\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\n  if (stsBus.servoValue(1, BRX_STS_ANGLE) == 0) {\n}"
         },
         {
           "id": "sts_car_config",
@@ -7162,7 +7264,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_config\"><value name=\"ID_L\"><shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow></value><value name=\"ID_R\"><shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow></value><value name=\"DIA\"><shadow type=\"math_number\"><field name=\"NUM\">66.1</field></shadow></value><value name=\"TRACK\"><shadow type=\"math_number\"><field name=\"NUM\">98.3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus, 5, false, 6, false, 66.1, 98.3);   // 왼쪽 ID, 반전, 오른쪽 ID, 반전, 바퀴 지름 mm, 바퀴 간격 mm\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus, 5, false, 6, false, 66.1, 98.3);   // 왼쪽 ID, 반전, 오른쪽 ID, 반전, 바퀴 지름 mm, 바퀴 간격 mm\n}"
         },
         {
           "id": "sts_car_move",
@@ -7220,7 +7322,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_move\"><field name=\"MOVE\">F</field><value name=\"AMOUNT\"><shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow></value><field name=\"UNIT\">CM</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.move(BRX_CAR_F, 20, BRX_CAR_CM, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.move(BRX_CAR_F, 20, BRX_CAR_CM, 50);\n}"
         },
         {
           "id": "sts_car_run",
@@ -7257,7 +7359,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_run\"><field name=\"MOVE\">F</field><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.run(BRX_CAR_F, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.run(BRX_CAR_F, 50);\n}"
         },
         {
           "id": "sts_car_wheels",
@@ -7283,7 +7385,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_wheels\"><value name=\"LEFT\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value><value name=\"RIGHT\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.wheels(50, 30);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.wheels(50, 30);\n}"
         },
         {
           "id": "sts_car_stop",
@@ -7311,7 +7413,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_stop\"><field name=\"ACTION\">STOP</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.stop();\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.stop();\n}"
         },
         {
           "id": "sts_car_get",
@@ -7350,7 +7452,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_get\"><field name=\"WHAT\">DIST</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  if (stsCar.value(BRX_CAR_DIST) == 0) {\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  if (stsCar.value(BRX_CAR_DIST) == 0) {\n}"
         },
         {
           "id": "sts_car_set",
@@ -7385,7 +7487,7 @@
           ],
           "xmlExample": "<block type=\"sts_car_set\"><field name=\"WHAT\">ACC</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.set(BRX_CAR_SET_ACC, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSCar stsCar(stsBus);   // 브릭셀카 기본값(왼쪽 ID 5 · 오른쪽 ID 6 · 바퀴 66.1 mm · 간격 98.3 mm)\n  stsCar.set(BRX_CAR_SET_ACC, 50);\n}"
         },
         {
           "id": "sts_arm_config",
@@ -7406,7 +7508,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_config\"><value name=\"FIRST\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus, 1);   // 관절 ID 1 ~ +5\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus, 1);   // 관절 ID 1 ~ +5\n}"
         },
         {
           "id": "sts_arm_joint",
@@ -7452,7 +7554,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_joint\"><field name=\"JOINT\">0</field><value name=\"DEG\"><shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.joint(0, 30, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.joint(0, 30, 50);\n}"
         },
         {
           "id": "sts_arm_pose",
@@ -7503,7 +7605,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_pose\"><value name=\"A0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A3\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A4\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"A5\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.pose(0, 0, 0, 0, 0, 0, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.pose(0, 0, 0, 0, 0, 0, 50);\n}"
         },
         {
           "id": "sts_arm_grip",
@@ -7535,7 +7637,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_grip\"><field name=\"ACTION\">OPEN</field><value name=\"PCT\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.gripper(BRX_ARM_GRIP_OPEN, 100);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.gripper(BRX_ARM_GRIP_OPEN, 100);\n}"
         },
         {
           "id": "sts_arm_memory",
@@ -7578,7 +7680,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_memory\"><field name=\"ACTION\">SAVE</field><value name=\"N\"><shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow></value><value name=\"SPEED\"><shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.memory(BRX_ARM_MEM_SAVE, 1, 50);\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  stsArm.memory(BRX_ARM_MEM_SAVE, 1, 50);\n}"
         },
         {
           "id": "sts_arm_get",
@@ -7619,7 +7721,7 @@
           ],
           "xmlExample": "<block type=\"sts_arm_get\"><field name=\"WHAT\">0</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelSTS.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrixelSTSBus stsBus(Serial, brxStsStart);\nBrixelSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  if (stsArm.value(0) == 0) {\n}"
+          "codePattern": "#include <brx_sts3215.h>\nvoid brxStsStart() {   // 시리얼 서보 버스 시작(처음 쓸 때 한 번)\n  Serial.begin(1000000);\nBrxSTSBus stsBus(Serial, brxStsStart);\nBrxSTSArm stsArm(stsBus);   // 관절 ID 1~6(SO-ARM101)\n  if (stsArm.value(0) == 0) {\n}"
         }
       ]
     },
@@ -7664,7 +7766,7 @@
           ],
           "xmlExample": "<block type=\"bx_buzzer_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow></value><value name=\"BPM\"><shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelBuzzer.h>\nBrixelBuzzer buzzerPlayer(7, 120);   // 핀, 빠르기(BPM)",
+          "codePattern": "#include <brx_buzzer.h>\nBrxBuzzer buzzerPlayer(7, 120);   // 핀, 빠르기(BPM)",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -7851,7 +7953,7 @@
           ],
           "xmlExample": "<block type=\"bx_mp3_config\"><value name=\"TX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow></value><value name=\"RX_PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelMP3.h>\n#include <SoftwareSerial.h>\nSoftwareSerial mp3Serial(2, 3);\nvoid mp3SerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; mp3Serial.begin(9600); }\n  mp3Serial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrixelMP3 mp3Player(mp3Serial, mp3SerialUse);\n}",
+          "codePattern": "#include <brx_kt403a.h>\n#include <SoftwareSerial.h>\nSoftwareSerial mp3Serial(2, 3);\nvoid mp3SerialUse() {   // 처음이면 시리얼 시작, 읽기 전에 이 센서를 듣게\n  static bool begun = false;\n  if (!begun) { begun = true; mp3Serial.begin(9600); }\n  mp3Serial.listen();   // SoftwareSerial 은 한 번에 하나만 듣는다\nBrxKT403A mp3Player(mp3Serial, mp3SerialUse);\n}",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -8160,7 +8262,7 @@
           ],
           "xmlExample": "<block type=\"bx_ir_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelIR.h>\nBrixelIR irRemote(11);   // IR 리모컨 받는 핀\n  brxCommLoop();   // 통신 장치: 새 바퀴 + 들어온 신호 받아 두기(BrixelComm)",
+          "codePattern": "#include <BrixelComm.h>\n#include <brx_ir.h>\nBrxIR irRemote(11);   // IR 리모컨 받는 핀\n  brxCommLoop();   // 통신 장치: 새 바퀴 + 들어온 신호 받아 두기(BrixelComm)",
           "dependency": {
             "role": "setup",
             "required_in": "SETUP",
@@ -8295,7 +8397,7 @@
           ],
           "xmlExample": "<block type=\"bx_irtx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelIR.h>\nBrixelIRSend irSender(3);   // IR 송신기 핀(이 보드는 3번 고정 — 타이머가 정한다)"
+          "codePattern": "#include <BrixelComm.h>\n#include <brx_ir.h>\nBrxIRSend irSender(3);   // IR 송신기 핀(이 보드는 3번 고정 — 타이머가 정한다)"
         },
         {
           "id": "bx_irtx_send",
@@ -8361,7 +8463,7 @@
           ],
           "xmlExample": "<block type=\"bx_irtx_send\"><field name=\"BUTTON\">5</field></block>",
           "codeBoard": "uno",
-          "codePattern": "#include <BrixelIR.h>\nBrixelIRSend irSender(3);   // IR 송신기 — 이 보드는 3번 핀 고정\n  irSender.send(5);"
+          "codePattern": "#include <BrixelComm.h>\n#include <brx_ir.h>\nBrxIRSend irSender(3);   // IR 송신기 — 이 보드는 3번 핀 고정\n  irSender.send(5);"
         },
         {
           "id": "bx_rf_tx_config",
@@ -8384,7 +8486,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"bx_rf_tx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow></value></block>",
@@ -8418,7 +8519,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"bx_rf_send\"><value name=\"MESSAGE\"><shadow type=\"text\"><field name=\"TEXT\">Hello</field></shadow></value></block>",
@@ -8450,7 +8550,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"bx_rf_rx_config\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>",
@@ -8480,7 +8579,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"bx_rf_received\"/>",
@@ -8506,7 +8604,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"bx_rf_message\"/>",
@@ -8694,7 +8791,7 @@
           ],
           "xmlExample": "<block type=\"huskylens_setup_i2c\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <Wire.h>\n#include \"HUSKYLENS.h\"\nHUSKYLENS huskylens;\n  Wire.begin();\n  while (!huskylens.begin(Wire)) {\n    Serial.println(F(\"HuskyLens I2C connection failed!\"));\n    delay(100);\n  }"
+          "codePattern": "#include <Wire.h>\n#include <brx_huskylens.h>\nBrxHuskyLens huskylens;\n  Wire.begin();\n  for (unsigned long t0 = millis(); !huskylens.begin(Wire) && millis() - t0 < 10000; delay(100)) {\n    Serial.println(F(\"HuskyLens I2C connection failed!\"));\n  }"
         },
         {
           "id": "huskylens_setup_serial",
@@ -8720,7 +8817,7 @@
           ],
           "xmlExample": "<block type=\"huskylens_setup_serial\"><value name=\"RX\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"TX\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "#include \"HUSKYLENS.h\"\nHUSKYLENS huskylens;\n#if defined(ESP32)\nHardwareSerial huskySerial(1);\n#elif defined(ARDUINO_ARCH_RP2040)\n#define huskySerial Serial1\n#else\n#include <SoftwareSerial.h>\nSoftwareSerial huskySerial(10, 11);\n#endif\n  #if defined(ESP32)\n  huskySerial.begin(9600, SERIAL_8N1, 10, 11);\n#elif defined(ARDUINO_ARCH_RP2040)\n  Serial1.setRX(10); Serial1.setTX(11); Serial1.begin(9600);\n#else\n  huskySerial.begin(9600);\n#endif\n  while (!huskylens.begin(huskySerial)) {\n…"
+          "codePattern": "#include <brx_huskylens.h>\nBrxHuskyLens huskylens;\n#if defined(ESP32)\nHardwareSerial huskySerial(1);\n#elif defined(ARDUINO_ARCH_RP2040)\n#define huskySerial Serial1\n#else\n#include <SoftwareSerial.h>\nSoftwareSerial huskySerial(10, 11);\n#endif\n  #if defined(ESP32)\n  huskySerial.begin(9600, SERIAL_8N1, 10, 11);\n#elif defined(ARDUINO_ARCH_RP2040)\n  Serial1.setRX(10); Serial1.setTX(11); Serial1.begin(9600);\n#else\n  huskySerial.begin(9600);\n#endif\n  for (unsigned long t0 = millis(); !huskylens.begin(huskySerial) && millis() - t0 < 10000; delay(100)) {\n…"
         },
         {
           "id": "huskylens_set_algorithm",
@@ -8762,7 +8859,7 @@
           ],
           "xmlExample": "<block type=\"huskylens_set_algorithm\"/>",
           "codeBoard": "uno",
-          "codePattern": "  huskylens.writeAlgorithm(ALGORITHM_FACE_RECOGNITION);"
+          "codePattern": "  huskylens.writeAlgorithm(BRX_ALGORITHM_FACE_RECOGNITION);"
         },
         {
           "id": "huskylens_request",
@@ -8900,7 +8997,7 @@
           ],
           "xmlExample": "<block type=\"huskylens_block_info\"/>",
           "codeBoard": "uno",
-          "codePattern": "HUSKYLENSResult _huskylens_getCenterBlock() {\n  int32_t distMin = INT32_MAX;\n  int16_t indexMin = -1;\n  for (int i = 0; i < huskylens.countBlocks(); i++) {\n    HUSKYLENSResult r = huskylens.readDirect(i);\n    if (r.command == 0x2B) { // COMMAND_RETURN_BLOCK\n      int32_t dist = sq(r.xCenter - 160) + sq(r.yCenter - 120);\n      if (dist < distMin) { distMin = dist; indexMin = i; }\n    }\n  return (indexMin >= 0) ? huskylens.readDirect(indexMin) : HUSKYLENSResult();\n  if (_huskylens_getCenterBlock().xCenter == 0) {\n  }\n}"
+          "codePattern": "BrxHuskyResult _huskylens_getCenterBlock() {\n  int32_t distMin = INT32_MAX;\n  int16_t indexMin = -1;\n  for (int i = 0; i < huskylens.count(); i++) {\n    BrxHuskyResult r = huskylens.readDirect(i);\n    if (r.command == BRX_COMMAND_RETURN_BLOCK) {\n      int32_t dist = sq((int32_t)r.xCenter - 160) + sq((int32_t)r.yCenter - 120);\n      if (dist < distMin) { distMin = dist; indexMin = i; }\n    }\n  return (indexMin >= 0) ? huskylens.readDirect(indexMin) : huskylens.readDirect(-1);   // 없으면 값이 모두 -1\n  if (_huskylens_getCenterBlock().xCenter == 0) {\n  }\n}"
         },
         {
           "id": "huskylens_block_info_by_id",
@@ -8973,7 +9070,7 @@
           ],
           "xmlExample": "<block type=\"huskylens_arrow_info\"/>",
           "codeBoard": "uno",
-          "codePattern": "HUSKYLENSResult _huskylens_getCenterArrow() {\n  int32_t distMin = INT32_MAX;\n  int16_t indexMin = -1;\n  for (int i = 0; i < huskylens.countArrows(); i++) {\n    HUSKYLENSResult r = huskylens.readDirect(i);\n    if (r.command == 0x2C) { // COMMAND_RETURN_ARROW\n      int32_t dist = sq((r.xOrigin + r.xTarget)/2 - 160) + sq((r.yOrigin + r.yTarget)/2 - 120);\n      if (dist < distMin) { distMin = dist; indexMin = i; }\n    }\n  return (indexMin >= 0) ? huskylens.readDirect(indexMin) : HUSKYLENSResult();\n  if (_huskylens_getCenterArrow().xOrigin == 0) {\n  }\n}"
+          "codePattern": "BrxHuskyResult _huskylens_getCenterArrow() {\n  int32_t distMin = INT32_MAX;\n  int16_t indexMin = -1;\n  for (int i = 0; i < huskylens.count(); i++) {\n    BrxHuskyResult r = huskylens.readDirect(i);\n    if (r.command == BRX_COMMAND_RETURN_ARROW) {\n      int32_t dist = sq((int32_t)(r.xOrigin + r.xTarget)/2 - 160) + sq((int32_t)(r.yOrigin + r.yTarget)/2 - 120);\n      if (dist < distMin) { distMin = dist; indexMin = i; }\n    }\n  return (indexMin >= 0) ? huskylens.readDirect(indexMin) : huskylens.readDirect(-1);   // 없으면 값이 모두 -1\n  if (_huskylens_getCenterArrow().xOrigin == 0) {\n  }\n}"
         },
         {
           "id": "huskylens_arrow_info_by_id",
@@ -9972,7 +10069,6 @@
           "boards": [
             "esp32",
             "esp32cam",
-            "esp32c3",
             "esp32s3",
             "picow",
             "pico2w"
@@ -10051,7 +10147,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3",
             "picow",
             "pico2w"
@@ -10079,7 +10174,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3",
             "picow",
             "pico2w"
@@ -10112,7 +10206,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3",
             "picow",
             "pico2w"
@@ -10143,7 +10236,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3",
             "picow",
             "pico2w"
@@ -10562,7 +10654,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_TmtzA1GgvaznEJwW = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_TmtzA1GgvaznEJwW == 0) {\n    }\n    _mbitEv_TmtzA1GgvaznEJwW = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_RUETfKgPwJwqBW = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_RUETfKgPwJwqBW == 0) {\n    }\n    _mbitEv_RUETfKgPwJwqBW = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10608,7 +10700,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_kSBR8a3E6kkz = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_kSBR8a3E6kkz == 0) {\n    }\n    _mbitEv_kSBR8a3E6kkz = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_OOJ6AAbABSie = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_OOJ6AAbABSie == 0) {\n    }\n    _mbitEv_OOJ6AAbABSie = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10684,7 +10776,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_QYvAUbwD1O4oC32b = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_QYvAUbwD1O4oC32b == 0) {\n    }\n    _mbitEv_QYvAUbwD1O4oC32b = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_BJvFdLVa5e0pC88w = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_BJvFdLVa5e0pC88w == 0) {\n    }\n    _mbitEv_BJvFdLVa5e0pC88w = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10759,7 +10851,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_LmE3LjNflT5jBzBd = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_LmE3LjNflT5jBzBd == 0xFFFFFFFFUL) _mbitCnt_LmE3LjNflT5jBzBd = _c;\n    if (_c != _mbitCnt_LmE3LjNflT5jBzBd) {\n      _mbitCnt_LmE3LjNflT5jBzBd = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_i41dsjDeO9QUE = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_i41dsjDeO9QUE == 0xFFFFFFFFUL) _mbitCnt_i41dsjDeO9QUE = _c;\n    if (_c != _mbitCnt_i41dsjDeO9QUE) {\n      _mbitCnt_i41dsjDeO9QUE = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -10855,7 +10947,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_H9dx73b36bwsU8np = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_H9dx73b36bwsU8np == 0xFFFFFFFFUL) _mbitCnt_H9dx73b36bwsU8np = _c;\n    if (_c != _mbitCnt_H9dx73b36bwsU8np) {\n      _mbitCnt_H9dx73b36bwsU8np = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_Gd5xRitOygzCF = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_Gd5xRitOygzCF == 0xFFFFFFFFUL) _mbitCnt_Gd5xRitOygzCF = _c;\n    if (_c != _mbitCnt_Gd5xRitOygzCF) {\n      _mbitCnt_Gd5xRitOygzCF = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",
@@ -11487,7 +11579,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_model_setup\"><value name=\"MODEL_NAME\"><shadow type=\"text\"><field name=\"TEXT\">my_model</field></shadow></value><value name=\"ARENA_SIZE\"><shadow type=\"math_number\"><field name=\"NUM\">10000</field></shadow></value></block>",
@@ -11522,7 +11613,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_model_info\"/>",
@@ -11552,7 +11642,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_collect_imu\"><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">5000</field></shadow></value><value name=\"LABEL\"><shadow type=\"text\"><field name=\"TEXT\">gesture1</field></shadow></value></block>",
@@ -11587,7 +11676,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_collect_analog\"><value name=\"PIN\"><shadow type=\"math_number\"><field name=\"NUM\">34</field></shadow></value><value name=\"SAMPLES\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value><value name=\"RATE\"><shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow></value></block>",
@@ -11617,7 +11705,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_collect_sound\"><value name=\"DURATION\"><shadow type=\"math_number\"><field name=\"NUM\">1000</field></shadow></value><value name=\"LABEL\"><shadow type=\"text\"><field name=\"TEXT\">sound1</field></shadow></value></block>",
@@ -11635,7 +11722,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_inference_start\"/>",
@@ -11654,7 +11740,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_classification_result\"/>",
@@ -11673,7 +11758,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_confidence\"/>",
@@ -11699,7 +11783,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_result_is\"><value name=\"CLASS_NAME\"><shadow type=\"text\"><field name=\"TEXT\">gesture1</field></shadow></value></block>",
@@ -11718,7 +11801,6 @@
             "esp32",
             "esp32cam",
             "esp32s2",
-            "esp32c3",
             "esp32s3"
           ],
           "xmlExample": "<block type=\"tinyml_anomaly_detected\"/>",

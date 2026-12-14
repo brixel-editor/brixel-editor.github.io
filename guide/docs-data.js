@@ -345,6 +345,13 @@ var DOCS_DATA = {
           { id: 'neopixel_level', name: '네오픽셀 밝기 ( ) %', params: ['LEVEL'], output: null, description: '0~100 %. 이 블록이 없으면 30 % 로 시작(최대는 눈부시고 USB 전류가 많다).' },
           { id: 'neopixel_fx', name: '네오픽셀 효과 [ ] 색 [ ] 속도 ( ) ms 횟수 ( )', params: ['EFFECT', 'COLOR', 'WAIT', 'TIMES'], output: null, description: '차례로 켜기·끄기 · 한 개 이동(→ ← 왕복) · 무작위 켜기·끄기·반짝 · 무지개 · 숨쉬기 · 색 돌리기(→ ←). 끝날 때까지 기다립니다.' }
         ]
+      },
+      {
+        label: 'RGB LED',
+        blocks: [
+          { id: 'rgbled_color', name: 'RGB LED 핀 R ( ) G ( ) B ( ) 색 [색]', params: ['R', 'G', 'B', 'COLOR'], output: null, description: '핀 세 개를 정하고 고른 색으로 켭니다. 검은색 = 끄기. 기본 핀은 9·10·11 이고 보드에 맞게 바꾸세요(ESP32 는 9~11번을 못 씁니다).' },
+          { id: 'rgbled_rgb', name: 'RGB LED 핀 R ( ) G ( ) B ( ) 값 ( , , )', params: ['R', 'G', 'B', 'RED', 'GREEN', 'BLUE'], output: null, description: '빨강·초록·파랑 밝기를 차례로 0~255 로 넣습니다. (255, 255, 255) = 흰색 · (0, 0, 0) = 끄기. 변수·센서 값도 됩니다.' }
+        ]
       }
     ],
     tips: ['LCD I2C 주소는 보통 0x27 또는 0x3F', 'NeoPixel은 5V 전원 필요, 데이터 핀에 470옴 저항 권장']

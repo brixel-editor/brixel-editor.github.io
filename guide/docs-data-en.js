@@ -346,6 +346,13 @@ var DOCS_DATA = {
           { id: 'neopixel_level', name: 'NeoPixel brightness ( ) %', params: ['LEVEL'], output: null, description: '0 to 100 %. Without this block it starts at 30 % (full brightness is dazzling and draws a lot of USB current).' },
           { id: 'neopixel_fx', name: 'NeoPixel effect [ ] color [ ] speed ( ) ms times ( )', params: ['EFFECT', 'COLOR', 'WAIT', 'TIMES'], output: null, description: 'Light up/turn off one by one · one light moves (→ ← back and forth) · random on/off/blink · rainbow · breathe · spin colors (→ ←). Waits until it ends.' }
         ]
+      },
+      {
+        label: 'RGB LED',
+        blocks: [
+          { id: 'rgbled_color', name: 'RGB LED pins R ( ) G ( ) B ( ) color [color]', params: ['R', 'G', 'B', 'COLOR'], output: null, description: 'Set the three pins and light the LED in the color you pick. Black = off. Default pins are 9, 10, 11; change them to suit your board (on ESP32, pins 9 to 11 cannot be used).' },
+          { id: 'rgbled_rgb', name: 'RGB LED pins R ( ) G ( ) B ( ) values ( , , )', params: ['R', 'G', 'B', 'RED', 'GREEN', 'BLUE'], output: null, description: 'Red, green and blue brightness in order, 0 to 255 each. (255, 255, 255) = white, (0, 0, 0) = off. Variables and sensor values work too.' }
+        ]
       }
     ],
     tips: ['LCD I2C address is usually 0x27 or 0x3F', 'NeoPixel requires 5V power, 470Ω resistor recommended on data pin']
