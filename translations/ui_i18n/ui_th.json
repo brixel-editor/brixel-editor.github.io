@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 เริ่มการจำลองแล้ว — ทำงานบนบอร์ดบนหน้าจอ ไม่ใช่บอร์ดจริง",
   "circuitSimStoppedLog": "🧪 หยุดการจำลองแล้ว",
   "circuitPanelOnboard": "บนบอร์ด",
+  "circuitPanelPickBoard": "เลือกบอร์ดสำหรับภาพวงจร",
+  "circuitPanelBoardPin": "บนบอร์ดนี้: {p}",
   "circuitSimSoundOn": "เปิดเสียงบัซเซอร์",
   "circuitSimSoundOff": "ปิดเสียงบัซเซอร์",
   "circuitSimStart": "เริ่มการจำลอง",

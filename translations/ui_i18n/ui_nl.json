@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulatie gestart. Hij draait op het bord op het scherm, niet op een echt bord.",
   "circuitSimStoppedLog": "🧪 Simulatie gestopt.",
   "circuitPanelOnboard": "Op het bord",
+  "circuitPanelPickBoard": "Kies het bord voor de schakeltekening",
+  "circuitPanelBoardPin": "Op dit bord: {p}",
   "circuitSimSoundOn": "Zoemergeluid aanzetten",
   "circuitSimSoundOff": "Zoemergeluid uitzetten",
   "circuitSimStart": "Simulatie starten",

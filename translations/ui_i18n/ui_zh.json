@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 模拟已开始——它在屏幕里的开发板上运行，不是真正的开发板。",
   "circuitSimStoppedLog": "🧪 模拟已停止。",
   "circuitPanelOnboard": "在开发板上",
+  "circuitPanelPickBoard": "选择电路图使用的开发板",
+  "circuitPanelBoardPin": "在这块开发板上：{p}",
   "circuitSimSoundOn": "打开蜂鸣器声音",
   "circuitSimSoundOff": "关闭蜂鸣器声音",
   "circuitSimStart": "开始模拟",

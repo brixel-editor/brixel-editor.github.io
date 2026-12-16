@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 シミュレーションを始めました — 実際のボードではなく、画面の中のボードで動きます。",
   "circuitSimStoppedLog": "🧪 シミュレーションを止めました。",
   "circuitPanelOnboard": "ボードについている",
+  "circuitPanelPickBoard": "回路の絵に使うボードを選ぶ",
+  "circuitPanelBoardPin": "このボードでは {p}",
   "circuitSimSoundOn": "ブザーの音をオンにする",
   "circuitSimSoundOff": "ブザーの音をオフにする",
   "circuitSimStart": "シミュレーションを始める",

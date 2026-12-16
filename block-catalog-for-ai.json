@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-15 · 웹 에디터 1.6.7). categories = 도구 상자에 보이는 블록(359) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
-  "generated_at": "2026-12-15",
-  "editor_version": "1.6.7",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-16 · 웹 에디터 1.6.8). categories = 도구 상자에 보이는 블록(359) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "generated_at": "2026-12-16",
+  "editor_version": "1.6.8",
   "boards": [
     "uno",
     "nano",
@@ -443,7 +443,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_9aYMQQjUrFtOE4__OP3k = false;\n    static NonBlockTimer __timeout_9aYMQQjUrFtOE4__OP3k;\n    if (!__timeout_done_9aYMQQjUrFtOE4__OP3k && __timeout_9aYMQQjUrFtOE4__OP3k.check(3000)) {\n      __timeout_done_9aYMQQjUrFtOE4__OP3k = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_f_Nog_X_lsW__ScrjKLE = false;\n    static NonBlockTimer __timeout_f_Nog_X_lsW__ScrjKLE;\n    if (!__timeout_done_f_Nog_X_lsW__ScrjKLE && __timeout_f_Nog_X_lsW__ScrjKLE.check(3000)) {\n      __timeout_done_f_Nog_X_lsW__ScrjKLE = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -2407,7 +2407,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_nZ_aV_ZLXw__RHBruz4_;\n  if (__mavg_nZ_aV_ZLXw__RHBruz4_.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg___zj___ZU__XG_V_au3M;\n  if (__mavg___zj___ZU__XG_V_au3M.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -3095,16 +3095,7 @@
           ],
           "shape": "statement",
           "boards": [
-            "uno",
-            "nano",
-            "mega",
-            "microbitv2",
-            "esp32s2",
-            "esp32s3",
-            "pico",
-            "picow",
-            "pico2",
-            "pico2w"
+            "all"
           ],
           "xmlExample": "<block type=\"rgbled_color\"><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"COLOR\"><shadow type=\"colour_picker_custom\"><field name=\"COLOUR\">#ff0000</field></shadow></value></block>",
           "codeBoard": "uno",
@@ -3150,16 +3141,7 @@
           ],
           "shape": "statement",
           "boards": [
-            "uno",
-            "nano",
-            "mega",
-            "microbitv2",
-            "esp32s2",
-            "esp32s3",
-            "pico",
-            "picow",
-            "pico2",
-            "pico2w"
+            "all"
           ],
           "xmlExample": "<block type=\"rgbled_rgb\"><value name=\"R\"><shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow></value><value name=\"G\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow></value><value name=\"RED\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"GREEN\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value><value name=\"BLUE\"><shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow></value></block>",
           "codeBoard": "uno",
@@ -5426,7 +5408,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <brx_ds1307.h>\nBrxRTC rtcClock(2026, 12, 15, 8, 53, 3);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <brx_ds1307.h>\nBrxRTC rtcClock(2026, 12, 16, 21, 51, 53);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -10656,7 +10638,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_Jy55K3WtTZ5H = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_Jy55K3WtTZ5H == 0) {\n    }\n    _mbitEv_Jy55K3WtTZ5H = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_ZqEXTuHqEsm2TWBC = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_ZqEXTuHqEsm2TWBC == 0) {\n    }\n    _mbitEv_ZqEXTuHqEsm2TWBC = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10702,7 +10684,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_tfzoNi2MPpQmn = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_tfzoNi2MPpQmn == 0) {\n    }\n    _mbitEv_tfzoNi2MPpQmn = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_L9ivfBsksPGGNBd = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_L9ivfBsksPGGNBd == 0) {\n    }\n    _mbitEv_L9ivfBsksPGGNBd = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10778,7 +10760,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_6FlKaCjfjtSim = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_6FlKaCjfjtSim == 0) {\n    }\n    _mbitEv_6FlKaCjfjtSim = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_zyZ7GxvuLDFntaRI = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_zyZ7GxvuLDFntaRI == 0) {\n    }\n    _mbitEv_zyZ7GxvuLDFntaRI = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10853,7 +10835,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_kJmyVVmbnZ16E = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_kJmyVVmbnZ16E == 0xFFFFFFFFUL) _mbitCnt_kJmyVVmbnZ16E = _c;\n    if (_c != _mbitCnt_kJmyVVmbnZ16E) {\n      _mbitCnt_kJmyVVmbnZ16E = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_pR6rmzOK5QH5IUW0 = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_pR6rmzOK5QH5IUW0 == 0xFFFFFFFFUL) _mbitCnt_pR6rmzOK5QH5IUW0 = _c;\n    if (_c != _mbitCnt_pR6rmzOK5QH5IUW0) {\n      _mbitCnt_pR6rmzOK5QH5IUW0 = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -10949,7 +10931,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_L4BNhfotmk5hJ = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_L4BNhfotmk5hJ == 0xFFFFFFFFUL) _mbitCnt_L4BNhfotmk5hJ = _c;\n    if (_c != _mbitCnt_L4BNhfotmk5hJ) {\n      _mbitCnt_L4BNhfotmk5hJ = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_ArDKTJg4XLaAi = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_ArDKTJg4XLaAi == 0xFFFFFFFFUL) _mbitCnt_ArDKTJg4XLaAi = _c;\n    if (_c != _mbitCnt_ArDKTJg4XLaAi) {\n      _mbitCnt_ArDKTJg4XLaAi = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",

@@ -3028,6 +3028,8 @@
   "circuitSimStartedLog": "🧪 시뮬레이션을 시작했어요 — 실제 보드가 아니라 화면 속 보드에서 돌아요.",
   "circuitSimStoppedLog": "🧪 시뮬레이션을 멈췄어요.",
   "circuitPanelOnboard": "보드에 달림",
+  "circuitPanelPickBoard": "회로 그림에 쓸 보드 고르기",
+  "circuitPanelBoardPin": "이 보드에서는 {p}",
   "circuitSimSoundOn": "부저 소리 켜기",
   "circuitSimSoundOff": "부저 소리 끄기",
   "circuitSimStart": "시뮬레이션 시작",

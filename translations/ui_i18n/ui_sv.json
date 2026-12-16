@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simuleringen startade – den körs på kortet på skärmen, inte på ett riktigt.",
   "circuitSimStoppedLog": "🧪 Simuleringen stoppades.",
   "circuitPanelOnboard": "På kortet",
+  "circuitPanelPickBoard": "Välj kort för kretsbilden",
+  "circuitPanelBoardPin": "På det här kortet: {p}",
   "circuitSimSoundOn": "Slå på summerljudet",
   "circuitSimSoundOff": "Stäng av summerljudet",
   "circuitSimStart": "Starta simulering",

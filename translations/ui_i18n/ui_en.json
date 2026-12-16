@@ -3028,6 +3028,8 @@
   "circuitSimStartedLog": "🧪 Simulation started — it runs on the on-screen board, not a real one.",
   "circuitSimStoppedLog": "🧪 Simulation stopped.",
   "circuitPanelOnboard": "On the board",
+  "circuitPanelPickBoard": "Choose the board for the circuit picture",
+  "circuitPanelBoardPin": "On this board: {p}",
   "circuitSimSoundOn": "Turn buzzer sound on",
   "circuitSimSoundOff": "Turn buzzer sound off",
   "circuitSimStart": "Start simulation",

@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Symulacja rozpoczęta — działa na płytce na ekranie, nie na prawdziwej.",
   "circuitSimStoppedLog": "🧪 Symulacja zatrzymana.",
   "circuitPanelOnboard": "Na płytce",
+  "circuitPanelPickBoard": "Wybierz płytkę do rysunku obwodu",
+  "circuitPanelBoardPin": "Na tej płytce: {p}",
   "circuitSimSoundOn": "Włącz dźwięk buzzera",
   "circuitSimSoundOff": "Wyłącz dźwięk buzzera",
   "circuitSimStart": "Rozpocznij symulację",

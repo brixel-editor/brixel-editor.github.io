@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulasi dimulai — berjalan di papan pada layar, bukan papan asli.",
   "circuitSimStoppedLog": "🧪 Simulasi dihentikan.",
   "circuitPanelOnboard": "Ada di papan",
+  "circuitPanelPickBoard": "Pilih papan untuk gambar rangkaian",
+  "circuitPanelBoardPin": "Di papan ini: {p}",
   "circuitSimSoundOn": "Nyalakan suara buzzer",
   "circuitSimSoundOff": "Matikan suara buzzer",
   "circuitSimStart": "Mulai simulasi",

@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Nagsimula ang simulation — tumatakbo ito sa board sa screen, hindi sa totoong board.",
   "circuitSimStoppedLog": "🧪 Huminto ang simulation.",
   "circuitPanelOnboard": "Nasa board",
+  "circuitPanelPickBoard": "Piliin ang board para sa larawan ng circuit",
+  "circuitPanelBoardPin": "Sa board na ito: {p}",
   "circuitSimSoundOn": "Buksan ang tunog ng buzzer",
   "circuitSimSoundOff": "Patayin ang tunog ng buzzer",
   "circuitSimStart": "Simulan ang simulation",

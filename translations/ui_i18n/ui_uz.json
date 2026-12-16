@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulyatsiya boshlandi — u haqiqiy platada emas, ekrandagi platada ishlaydi.",
   "circuitSimStoppedLog": "🧪 Simulyatsiya to'xtatildi.",
   "circuitPanelOnboard": "Plata ustida",
+  "circuitPanelPickBoard": "Sxema rasmi uchun platani tanlang",
+  "circuitPanelBoardPin": "Bu platada: {p}",
   "circuitSimSoundOn": "Buzzer tovushini yoqish",
   "circuitSimSoundOff": "Buzzer tovushini o'chirish",
   "circuitSimStart": "Simulyatsiyani boshlash",

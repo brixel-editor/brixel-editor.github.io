@@ -3029,6 +3029,8 @@
   "circuitSimStartedLog": "🧪 شبیه‌سازی شروع شد — روی برد روی صفحه اجرا می‌شود، نه برد واقعی.",
   "circuitSimStoppedLog": "🧪 شبیه‌سازی متوقف شد.",
   "circuitPanelOnboard": "روی برد",
+  "circuitPanelPickBoard": "انتخاب برد برای تصویر مدار",
+  "circuitPanelBoardPin": "روی این برد: {p}",
   "circuitSimSoundOn": "روشن کردن صدای بیزر",
   "circuitSimSoundOff": "خاموش کردن صدای بیزر",
   "circuitSimStart": "شروع شبیه‌سازی",

@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Se inició la simulación: funciona en la placa de la pantalla, no en una real.",
   "circuitSimStoppedLog": "🧪 Se detuvo la simulación.",
   "circuitPanelOnboard": "En la placa",
+  "circuitPanelPickBoard": "Elegir la placa para el dibujo del circuito",
+  "circuitPanelBoardPin": "En esta placa: {p}",
   "circuitSimSoundOn": "Activar el sonido del zumbador",
   "circuitSimSoundOff": "Desactivar el sonido del zumbador",
   "circuitSimStart": "Iniciar la simulación",

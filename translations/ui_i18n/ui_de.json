@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulation gestartet. Sie läuft auf dem Board auf dem Bildschirm, nicht auf einem echten.",
   "circuitSimStoppedLog": "🧪 Simulation gestoppt.",
   "circuitPanelOnboard": "Auf dem Board",
+  "circuitPanelPickBoard": "Board für das Schaltbild wählen",
+  "circuitPanelBoardPin": "Auf diesem Board: {p}",
   "circuitSimSoundOn": "Buzzer-Ton einschalten",
   "circuitSimSoundOff": "Buzzer-Ton ausschalten",
   "circuitSimStart": "Simulation starten",

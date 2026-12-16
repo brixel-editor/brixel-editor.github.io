@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulazione avviata: gira sulla scheda sullo schermo, non su una reale.",
   "circuitSimStoppedLog": "🧪 Simulazione fermata.",
   "circuitPanelOnboard": "Sulla scheda",
+  "circuitPanelPickBoard": "Scegli la scheda per il disegno del circuito",
+  "circuitPanelBoardPin": "Su questa scheda: {p}",
   "circuitSimSoundOn": "Attiva il suono del buzzer",
   "circuitSimSoundOff": "Disattiva il suono del buzzer",
   "circuitSimStart": "Avvia la simulazione",

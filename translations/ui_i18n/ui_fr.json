@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simulation démarrée — elle tourne sur la carte affichée à l'écran, pas sur une vraie.",
   "circuitSimStoppedLog": "🧪 Simulation arrêtée.",
   "circuitPanelOnboard": "Sur la carte",
+  "circuitPanelPickBoard": "Choisir la carte pour le dessin du circuit",
+  "circuitPanelBoardPin": "Sur cette carte : {p}",
   "circuitSimSoundOn": "Activer le son du buzzer",
   "circuitSimSoundOff": "Couper le son du buzzer",
   "circuitSimStart": "Démarrer la simulation",

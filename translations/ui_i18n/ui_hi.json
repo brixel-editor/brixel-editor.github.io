@@ -3029,6 +3029,8 @@
   "circuitSimStartedLog": "🧪 सिमुलेशन शुरू हुआ — यह असली बोर्ड पर नहीं, स्क्रीन पर बने बोर्ड पर चलता है।",
   "circuitSimStoppedLog": "🧪 सिमुलेशन रुक गया।",
   "circuitPanelOnboard": "बोर्ड पर लगा है",
+  "circuitPanelPickBoard": "सर्किट चित्र के लिए बोर्ड चुनें",
+  "circuitPanelBoardPin": "इस बोर्ड पर: {p}",
   "circuitSimSoundOn": "बज़र की आवाज़ चालू करें",
   "circuitSimSoundOff": "बज़र की आवाज़ बंद करें",
   "circuitSimStart": "सिमुलेशन शुरू करें",

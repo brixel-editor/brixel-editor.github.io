@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 A simulação começou — ela roda na placa da tela, não em uma placa real.",
   "circuitSimStoppedLog": "🧪 A simulação parou.",
   "circuitPanelOnboard": "Na placa",
+  "circuitPanelPickBoard": "Escolher a placa para o desenho do circuito",
+  "circuitPanelBoardPin": "Nesta placa: {p}",
   "circuitSimSoundOn": "Ligar o som do buzzer",
   "circuitSimSoundOff": "Desligar o som do buzzer",
   "circuitSimStart": "Iniciar simulação",

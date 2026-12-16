@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Симуляция началась — она работает на экранной плате, а не на настоящей.",
   "circuitSimStoppedLog": "🧪 Симуляция остановлена.",
   "circuitPanelOnboard": "На плате",
+  "circuitPanelPickBoard": "Выбрать плату для рисунка схемы",
+  "circuitPanelBoardPin": "На этой плате: {p}",
   "circuitSimSoundOn": "Включить звук зуммера",
   "circuitSimSoundOff": "Выключить звук зуммера",
   "circuitSimStart": "Начать симуляцию",

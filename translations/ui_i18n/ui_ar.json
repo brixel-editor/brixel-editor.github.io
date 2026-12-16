@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 بدأت المحاكاة — تعمل على اللوحة المعروضة على الشاشة وليست لوحة حقيقية.",
   "circuitSimStoppedLog": "🧪 توقفت المحاكاة.",
   "circuitPanelOnboard": "على اللوحة",
+  "circuitPanelPickBoard": "اختر اللوحة لرسم الدائرة",
+  "circuitPanelBoardPin": "على هذه اللوحة: {p}",
   "circuitSimSoundOn": "تشغيل صوت الجرس",
   "circuitSimSoundOff": "إيقاف صوت الجرس",
   "circuitSimStart": "بدء المحاكاة",

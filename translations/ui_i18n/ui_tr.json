@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Simülasyon başladı — gerçek kartta değil, ekrandaki kartta çalışıyor.",
   "circuitSimStoppedLog": "🧪 Simülasyon durduruldu.",
   "circuitPanelOnboard": "Kartın üstünde",
+  "circuitPanelPickBoard": "Devre çizimi için kartı seç",
+  "circuitPanelBoardPin": "Bu kartta: {p}",
   "circuitSimSoundOn": "Buzzer sesini aç",
   "circuitSimSoundOff": "Buzzer sesini kapat",
   "circuitSimStart": "Simülasyonu başlat",

@@ -3058,6 +3058,8 @@
   "circuitSimStartedLog": "🧪 Đã bắt đầu mô phỏng — nó chạy trên bo mạch trên màn hình, không phải bo mạch thật.",
   "circuitSimStoppedLog": "🧪 Đã dừng mô phỏng.",
   "circuitPanelOnboard": "Trên bo mạch",
+  "circuitPanelPickBoard": "Chọn bo mạch cho hình vẽ mạch",
+  "circuitPanelBoardPin": "Trên bo mạch này: {p}",
   "circuitSimSoundOn": "Bật âm thanh còi",
   "circuitSimSoundOff": "Tắt âm thanh còi",
   "circuitSimStart": "Bắt đầu mô phỏng",
