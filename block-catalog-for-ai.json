@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-AI",
-  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-14 · 웹 에디터 1.5.7). categories = 도구 상자에 보이는 블록(359) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
-  "generated_at": "2026-12-14",
-  "editor_version": "1.5.7",
+  "description": "브릭셀 에디터 AI 코딩 도우미용 블록 카탈로그 (판 4 — 매번 지금 에디터에서 통째로 만든다 · 2026-12-15 · 웹 에디터 1.6.7). categories = 도구 상자에 보이는 블록(359) — 분류·순서·보드 목록이 도구 상자와 같다. 블록마다 label(블록 문구 · %N = 칸) · description(풍선 도움말) · inputs · xmlExample(도구 상자 기본값) · boards(쓸 수 있는 보드 · all = 모든 보드) · codePattern(그 블록이 만드는 실제 C++ 코드, codeBoard 기준) · dependency(그 블록만으로는 #error 가 나서 실측으로 찾은 선행 설정 블록). deprecatedBlocks = 옛 작품을 열 때만 쓰이는 숨긴 블록(새 프로그램에 쓰지 말 것) · internalBlocks = 단독으로 쓰지 않는 보조 블록.",
+  "generated_at": "2026-12-15",
+  "editor_version": "1.6.7",
   "boards": [
     "uno",
     "nano",
@@ -443,7 +443,7 @@
           ],
           "xmlExample": "<block type=\"util_timeout\"><field name=\"DELAY\">3000</field></block>",
           "codeBoard": "uno",
-          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_Du___8_Wx__Yuya_fgw_ = false;\n    static NonBlockTimer __timeout_Du___8_Wx__Yuya_fgw_;\n    if (!__timeout_done_Du___8_Wx__Yuya_fgw_ && __timeout_Du___8_Wx__Yuya_fgw_.check(3000)) {\n      __timeout_done_Du___8_Wx__Yuya_fgw_ = true;\n…"
+          "codePattern": "class NonBlockTimer {\npublic:\n  unsigned long prev = 0;\n  bool check(unsigned long interval) {\n    unsigned long now = millis();\n    if (now - prev >= interval) {\n      prev = now;\n      return true;\n    }\n    return false;\n  }\n  void reset() { prev = millis(); }\n};\n  {\n    static bool __timeout_done_9aYMQQjUrFtOE4__OP3k = false;\n    static NonBlockTimer __timeout_9aYMQQjUrFtOE4__OP3k;\n    if (!__timeout_done_9aYMQQjUrFtOE4__OP3k && __timeout_9aYMQQjUrFtOE4__OP3k.check(3000)) {\n      __timeout_done_9aYMQQjUrFtOE4__OP3k = true;\n…"
         },
         {
           "id": "util_stopwatch_reset",
@@ -2222,7 +2222,7 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"procedures_defnoreturn\"></block>"
+          "xmlExample": "<block type=\"procedures_defnoreturn\"><mutation><arg name=\"times\"></arg></mutation><field name=\"NAME\">beep</field><statement name=\"STACK\"></statement></block>"
         },
         {
           "id": "procedures_defreturn",
@@ -2248,28 +2248,30 @@
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"procedures_defreturn\"></block>"
+          "xmlExample": "<block type=\"procedures_defreturn\"><mutation><arg name=\"times\"></arg></mutation><field name=\"NAME\">double</field><statement name=\"STACK\"></statement><value name=\"RETURN\"><block type=\"brx_var_get\"><field name=\"VAR\">times</field></block></value></block>"
         },
         {
           "id": "procedures_callnoreturn",
           "label_ko": "",
-          "description": "",
+          "description": "만들어 둔 함수를 실행합니다.",
           "shape": "statement",
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"procedures_callnoreturn\"></block>"
+          "xmlExample": "<block type=\"procedures_callnoreturn\"><mutation name=\"beep\"><arg name=\"times\"></arg></mutation><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "description_en": "Runs a function you made."
         },
         {
           "id": "procedures_callreturn",
           "label_ko": "",
-          "description": "",
+          "description": "만들어 둔 함수를 실행하고 그 함수가 돌려준 값을 씁니다.",
           "output": "Any",
           "shape": "value",
           "boards": [
             "all"
           ],
-          "xmlExample": "<block type=\"procedures_callreturn\"></block>"
+          "xmlExample": "<block type=\"procedures_callreturn\"><mutation name=\"double\"><arg name=\"times\"></arg></mutation><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow></value></block>",
+          "description_en": "Runs a function you made and uses the value it returns."
         }
       ]
     },
@@ -2405,7 +2407,7 @@
           ],
           "xmlExample": "<block type=\"util_smooth\"><field name=\"STRENGTH\">2</field><value name=\"VALUE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"MIN\"><shadow type=\"math_number\"><field name=\"NUM\">-40</field></shadow></value><value name=\"MAX\"><shadow type=\"math_number\"><field name=\"NUM\">125</field></shadow></value></block>",
           "codeBoard": "uno",
-          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_ZtN_N2wa7_AfDG_c1V__;\n  if (__mavg_ZtN_N2wa7_AfDG_c1V__.update(0) == 0) {\n  }"
+          "codePattern": "template<int N>\nclass MovingAvg {\n  float buf[N];\n  int idx = 0, cnt = 0;\n  float sum = 0;\npublic:\n  float update(float v) {\n    if (cnt >= N) sum -= buf[idx];\n    buf[idx] = v;\n    sum += v;\n    idx = (idx + 1) % N;\n    if (cnt < N) cnt++;\n    return sum / cnt;\n};\nMovingAvg<10> __mavg_nZ_aV_ZLXw__RHBruz4_;\n  if (__mavg_nZ_aV_ZLXw__RHBruz4_.update(0) == 0) {\n  }"
         },
         {
           "id": "util_calibrate2",
@@ -5424,7 +5426,7 @@
           ],
           "xmlExample": "<block type=\"ds1307_get\"/>",
           "codeBoard": "uno",
-          "codePattern": "#include <brx_ds1307.h>\nBrxRTC rtcClock(2026, 12, 14, 18, 49, 24);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
+          "codePattern": "#include <brx_ds1307.h>\nBrxRTC rtcClock(2026, 12, 15, 8, 53, 3);   // 컴파일한 시각 — 업로드마다 한 번 맞춘다\n  if (rtcClock.year() == 0) {"
         },
         {
           "id": "bmp280_get",
@@ -10654,7 +10656,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_button\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_RUETfKgPwJwqBW = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_RUETfKgPwJwqBW == 0) {\n    }\n    _mbitEv_RUETfKgPwJwqBW = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_Jy55K3WtTZ5H = -1;\n  {\n    bool _now = bmb::button(1);\n    if (_now && _mbitEv_Jy55K3WtTZ5H == 0) {\n    }\n    _mbitEv_Jy55K3WtTZ5H = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_logo_touched",
@@ -10700,7 +10702,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_logo\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_OOJ6AAbABSie = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_OOJ6AAbABSie == 0) {\n    }\n    _mbitEv_OOJ6AAbABSie = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_tfzoNi2MPpQmn = -1;\n  {\n    bool _now = bmb::logoTouched();\n    if (_now && _mbitEv_tfzoNi2MPpQmn == 0) {\n    }\n    _mbitEv_tfzoNi2MPpQmn = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_pin_touched",
@@ -10776,7 +10778,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_pin\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_BJvFdLVa5e0pC88w = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_BJvFdLVa5e0pC88w == 0) {\n    }\n    _mbitEv_BJvFdLVa5e0pC88w = _now ? 1 : 0;\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nint8_t _mbitEv_6FlKaCjfjtSim = -1;\n  {\n    bool _now = bmb::pinTouched(0);\n    if (_now && _mbitEv_6FlKaCjfjtSim == 0) {\n    }\n    _mbitEv_6FlKaCjfjtSim = _now ? 1 : 0;\n  }"
         },
         {
           "id": "mbit_light_level",
@@ -10851,7 +10853,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_sound\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_i41dsjDeO9QUE = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_i41dsjDeO9QUE == 0xFFFFFFFFUL) _mbitCnt_i41dsjDeO9QUE = _c;\n    if (_c != _mbitCnt_i41dsjDeO9QUE) {\n      _mbitCnt_i41dsjDeO9QUE = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_kJmyVVmbnZ16E = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::soundEventCount(true);\n    if (_mbitCnt_kJmyVVmbnZ16E == 0xFFFFFFFFUL) _mbitCnt_kJmyVVmbnZ16E = _c;\n    if (_c != _mbitCnt_kJmyVVmbnZ16E) {\n      _mbitCnt_kJmyVVmbnZ16E = _c;\n    }\n  }"
         },
         {
           "id": "mbit_sound_threshold",
@@ -10947,7 +10949,7 @@
           ],
           "xmlExample": "<block type=\"mbit_when_gesture\"/>",
           "codeBoard": "microbitv2",
-          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_Gd5xRitOygzCF = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_Gd5xRitOygzCF == 0xFFFFFFFFUL) _mbitCnt_Gd5xRitOygzCF = _c;\n    if (_c != _mbitCnt_Gd5xRitOygzCF) {\n      _mbitCnt_Gd5xRitOygzCF = _c;\n    }\n  }"
+          "codePattern": "#include <BrixelMicrobit.h>   // 🟦 마이크로비트 내장 센서 (micro:bit V2)\nuint32_t _mbitCnt_L4BNhfotmk5hJ = 0xFFFFFFFFUL;\n  {\n    uint32_t _c = bmb::gestureEventCount(bmb::G_SHAKE);\n    if (_mbitCnt_L4BNhfotmk5hJ == 0xFFFFFFFFUL) _mbitCnt_L4BNhfotmk5hJ = _c;\n    if (_c != _mbitCnt_L4BNhfotmk5hJ) {\n      _mbitCnt_L4BNhfotmk5hJ = _c;\n    }\n  }"
         },
         {
           "id": "mbit_gesture",
