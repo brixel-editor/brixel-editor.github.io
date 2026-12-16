@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Nasa board",
   "circuitPanelPickBoard": "Piliin ang board para sa larawan ng circuit",
   "circuitPanelBoardPin": "Sa board na ito: {p}",
+  "varNameReserved": "Ang '{n}' ay pangalang ginagamit ng editor, kaya hindi ito puwedeng pangalan ng variable. Maglagay ng ibang pangalan.",
   "circuitSimSoundOn": "Buksan ang tunog ng buzzer",
   "circuitSimSoundOff": "Patayin ang tunog ng buzzer",
   "circuitSimStart": "Simulan ang simulation",

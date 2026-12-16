@@ -3031,6 +3031,7 @@
   "circuitPanelOnboard": "روی برد",
   "circuitPanelPickBoard": "انتخاب برد برای تصویر مدار",
   "circuitPanelBoardPin": "روی این برد: {p}",
+  "varNameReserved": "نام «{n}» را ویرایشگر استفاده می‌کند و نمی‌تواند نام متغیر باشد. نام دیگری وارد کنید.",
   "circuitSimSoundOn": "روشن کردن صدای بیزر",
   "circuitSimSoundOff": "خاموش کردن صدای بیزر",
   "circuitSimStart": "شروع شبیه‌سازی",

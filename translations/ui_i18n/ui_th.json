@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "บนบอร์ด",
   "circuitPanelPickBoard": "เลือกบอร์ดสำหรับภาพวงจร",
   "circuitPanelBoardPin": "บนบอร์ดนี้: {p}",
+  "varNameReserved": "'{n}' เป็นชื่อที่โปรแกรมใช้อยู่ จึงใช้เป็นชื่อตัวแปรไม่ได้ กรุณาใส่ชื่ออื่น",
   "circuitSimSoundOn": "เปิดเสียงบัซเซอร์",
   "circuitSimSoundOff": "ปิดเสียงบัซเซอร์",
   "circuitSimStart": "เริ่มการจำลอง",

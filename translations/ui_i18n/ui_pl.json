@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Na płytce",
   "circuitPanelPickBoard": "Wybierz płytkę do rysunku obwodu",
   "circuitPanelBoardPin": "Na tej płytce: {p}",
+  "varNameReserved": "'{n}' to nazwa używana przez edytor, więc nie może być nazwą zmiennej. Wpisz inną nazwę.",
   "circuitSimSoundOn": "Włącz dźwięk buzzera",
   "circuitSimSoundOff": "Wyłącz dźwięk buzzera",
   "circuitSimStart": "Rozpocznij symulację",

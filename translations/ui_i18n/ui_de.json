@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Auf dem Board",
   "circuitPanelPickBoard": "Board für das Schaltbild wählen",
   "circuitPanelBoardPin": "Auf diesem Board: {p}",
+  "varNameReserved": "'{n}' wird vom Editor verwendet und kann kein Variablenname sein. Bitte gib einen anderen Namen ein.",
   "circuitSimSoundOn": "Buzzer-Ton einschalten",
   "circuitSimSoundOff": "Buzzer-Ton ausschalten",
   "circuitSimStart": "Simulation starten",

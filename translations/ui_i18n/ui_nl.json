@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Op het bord",
   "circuitPanelPickBoard": "Kies het bord voor de schakeltekening",
   "circuitPanelBoardPin": "Op dit bord: {p}",
+  "varNameReserved": "'{n}' is een naam die de editor gebruikt en kan geen variabelenaam zijn. Voer een andere naam in.",
   "circuitSimSoundOn": "Zoemergeluid aanzetten",
   "circuitSimSoundOff": "Zoemergeluid uitzetten",
   "circuitSimStart": "Simulatie starten",

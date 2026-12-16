@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "在开发板上",
   "circuitPanelPickBoard": "选择电路图使用的开发板",
   "circuitPanelBoardPin": "在这块开发板上：{p}",
+  "varNameReserved": "“{n}”是编辑器使用的名称，不能用作变量名。请输入其他名称。",
   "circuitSimSoundOn": "打开蜂鸣器声音",
   "circuitSimSoundOff": "关闭蜂鸣器声音",
   "circuitSimStart": "开始模拟",

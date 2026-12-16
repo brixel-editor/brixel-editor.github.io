@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Sulla scheda",
   "circuitPanelPickBoard": "Scegli la scheda per il disegno del circuito",
   "circuitPanelBoardPin": "Su questa scheda: {p}",
+  "varNameReserved": "'{n}' è un nome usato dall'editor, quindi non può essere il nome di una variabile. Inserisci un altro nome.",
   "circuitSimSoundOn": "Attiva il suono del buzzer",
   "circuitSimSoundOff": "Disattiva il suono del buzzer",
   "circuitSimStart": "Avvia la simulazione",

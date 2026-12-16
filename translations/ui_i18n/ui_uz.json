@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Plata ustida",
   "circuitPanelPickBoard": "Sxema rasmi uchun platani tanlang",
   "circuitPanelBoardPin": "Bu platada: {p}",
+  "varNameReserved": "'{n}' nomidan muharrir foydalanadi, shuning uchun u o‘zgaruvchi nomi bo‘la olmaydi. Boshqa nom kiriting.",
   "circuitSimSoundOn": "Buzzer tovushini yoqish",
   "circuitSimSoundOff": "Buzzer tovushini o'chirish",
   "circuitSimStart": "Simulyatsiyani boshlash",

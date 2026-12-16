@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Sur la carte",
   "circuitPanelPickBoard": "Choisir la carte pour le dessin du circuit",
   "circuitPanelBoardPin": "Sur cette carte : {p}",
+  "varNameReserved": "'{n}' est un nom utilisé par l'éditeur, il ne peut pas servir de nom de variable. Saisis un autre nom.",
   "circuitSimSoundOn": "Activer le son du buzzer",
   "circuitSimSoundOff": "Couper le son du buzzer",
   "circuitSimStart": "Démarrer la simulation",

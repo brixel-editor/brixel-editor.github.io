@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "На плате",
   "circuitPanelPickBoard": "Выбрать плату для рисунка схемы",
   "circuitPanelBoardPin": "На этой плате: {p}",
+  "varNameReserved": "Имя '{n}' использует редактор, поэтому так назвать переменную нельзя. Введите другое имя.",
   "circuitSimSoundOn": "Включить звук зуммера",
   "circuitSimSoundOff": "Выключить звук зуммера",
   "circuitSimStart": "Начать симуляцию",

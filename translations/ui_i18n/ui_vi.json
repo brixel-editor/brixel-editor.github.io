@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Trên bo mạch",
   "circuitPanelPickBoard": "Chọn bo mạch cho hình vẽ mạch",
   "circuitPanelBoardPin": "Trên bo mạch này: {p}",
+  "varNameReserved": "'{n}' là tên mà trình soạn thảo đang dùng nên không thể làm tên biến. Hãy nhập tên khác.",
   "circuitSimSoundOn": "Bật âm thanh còi",
   "circuitSimSoundOff": "Tắt âm thanh còi",
   "circuitSimStart": "Bắt đầu mô phỏng",

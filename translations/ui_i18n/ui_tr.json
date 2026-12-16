@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Kartın üstünde",
   "circuitPanelPickBoard": "Devre çizimi için kartı seç",
   "circuitPanelBoardPin": "Bu kartta: {p}",
+  "varNameReserved": "'{n}' adını editör kullanıyor, bu yüzden değişken adı olamaz. Lütfen başka bir ad gir.",
   "circuitSimSoundOn": "Buzzer sesini aç",
   "circuitSimSoundOff": "Buzzer sesini kapat",
   "circuitSimStart": "Simülasyonu başlat",

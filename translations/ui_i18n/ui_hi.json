@@ -3031,6 +3031,7 @@
   "circuitPanelOnboard": "बोर्ड पर लगा है",
   "circuitPanelPickBoard": "सर्किट चित्र के लिए बोर्ड चुनें",
   "circuitPanelBoardPin": "इस बोर्ड पर: {p}",
+  "varNameReserved": "'{n}' नाम एडिटर इस्तेमाल करता है, इसलिए यह चर का नाम नहीं हो सकता। कृपया दूसरा नाम डालें।",
   "circuitSimSoundOn": "बज़र की आवाज़ चालू करें",
   "circuitSimSoundOff": "बज़र की आवाज़ बंद करें",
   "circuitSimStart": "सिमुलेशन शुरू करें",

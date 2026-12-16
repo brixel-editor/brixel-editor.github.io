@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "على اللوحة",
   "circuitPanelPickBoard": "اختر اللوحة لرسم الدائرة",
   "circuitPanelBoardPin": "على هذه اللوحة: {p}",
+  "varNameReserved": "الاسم «{n}» يستخدمه المحرر، لذلك لا يمكن أن يكون اسم متغير. أدخل اسمًا آخر.",
   "circuitSimSoundOn": "تشغيل صوت الجرس",
   "circuitSimSoundOff": "إيقاف صوت الجرس",
   "circuitSimStart": "بدء المحاكاة",

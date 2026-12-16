@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Ada di papan",
   "circuitPanelPickBoard": "Pilih papan untuk gambar rangkaian",
   "circuitPanelBoardPin": "Di papan ini: {p}",
+  "varNameReserved": "'{n}' adalah nama yang dipakai editor, jadi tidak bisa menjadi nama variabel. Masukkan nama lain.",
   "circuitSimSoundOn": "Nyalakan suara buzzer",
   "circuitSimSoundOff": "Matikan suara buzzer",
   "circuitSimStart": "Mulai simulasi",

@@ -3030,6 +3030,7 @@
   "circuitPanelOnboard": "On the board",
   "circuitPanelPickBoard": "Choose the board for the circuit picture",
   "circuitPanelBoardPin": "On this board: {p}",
+  "varNameReserved": "'{n}' is a name the editor uses, so it can't be a variable name. Please enter another name.",
   "circuitSimSoundOn": "Turn buzzer sound on",
   "circuitSimSoundOff": "Turn buzzer sound off",
   "circuitSimStart": "Start simulation",

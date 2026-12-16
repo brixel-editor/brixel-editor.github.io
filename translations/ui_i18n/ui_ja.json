@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "ボードについている",
   "circuitPanelPickBoard": "回路の絵に使うボードを選ぶ",
   "circuitPanelBoardPin": "このボードでは {p}",
+  "varNameReserved": "「{n}」はエディターが使う名前なので、変数名には使えません。別の名前を入れてください。",
   "circuitSimSoundOn": "ブザーの音をオンにする",
   "circuitSimSoundOff": "ブザーの音をオフにする",
   "circuitSimStart": "シミュレーションを始める",

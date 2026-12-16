@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "På kortet",
   "circuitPanelPickBoard": "Välj kort för kretsbilden",
   "circuitPanelBoardPin": "På det här kortet: {p}",
+  "varNameReserved": "'{n}' används av redigeraren och kan inte vara ett variabelnamn. Ange ett annat namn.",
   "circuitSimSoundOn": "Slå på summerljudet",
   "circuitSimSoundOff": "Stäng av summerljudet",
   "circuitSimStart": "Starta simulering",

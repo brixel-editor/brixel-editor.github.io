@@ -3060,6 +3060,7 @@
   "circuitPanelOnboard": "Na placa",
   "circuitPanelPickBoard": "Escolher a placa para o desenho do circuito",
   "circuitPanelBoardPin": "Nesta placa: {p}",
+  "varNameReserved": "'{n}' é um nome usado pelo editor e não pode ser o nome de uma variável. Digite outro nome.",
   "circuitSimSoundOn": "Ligar o som do buzzer",
   "circuitSimSoundOff": "Desligar o som do buzzer",
   "circuitSimStart": "Iniciar simulação",
